@@ -1,0 +1,47 @@
+import WaveAK
+noncomputable section
+namespace QSR.Integration.Ord.AxisField.Lower.MixedAK
+open QSR.Target QSR.LocalJet Third IsLocalRing Fast Pack First2x First2z Force2aa
+attribute [local instance] axisModule subModuleSelf subModuleBase
+set_option synthInstance.maxHeartbeats 260000
+set_option maxHeartbeats 150000000
+set_option maxRecDepth 110000
+attribute [local instance] czW1f
+variable {Ω : Set V} {B u : Target.Field} {Ψ : Scalar} {m : Mark Ω B Ψ}
+variable {h : Ready u m} {O : ValuationSubring K} {η : K} {co : ConstantsIn O}
+variable {v t p c q e Q w n b M : ResidueField O} {s : ℂ}
+
+open CubicI ShiftedAH
+variable {a b r z x y N : K} {A U C L₀ J H R₀ : ResidueField O}
+
+
+open Wave
+variable {F : Type} [_root_.Field F]
+noncomputable def slopeG (a b lam w t r5 r6 r7 r8 s z n : F) :=
+  720*a^4*n*r6*t^3 + 6336*a^4*n*s - 1728*a^4*n*t^3 + 25440*a^4*n*t^2*w - 432*a^3*b*n*r8*t^3 - 1728*a^3*lam*n^2*t*z - 3312*a^3*lam*n*s*t^2 - 288*a^3*lam*n*t^3*w^2 - 6912*a^3*lam*n*t*z + 1152*a^3*n*r5*s*t^2 - 792*a^3*n*r7*t^3*w - 64*a^2*n^3*t*z^2 + 720*a^2*n^2*r6*s*t^2*z - 1848*a^2*n^2*s*t^2*z + 12968*a^2*n^2*s*t*w*z + 14336*a^2*n^2*t*z^2 + 1536*a^2*n*s*t^2*z + 16016*a^2*n*s*t*w*z + 11904*a^2*n*t*z^2 - 432*a*b*n^2*r8*s*t^2*z - 288*a*lam*n^2*s*t^2*w^2*z - 792*a*n^2*r7*s*t^2*w*z
+
+theorem waveG {vZ vn va vb vlam vw vt vr5 vr6 vr7 vr8 vs up uf uj uz uz1 uz2 uz3 : K} {a b lam w t r5 r6 r7 r8 s z : ResidueField O}
+    (ha : Wave O r va va a (0))
+    (hb : Wave O r vb vb b (0))
+    (hlam : Wave O r vlam vlam lam (0))
+    (hw : Wave O r vw vw w (0))
+    (ht : Wave O r vt vt t (0))
+    (hr5 : Wave O r vr5 vr5 r5 (0))
+    (hr6 : Wave O r vr6 vr6 r6 (0))
+    (hr7 : Wave O r vr7 vr7 r7 (0))
+    (hr8 : Wave O r vr8 vr8 r8 (0))
+    (hp : Wave O r up (-2) (-2) (-6*n))
+    (hf : Wave O r uf (8) (8) (36*n))
+    (hj : Wave O r uj (-48) (-48) (-288*n))
+    (hs : Wave O r vs vs s (0))
+    (hz : Wave O r uz (vZ) (z) (-n*z))
+    (hz1 : Wave O r uz1 (vZ*(vn + 2)) (z*(n + 2)) (-n*z*(n - 4)))
+    (hz2 : Wave O r uz2 (4*vn*vZ) (4*n*z) (12*n*z))
+    (hz3 : Wave O r uz3 (0) (0) (-12*n^2*z))
+    : Wave O r (coefficientG2j va vb vlam vw vt vr5 vr6 vr7 vr8 up uf uj vs uz uz1 uz2 uz3)
+      (coefficientG2j va vb vlam vw vt vr5 vr6 vr7 vr8 (-2) (8) (-48) vs (vZ) (vZ*(vn + 2)) (4*vn*vZ) (0))
+      (coefficientG2j a b lam w t r5 r6 r7 r8 (-2) (8) (-48) s (z) (z*(n + 2)) (4*n*z) (0))
+      (slopeG a b lam w t r5 r6 r7 r8 s z n) := by
+  unfold coefficientG2j slopeG
+  convert ((((((((((Wave.nat O r 2800).mul (ha.pow 4)).mul (hw.mul ((ht.pow 2).mul hp))).neg).add (((Wave.nat O r 240).mul (ha.pow 4)).mul (hw.mul ((ht.pow 2).mul hf)))).add ((((Wave.nat O r 2064).mul (ha.pow 4)).mul (hw.mul (ht.pow 2))).add (((((Wave.nat O r 120).mul (ha.pow 4)).mul ((ht.pow 3).mul (hr6.mul hp))).neg).add (((Wave.nat O r 288).mul (ha.pow 4)).mul ((ht.pow 3).mul hp))))).add ((((Wave.nat O r 144).mul ((ha.pow 4).mul (ht.pow 3))).add (((Wave.nat O r 256).mul (ha.pow 4)).mul ((hp.pow 2).mul hs))).add ((((Wave.nat O r 912).mul (ha.pow 4)).mul (hp.mul (hf.mul hs))).add (((((Wave.nat O r 15104).mul (ha.pow 4)).mul (hp.mul hs)).neg).add (((Wave.nat O r 1040).mul (ha.pow 4)).mul (hf.mul hs)))))).add ((((((Wave.nat O r 64).mul (ha.pow 4)).mul (hj.mul hs)).add ((Wave.nat O r 10880).mul ((ha.pow 4).mul hs))).add ((((Wave.nat O r 72).mul ((ha.pow 3).mul hb)).mul ((ht.pow 3).mul (hr8.mul hp))).add ((((Wave.nat O r 48).mul ((ha.pow 3).mul hlam)).mul ((hw.pow 2).mul ((ht.pow 3).mul hp))).add (((Wave.nat O r 48).mul ((ha.pow 3).mul hlam)).mul ((ht.pow 2).mul (hp.mul hs)))))).add ((((((Wave.nat O r 84).mul ((ha.pow 3).mul hlam)).mul ((ht.pow 2).mul (hf.mul hs))).neg).add (((Wave.nat O r 288).mul ((ha.pow 3).mul hlam)).mul (ht.mul ((hp.pow 2).mul hz)))).add (((((Wave.nat O r 3264).mul ((ha.pow 3).mul hlam)).mul (ht.mul (hp.mul hz))).neg).add ((((Wave.nat O r 1824).mul ((ha.pow 3).mul hlam)).mul (ht.mul (hp.mul hz1))).add ((((Wave.nat O r 48).mul ((ha.pow 3).mul hlam)).mul (ht.mul (hp.mul hz2))).neg)))))).add (((((((Wave.nat O r 576).mul ((ha.pow 3).mul hlam)).mul (ht.mul (hf.mul hz))).add (((Wave.nat O r 48).mul ((ha.pow 3).mul hlam)).mul (ht.mul (hf.mul hz1)))).add ((((Wave.nat O r 48).mul ((ha.pow 3).mul hlam)).mul (ht.mul (hj.mul hz))).add ((((Wave.nat O r 1536).mul (ha.pow 3)).mul (hlam.mul (ht.mul hz))).add ((((Wave.nat O r 2496).mul (ha.pow 3)).mul (hlam.mul (ht.mul hz1))).neg)))).add (((((Wave.nat O r 960).mul (ha.pow 3)).mul (hlam.mul (ht.mul hz2))).add ((((Wave.nat O r 48).mul (ha.pow 3)).mul (hlam.mul (ht.mul hz3))).neg)).add ((((Wave.nat O r 132).mul ((ha.pow 3).mul hw)).mul ((ht.pow 3).mul (hr7.mul hp))).add (((((Wave.nat O r 48).mul ((ha.pow 3).mul (ht.pow 2))).mul (hr5.mul (hp.mul hs))).neg).add (((Wave.nat O r 24).mul ((ha.pow 3).mul (ht.pow 2))).mul (hr5.mul (hf.mul hs))))))).add ((((((Wave.nat O r 792).mul ((ha.pow 2).mul hw)).mul ((ht.mul (hp.pow 2)).mul (hs.mul hz))).add ((((Wave.nat O r 8088).mul ((ha.pow 2).mul hw)).mul ((ht.mul hp).mul (hs.mul hz))).neg)).add ((((Wave.nat O r 2280).mul ((ha.pow 2).mul hw)).mul ((ht.mul hp).mul (hs.mul hz1))).add (((((Wave.nat O r 240).mul ((ha.pow 2).mul hw)).mul ((ht.mul hp).mul (hs.mul hz2))).neg).add (((Wave.nat O r 304).mul ((ha.pow 2).mul hw)).mul ((ht.mul hf).mul (hs.mul hz)))))).add (((((Wave.nat O r 192).mul ((ha.pow 2).mul hw)).mul ((ht.mul hf).mul (hs.mul hz1))).add ((((Wave.nat O r 120).mul ((ha.pow 2).mul hw)).mul ((ht.mul hj).mul (hs.mul hz))).add (((Wave.nat O r 6576).mul ((ha.pow 2).mul hw)).mul (ht.mul (hs.mul hz))))).add (((((Wave.nat O r 2792).mul ((ha.pow 2).mul hw)).mul (ht.mul (hs.mul hz1))).neg).add ((((Wave.nat O r 2144).mul ((ha.pow 2).mul hw)).mul (ht.mul (hs.mul hz2))).add ((((Wave.nat O r 680).mul ((ha.pow 2).mul hw)).mul (ht.mul (hs.mul hz3))).neg))))))).add ((((((((Wave.nat O r 240).mul ((ha.pow 2).mul (ht.pow 2))).mul ((hr6.mul hp).mul (hs.mul hz))).add ((((Wave.nat O r 240).mul ((ha.pow 2).mul (ht.pow 2))).mul ((hr6.mul hp).mul (hs.mul hz1))).neg)).add (((((Wave.nat O r 120).mul ((ha.pow 2).mul (ht.pow 2))).mul ((hr6.mul hf).mul (hs.mul hz))).neg).add ((((Wave.nat O r 240).mul ((ha.pow 2).mul (ht.pow 2))).mul (hr6.mul (hs.mul hz1))).add ((((Wave.nat O r 120).mul ((ha.pow 2).mul (ht.pow 2))).mul (hr6.mul (hs.mul hz2))).neg)))).add ((((((Wave.nat O r 744).mul ((ha.pow 2).mul (ht.pow 2))).mul (hp.mul (hs.mul hz))).neg).add (((Wave.nat O r 576).mul ((ha.pow 2).mul (ht.pow 2))).mul (hp.mul (hs.mul hz1)))).add ((((Wave.nat O r 300).mul ((ha.pow 2).mul (ht.pow 2))).mul (hf.mul (hs.mul hz))).add ((((Wave.nat O r 96).mul (ha.pow 2)).mul ((ht.pow 2).mul (hs.mul hz))).add ((((Wave.nat O r 456).mul (ha.pow 2)).mul ((ht.pow 2).mul (hs.mul hz1))).neg))))).add ((((((Wave.nat O r 300).mul (ha.pow 2)).mul ((ht.pow 2).mul (hs.mul hz2))).add ((((Wave.nat O r 960).mul (ha.pow 2)).mul (ht.mul ((hp.pow 2).mul (hz.pow 2)))).neg)).add ((((Wave.nat O r 2496).mul (ha.pow 2)).mul (ht.mul (hp.mul (hz.pow 2)))).add (((((Wave.nat O r 1696).mul ((ha.pow 2).mul ht)).mul (hp.mul (hz.mul hz1))).neg).add ((((Wave.nat O r 96).mul ((ha.pow 2).mul ht)).mul (hp.mul (hz.mul hz2))).neg)))).add ((((((Wave.nat O r 240).mul (ha.pow 2)).mul (ht.mul (hp.mul (hz1.pow 2)))).neg).add ((((Wave.nat O r 384).mul (ha.pow 2)).mul (ht.mul (hf.mul (hz.pow 2)))).add ((((Wave.nat O r 528).mul ((ha.pow 2).mul ht)).mul (hf.mul (hz.mul hz1))).neg))).add (((((Wave.nat O r 192).mul (ha.pow 2)).mul (ht.mul (hj.mul (hz.pow 2)))).neg).add (((((Wave.nat O r 2304).mul (ha.pow 2)).mul (ht.mul (hz.pow 2))).neg).add (((Wave.nat O r 2208).mul (ha.pow 2)).mul (ht.mul (hz.mul hz1)))))))).add ((((((((Wave.nat O r 976).mul (ha.pow 2)).mul (ht.mul (hz.mul hz2))).neg).add (((Wave.nat O r 416).mul (ha.pow 2)).mul (ht.mul (hz.mul hz3)))).add (((((Wave.nat O r 1456).mul (ha.pow 2)).mul (ht.mul (hz1.pow 2))).neg).add ((((Wave.nat O r 720).mul (ha.pow 2)).mul (ht.mul (hz1.mul hz2))).add (((Wave.nat O r 48).mul (ha.pow 2)).mul (ht.mul (hz1.mul hz3)))))).add (((((Wave.nat O r 48).mul (ha.pow 2)).mul (ht.mul (hz2.pow 2))).add (((((Wave.nat O r 144).mul ha).mul (hb.mul (ht.pow 2))).mul ((hr8.mul hp).mul (hs.mul hz))).neg)).add (((((Wave.nat O r 144).mul ha).mul (hb.mul (ht.pow 2))).mul ((hr8.mul hp).mul (hs.mul hz1))).add (((((Wave.nat O r 72).mul ha).mul (hb.mul (ht.pow 2))).mul ((hr8.mul hf).mul (hs.mul hz))).add ((((Wave.nat O r 144).mul (ha.mul hb)).mul (((ht.pow 2).mul hr8).mul (hs.mul hz1))).neg))))).add ((((((Wave.nat O r 72).mul (ha.mul hb)).mul (((ht.pow 2).mul hr8).mul (hs.mul hz2))).add (((((Wave.nat O r 96).mul ha).mul (hlam.mul (hw.pow 2))).mul (((ht.pow 2).mul hp).mul (hs.mul hz))).neg)).add (((((Wave.nat O r 96).mul ha).mul (hlam.mul (hw.pow 2))).mul (((ht.pow 2).mul hp).mul (hs.mul hz1))).add (((((Wave.nat O r 48).mul ha).mul (hlam.mul (hw.pow 2))).mul (((ht.pow 2).mul hf).mul (hs.mul hz))).add ((((Wave.nat O r 96).mul (ha.mul hlam)).mul (((hw.pow 2).mul (ht.pow 2)).mul (hs.mul hz1))).neg)))).add (((((Wave.nat O r 48).mul (ha.mul hlam)).mul (((hw.pow 2).mul (ht.pow 2)).mul (hs.mul hz2))).add ((((((Wave.nat O r 264).mul ha).mul (hw.mul (ht.pow 2))).mul ((hr7.mul hp).mul (hs.mul hz))).neg).add ((((Wave.nat O r 264).mul ha).mul (hw.mul (ht.pow 2))).mul ((hr7.mul hp).mul (hs.mul hz1))))).add (((((Wave.nat O r 132).mul ha).mul (hw.mul (ht.pow 2))).mul ((hr7.mul hf).mul (hs.mul hz))).add (((((Wave.nat O r 264).mul (ha.mul hw)).mul (((ht.pow 2).mul hr7).mul (hs.mul hz1))).neg).add (((Wave.nat O r 132).mul (ha.mul hw)).mul (((ht.pow 2).mul hr7).mul (hs.mul hz2)))))))))) using 1 <;> push_cast <;> ring
+end QSR.Integration.Ord.AxisField.Lower.MixedAK

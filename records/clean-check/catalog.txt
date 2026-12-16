@@ -1,0 +1,29 @@
+2026-12-16T08:31:30+00:00 cwd [PROJECT]/lean/integration/ReviewFinal 
+$ /opt/homebrew/opt/python@3.15/bin/python3.15 -B -u catalog.py '[PROJECT]/lean/integration/ReviewFinal/logs/clean-check'
+LEAN_PATH [PROJECT]/lean/integration/ReviewFinal/clean/build:[PROJECT]/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/Qq/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/aesop/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/batteries/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/importGraph/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/mathlib/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/plausible/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/proofwidgets/.lake/build/lib/lean
+S01 QSR.Target.killing_output_axis_is_circle lean/QSR/AxisCircle.lean direct refs 348
+S02 QSR.DC.Rate.circular_output lean/integration/A24/Assembly24.lean direct refs 49
+S03 QSR.Integration.output_iff_round lean/integration/A25/Assembly25.lean direct refs 17
+S04 QSR.Integration.nonround_six lean/integration/A5/Assembly5.lean direct refs 35
+S05 QSR.Integration.Ord.Lead.nonround_free lean/integration/A13/Assembly13.lean direct refs 46
+S06 QSR.Integration.Ord.nonround_seven lean/integration/A17/FinalReductions.lean direct refs 47
+S07 QSR.Integration.nonround_iff_measured lean/integration/A20/Assembly20.lean direct refs 86
+S08 QSR.Integration.counterexample_iff_field lean/integration/A28/Assembly28.lean direct refs 26
+S09 QSR.Integration.field_iff_general66 lean/integration/A66/Assembly66.lean direct refs 150
+S10 QSR.Integration.conjectureA_iff_exclusions80 lean/integration/A80/Assembly80.lean direct refs 48
+S11 QSR.Integration.not_rotating81 lean/integration/A81/Assembly81.lean direct refs 147
+S12 QSR.Integration.not_line82 lean/integration/A82/Assembly82.lean direct refs 165
+S13 QSR.Integration.not_radial93 lean/integration/A93/Assembly93.lean direct refs 147
+S14 QSR.Integration.no_four158 lean/integration/A158/Assembly158.lean direct refs 9
+S15 QSR.Integration.witness170 lean/integration/A170/Witness170.lean direct refs 75
+S16 QSR.Integration.witness172 lean/integration/A172/Witness172.lean direct refs 195
+S17 QSR.Integration.witness192 lean/integration/A192/Witness192.lean direct refs 32
+S18 QSR.Integration.witness196 lean/integration/A196/Witness196.lean direct refs 30
+S19 QSR.Integration.reject196 lean/integration/W0Uc/FinalUc.lean direct refs 98
+S20 QSR.Integration.witness197 lean/integration/A197/Witness197.lean direct refs 29
+S21 QSR.Integration.conjectureA lean/integration/A197/Witness197.lean direct refs 12
+PASS all 21 statements, 12 supporting results and 29 definitions reached
+PASS printed axiom reports 33
+source 1673051de36c6ab95c1e784143ad726cccf71f64ac41d091c10e990a79aee7e4
+2026-12-16T08:31:30+00:00 
+exit 0

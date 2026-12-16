@@ -1,0 +1,25 @@
+2026-12-16T08:27:48+00:00 cwd [PROJECT]/lean/integration/ReviewFinal 
+$ lean -j1 -s 262144 Analytic.lean
+LEAN_PATH [PROJECT]/lean/integration/ReviewFinal/clean/build:[PROJECT]/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/Qq/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/aesop/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/batteries/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/importGraph/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/mathlib/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/plausible/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/proofwidgets/.lake/build/lib/lean
+@analytic_strongQS_circle_killing_output : ∀ {Ω : Set V} {B u : QSR.Target.Field} {p ψ : Scalar},
+  Domain Ω →
+    Equilibrium Ω B p →
+      StrongQS Ω B p ψ u →
+        ∀ {a o : V} {R₂ : ℝ},
+          a ≠ 0 →
+            0 < R₂ →
+              (∀ (y : V), y ∈ closure Ω ∧ grad ψ y = 0 ↔ a ⬝ᵥ (y - o) = 0 ∧ (y - o) ⬝ᵥ (y - o) = R₂) →
+                AnalyticOnNhd ℝ B Ω →
+                  ∃ c,
+                    c ≠ 0 ∧
+                      (∀ y ∈ closure Ω, QSR.Rotation.K a o y = c • u y) ∧
+                        StrongQS Ω B p (fun y => c * ψ y) (QSR.Rotation.K a o) ∧ Killing Ω (QSR.Rotation.K a o)
+ReviewFinal.analytic_of_axis : (∀ (Ω : Set V) (B : QSR.Target.Field) (p ψ : Scalar) (u : QSR.Target.Field),
+    Domain Ω → Equilibrium Ω B p → StrongQS Ω B p ψ u → AnalyticOnNhd ℝ B Ω → Round Ω ψ) →
+  ∀ (Ω : Set V) (B : QSR.Target.Field) (p : Scalar),
+    Domain Ω →
+      Equilibrium Ω B p → AnalyticOnNhd ℝ B Ω → (∃ ψ u, StrongQS Ω B p ψ u) → ∃ χ K, StrongQS Ω B p χ K ∧ Killing Ω K
+'QSR.Target.analytic_strongQS_circle_killing_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReviewFinal.analytic_of_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-16T08:27:52+00:00 
+exit 0

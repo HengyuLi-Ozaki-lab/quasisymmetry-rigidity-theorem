@@ -1,0 +1,871 @@
+2026-12-16T08:29:47+00:00 cwd [PROJECT]/lean/integration/ReviewFinal 
+$ lean -j1 -s 262144 Milestones.lean
+LEAN_PATH [PROJECT]/lean/integration/ReviewFinal/clean/build:[PROJECT]/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/Qq/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/aesop/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/batteries/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/importGraph/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/mathlib/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/plausible/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/proofwidgets/.lake/build/lib/lean
+@QSR.Target.killing_output_axis_is_circle : ∀ {Ω : Set QSR.LocalJet.V} {B u U : QSR.Target.Field}
+  {p ψ χ : QSR.Target.Scalar},
+  QSR.Target.Domain Ω →
+    QSR.Target.Equilibrium Ω B p →
+      QSR.Target.StrongQS Ω B p ψ u →
+        QSR.Target.StrongQS Ω B p χ U →
+          QSR.Target.Killing Ω U →
+            ∃ a c r,
+              a ≠ 0 ∧
+                0 < r ∧
+                  ∀ (y : QSR.LocalJet.V),
+                    y ∈ closure Ω ∧ QSR.LocalJet.grad ψ y = 0 ↔ a ⬝ᵥ (y - c) = 0 ∧ (y - c) ⬝ᵥ (y - c) = r
+'QSR.Target.killing_output_axis_is_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.DC.Rate.circular_output : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {p ψ : QSR.Target.Scalar}
+  {a o : QSR.LocalJet.V},
+  QSR.Target.Domain Ω →
+    QSR.Target.Equilibrium Ω B p →
+      QSR.Target.StrongQS Ω B p ψ u → QSR.Integration.Centered Ω ψ a o → QSR.Target.ClosedRotationOutput Ω B p ψ a o
+'QSR.DC.Rate.circular_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.output_iff_round : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {p ψ : QSR.Target.Scalar},
+  QSR.Target.Domain Ω →
+    QSR.Target.Equilibrium Ω B p →
+      QSR.Target.StrongQS Ω B p ψ u →
+        ((∃ χ U, QSR.Target.StrongQS Ω B p χ U ∧ QSR.Target.Killing Ω U) ↔ QSR.AxisData.Round Ω ψ)
+'QSR.Integration.output_iff_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.nonround_six : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {p Ψ : QSR.Target.Scalar},
+  QSR.Target.Domain Ω →
+    QSR.Target.Equilibrium Ω B p →
+      QSR.Target.StrongQS Ω B p Ψ u →
+        ¬QSR.AxisData.Round Ω Ψ →
+          ∃ m r,
+            QSR.Integration.Ready u m ∧
+              m.Sections u p r ∧
+                m.CorrectRows r ∧
+                  (((∃ s, QSR.Integration.Pivot.Ordinary m s) ∧
+                      ∀ (K : Set ℝ), IsCompact K → {s | s ∈ K ∧ ¬QSR.Integration.Pivot.Ordinary m s}.Finite) ∨
+                    QSR.Integration.Pivot.PinneyCase m)
+'QSR.Integration.nonround_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.Ord.Lead.nonround_free : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {p Ψ : QSR.Target.Scalar},
+  QSR.Target.Domain Ω →
+    QSR.Target.Equilibrium Ω B p →
+      QSR.Target.StrongQS Ω B p Ψ u →
+        ¬QSR.AxisData.Round Ω Ψ →
+          ∃ m r,
+            QSR.Integration.Ready u m ∧
+              m.Sections u p r ∧
+                m.CorrectRows r ∧
+                  let A := QSR.Integration.Ord.Lead.system m.a m.b m.lam r;
+                  QSR.Integration.Ord.Identification m r A ∧
+                    (∀ (s : ℝ),
+                        A.rowR (QSR.Integration.Ord.jet m s) = 0 ∧
+                          A.rowH (QSR.Integration.Ord.jet m s) (QSR.Integration.Ord.top m s) = 0) ∧
+                      QSR.Integration.Ord.Orbit m A ∧
+                        (QSR.Integration.Ord.FreeArc (QSR.Integration.Pivot.k m) ∨
+                          QSR.Integration.Ord.FreeArc (QSR.Integration.Ord.S m))
+'QSR.Integration.Ord.Lead.nonround_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.Ord.nonround_seven : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {p Ψ : QSR.Target.Scalar},
+  QSR.Target.Domain Ω →
+    QSR.Target.Equilibrium Ω B p →
+      QSR.Target.StrongQS Ω B p Ψ u →
+        ¬QSR.AxisData.Round Ω Ψ →
+          ∃ m r,
+            ∃ (h : QSR.Integration.Ready u m),
+              m.Sections u p r ∧
+                m.CorrectRows r ∧
+                  let A := QSR.Integration.Ord.Lead.system m.a m.b m.lam r;
+                  QSR.Integration.Ord.Identification m r A ∧
+                    (∀ (s : ℝ),
+                        A.rowR (QSR.Integration.Ord.jet m s) = 0 ∧
+                          A.rowH (QSR.Integration.Ord.jet m s) (QSR.Integration.Ord.top m s) = 0) ∧
+                      ∃! P, QSR.Integration.Ord.Seven h A P
+'QSR.Integration.Ord.nonround_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.nonround_iff_measured : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {p Ψ : QSR.Target.Scalar},
+  QSR.Target.Domain Ω →
+    QSR.Target.Equilibrium Ω B p →
+      QSR.Target.StrongQS Ω B p Ψ u → (¬QSR.AxisData.Round Ω Ψ ↔ QSR.Integration.MarkedFailure Ω B p Ψ u)
+'QSR.Integration.nonround_iff_measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.counterexample_iff_field : ¬QSR.Target.ConjectureA ↔
+  ∃ Ω B p ψ u,
+    QSR.Target.Domain Ω ∧
+      QSR.Target.Equilibrium Ω B p ∧ QSR.Target.StrongQS Ω B p ψ u ∧ QSR.Integration.FieldFailure Ω B p ψ u
+'QSR.Integration.counterexample_iff_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.field_iff_general66 : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {p Ψ : QSR.Target.Scalar},
+  QSR.Integration.FieldFailure Ω B p Ψ u ↔ QSR.Integration.CenterFailure66 Ω B p Ψ u
+'QSR.Integration.field_iff_general66' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.conjectureA_iff_exclusions80 : QSR.Target.ConjectureA ↔ QSR.Integration.Exclusions80
+'QSR.Integration.conjectureA_iff_exclusions80' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.not_rotating81 : ¬QSR.Integration.Witness80 6
+'QSR.Integration.not_rotating81' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.not_line82 : ¬QSR.Integration.Witness80 5
+'QSR.Integration.not_line82' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.not_radial93 : ¬QSR.Integration.Witness80 3
+'QSR.Integration.not_radial93' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.no_four158 : ¬QSR.Integration.Witness80 4
+'QSR.Integration.no_four158' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.witness170 : ¬QSR.Integration.Witness80 2
+'QSR.Integration.witness170' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.witness172 : ¬QSR.Integration.Witness80 1
+'QSR.Integration.witness172' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.witness192 : QSR.Integration.Witness80 0 →
+  ∃ Ω B p ψ u m r,
+    ∃ (h : QSR.Integration.Ready u m), QSR.Integration.Data179 h p r ∧ r.p₂ 1 = 0 ∧ QSR.Integration.Bundle191 h r
+'QSR.Integration.witness192' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.witness196 : QSR.Integration.Witness80 0 →
+  ∃ Ω B p ψ u m r,
+    ∃ (h : QSR.Integration.Ready u m), QSR.Integration.Data179 h p r ∧ r.p₂ 1 = 0 ∧ QSR.Integration.Local196 m r
+'QSR.Integration.witness196' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.reject196 : ∀ {Ω : Set QSR.LocalJet.V} {B : QSR.Target.Field} {ψ : QSR.Target.Scalar}
+  {m : QSR.Integration.Mark Ω B ψ} {r : QSR.Integration.Remaining}, QSR.Integration.Local196 m r → False
+'QSR.Integration.reject196' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.witness197 : ¬QSR.Integration.Witness80 0
+'QSR.Integration.witness197' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.conjectureA : QSR.Target.ConjectureA
+'QSR.Integration.conjectureA' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.DC.Rate.all_fronts : QSR.Source.SourceInput
+'QSR.DC.Rate.all_fronts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.Ord.Lead.Perm.Body.FiveJet.no_permanent : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field}
+  {p Ψ : QSR.Target.Scalar} {m : QSR.Integration.Mark Ω B Ψ},
+  QSR.Integration.Ready u m →
+    QSR.Integration.Pivot.PinneyCase m →
+      QSR.Target.Domain Ω → QSR.Target.Equilibrium Ω B p → QSR.Target.StrongQS Ω B p Ψ u → False
+'QSR.Integration.Ord.Lead.Perm.Body.FiveJet.no_permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.Ord.Lead.Perm.Body.FiveJet.verified20 : QSR.Integration.Ord.Lead.Perm.Body.FiveJet.Remaining20
+'QSR.Integration.Ord.Lead.Perm.Body.FiveJet.verified20' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.Ord.AxisField.Fast.measured_three_bound : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field}
+  {Ψ : QSR.Target.Scalar} {m : QSR.Integration.Mark Ω B Ψ} (h : QSR.Integration.Ready u m)
+  (r : QSR.Integration.Remaining)
+  (f :
+    QSR.Integration.Ord.AxisField.Fiber QSR.Integration.Ord.AxisField.δ (QSR.Integration.Ord.AxisField.Third.k h)
+      (QSR.Integration.Ord.AxisField.Third.j h)),
+  QSR.Integration.Ord.AxisField.FieldRows h r →
+    QSR.Integration.Ord.AxisField.MeasuredFiber h f →
+      f.AlgebraicPair ∧
+        QSR.Integration.Ord.AxisField.intrinsic h = QSR.Integration.Ord.AxisField.L h 2 ∧
+          QSR.Integration.Ord.AxisField.L h 2 = f.radialField ∧
+            f.ell ∈ QSR.Integration.Ord.AxisField.L h 2 ∧
+              Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) =
+                  Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.L h 1) ∧
+                Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) ≤ 3
+'QSR.Integration.Ord.AxisField.Fast.measured_three_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.field_iff_general80 : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {p Ψ : QSR.Target.Scalar},
+  QSR.Integration.FieldFailure Ω B p Ψ u ↔ ∃ i, QSR.Integration.CenterFailure80 i Ω B p Ψ u
+'QSR.Integration.field_iff_general80' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.counterexample_iff_general80 : ¬QSR.Target.ConjectureA ↔ ∃ i, QSR.Integration.Witness80 i
+'QSR.Integration.counterexample_iff_general80' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.conjectureA_iff_exclusion172 : QSR.Target.ConjectureA ↔ ¬QSR.Integration.Witness80 0
+'QSR.Integration.conjectureA_iff_exclusion172' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.Data179.noRate : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {p ψ : QSR.Target.Scalar}
+  {m : QSR.Integration.Mark Ω B ψ} {h : QSR.Integration.Ready u m} {r : QSR.Integration.Remaining},
+  QSR.Integration.Data179 h p r → QSR.Integration.Rate191 h r → False
+'QSR.Integration.Data179.noRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.Data179.noThird : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {p ψ : QSR.Target.Scalar}
+  {m : QSR.Integration.Mark Ω B ψ} {h : QSR.Integration.Ready u m} {r : QSR.Integration.Remaining},
+  QSR.Integration.Data179 h p r →
+    QSR.Integration.Common178 h r → QSR.Integration.Ord.AxisField.Lower.Bound0y.tag m r ≠ -169 / 2
+'QSR.Integration.Data179.noThird' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.Data179.noQuick : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {p ψ : QSR.Target.Scalar}
+  {m : QSR.Integration.Mark Ω B ψ} {h : QSR.Integration.Ready u m} {r : QSR.Integration.Remaining},
+  QSR.Integration.Data179 h p r →
+    ∀ {O : ValuationSubring QSR.Integration.Ord.AxisField.K},
+      QSR.Integration.Plain191 m r → QSR.Integration.Quick193 h r O → False
+'QSR.Integration.Data179.noQuick' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.Ord.AxisField.Lower.SlowUa.bezout0 : QSR.Integration.Ord.AxisField.Lower.SlowUa.sumCheck
+    QSR.Integration.Ord.AxisField.Lower.SlowUa.src0A QSR.Integration.Ord.AxisField.Lower.SlowUa.src0B
+    QSR.Integration.Ord.AxisField.Lower.SlowUa.src0C QSR.Integration.Ord.AxisField.Lower.SlowUa.src0D
+    QSR.Integration.Ord.AxisField.Lower.SlowUa.mult0A QSR.Integration.Ord.AxisField.Lower.SlowUa.mult0B
+    QSR.Integration.Ord.AxisField.Lower.SlowUa.mult0C QSR.Integration.Ord.AxisField.Lower.SlowUa.mult0D
+    QSR.Integration.Ord.AxisField.Lower.SlowUa.rhs0 =
+  Bool.true
+'QSR.Integration.Ord.AxisField.Lower.SlowUa.bezout0' depends on axioms: [propext]
+QSR.Integration.Ord.AxisField.Lower.SlowUa.bezout1 : QSR.Integration.Ord.AxisField.Lower.SlowUa.sumCheck
+    QSR.Integration.Ord.AxisField.Lower.SlowUa.src1A QSR.Integration.Ord.AxisField.Lower.SlowUa.src1B
+    QSR.Integration.Ord.AxisField.Lower.SlowUa.src1C QSR.Integration.Ord.AxisField.Lower.SlowUa.src1D
+    QSR.Integration.Ord.AxisField.Lower.SlowUa.mult1A QSR.Integration.Ord.AxisField.Lower.SlowUa.mult1B
+    QSR.Integration.Ord.AxisField.Lower.SlowUa.mult1C QSR.Integration.Ord.AxisField.Lower.SlowUa.mult1D
+    QSR.Integration.Ord.AxisField.Lower.SlowUa.rhs1 =
+  Bool.true
+'QSR.Integration.Ord.AxisField.Lower.SlowUa.bezout1' depends on axioms: [propext]
+def QSR.Target.ConjectureA : Prop :=
+∀ (Ω : Set QSR.LocalJet.V) (B : QSR.Target.Field) (p : QSR.Target.Scalar),
+  QSR.Target.Domain Ω →
+    QSR.Target.Equilibrium Ω B p →
+      (∃ ψ u, QSR.Target.StrongQS Ω B p ψ u) → ∃ ψK uK, QSR.Target.StrongQS Ω B p ψK uK ∧ QSR.Target.Killing Ω uK
+def QSR.AxisData.Round : Set QSR.LocalJet.V → QSR.Target.Scalar → Prop :=
+fun Ω ψ =>
+  ∃ a c r,
+    a ≠ 0 ∧
+      0 < r ∧
+        ∀ (y : QSR.LocalJet.V), y ∈ closure Ω ∧ QSR.LocalJet.grad ψ y = 0 ↔ a ⬝ᵥ (y - c) = 0 ∧ (y - c) ⬝ᵥ (y - c) = r
+def QSR.Target.ClosedRotationOutput : Set QSR.LocalJet.V →
+  QSR.Target.Field → QSR.Target.Scalar → QSR.Target.Scalar → QSR.LocalJet.V → QSR.LocalJet.V → Prop :=
+fun Ω B p ψ a o =>
+  ∃ F,
+    ContDiff ℝ (↑⊤) F ∧
+      (StrictMono F ∨ StrictAnti F) ∧
+        (∀ (t : ℝ), deriv F t ≠ 0) ∧
+          QSR.Target.StrongQS Ω B p (F ∘ ψ) (QSR.Rotation.K a o) ∧
+            QSR.Target.Killing Ω (QSR.Rotation.K a o) ∧
+              ∀ y ∈ frontier Ω,
+                QSR.LocalJet.grad (F ∘ ψ) y ≠ 0 ∧
+                  ∀ (ρ : QSR.Target.Scalar),
+                    QSR.Target.DefinesBoundary Ω y ρ → (fderiv ℝ ρ y) (QSR.Rotation.K a o y) = 0
+structure QSR.Integration.Mark (Ω : Set QSR.LocalJet.V) (B : QSR.Target.Field) (ψ : QSR.Target.Scalar) : Type
+number of parameters: 3
+fields:
+  QSR.Integration.Mark.h : ℝ
+  QSR.Integration.Mark.a : ℝ
+  QSR.Integration.Mark.b : ℝ
+  QSR.Integration.Mark.lam : ℝ
+  QSR.Integration.Mark.x : QSR.LocalJet.V
+  QSR.Integration.Mark.I : Set ℝ
+  QSR.Integration.Mark.γ : ℝ → QSR.LocalJet.V
+  QSR.Integration.Mark.laws : QSR.AxisData.AxisLaws Ω B ψ self.h self.a self.b self.lam
+  QSR.Integration.Mark.arc : QSR.AxisData.MagneticArc Ω B ψ self.x self.I self.γ
+  QSR.Integration.Mark.moving : QSR.AxisData.Moving B self.x
+  QSR.Integration.Mark.unit : ∀ (s : ℝ),
+      (√self.h)⁻¹ * s ∈ self.I →
+        QSR.AxisData.UnitLaws B self.h self.a self.b self.lam (QSR.AxisData.unitCurve self.h self.γ) s
+  QSR.Integration.Mark.rate : ¬(deriv (fun t => QSR.AxisData.curvature B (QSR.AxisData.unitCurve self.h self.γ t) ^ 2)
+            0 =
+          0 ∧
+        QSR.Target.magneticAxisTorsion B self.x = 0)
+constructor:
+  QSR.Integration.Mark.mk {Ω : Set QSR.LocalJet.V} {B : QSR.Target.Field} {ψ : QSR.Target.Scalar} (h a b lam : ℝ)
+    (x : QSR.LocalJet.V) (I : Set ℝ) (γ : ℝ → QSR.LocalJet.V) (laws : QSR.AxisData.AxisLaws Ω B ψ h a b lam)
+    (arc : QSR.AxisData.MagneticArc Ω B ψ x I γ) (moving : QSR.AxisData.Moving B x)
+    (unit : ∀ (s : ℝ), (√h)⁻¹ * s ∈ I → QSR.AxisData.UnitLaws B h a b lam (QSR.AxisData.unitCurve h γ) s)
+    (rate :
+      ¬(deriv (fun t => QSR.AxisData.curvature B (QSR.AxisData.unitCurve h γ t) ^ 2) 0 = 0 ∧
+          QSR.Target.magneticAxisTorsion B x = 0)) :
+    QSR.Integration.Mark Ω B ψ
+structure QSR.Integration.Remaining : Type
+number of parameters: 0
+fields:
+  QSR.Integration.Remaining.K₀ : ℝ
+  QSR.Integration.Remaining.C₂ : ℝ
+  QSR.Integration.Remaining.n₂ : ℝ
+  QSR.Integration.Remaining.p₂ : Fin 3 → ℝ
+  QSR.Integration.Remaining.m₂ : Fin 3 → ℝ
+  QSR.Integration.Remaining.f₃ : Fin 4 → ℝ
+  QSR.Integration.Remaining.m₃ : Fin 4 → ℝ
+  QSR.Integration.Remaining.f₄ : Fin 5 → ℝ
+constructor:
+  QSR.Integration.Remaining.mk (K₀ C₂ n₂ : ℝ) (p₂ m₂ : Fin 3 → ℝ) (f₃ m₃ : Fin 4 → ℝ) (f₄ : Fin 5 → ℝ) :
+    QSR.Integration.Remaining
+structure QSR.Integration.Ready {Ω : Set QSR.LocalJet.V} {B : QSR.Target.Field} {ψ : QSR.Target.Scalar}
+  (u : QSR.Target.Field) (m : QSR.Integration.Mark Ω B ψ) : Prop
+number of parameters: 5
+fields:
+  QSR.Integration.Ready.full : m.I = Set.univ
+  QSR.Integration.Ready.calibrated : QSR.AxisData.FirstFrame Ω B u ψ m.h m.a m.b
+  QSR.Integration.Ready.periodic : ∃ P, 0 < P ∧ Function.Periodic m.path P
+  QSR.Integration.Ready.analytic : ∀ (s : ℝ),
+      AnalyticAt ℝ m.path s ∧
+        AnalyticAt ℝ (QSR.AxisData.curvature B ∘ m.path) s ∧
+          AnalyticAt ℝ (QSR.Target.magneticAxisTorsion B ∘ m.path) s ∧
+            AnalyticAt ℝ (QSR.AxisData.w B m.a ∘ m.path) s ∧ AnalyticAt ℝ (QSR.Target.magneticAxisShear B ∘ m.path) s
+  QSR.Integration.Ready.curl : ∀ (r : QSR.Integration.Remaining) (s : ↑m.interval),
+      QSR.Projection.Gauged.axialCurl (QSR.Projection.Gauged.frame (m.params r)) s = m.lam
+constructor:
+  QSR.Integration.Ready.mk {Ω : Set QSR.LocalJet.V} {B : QSR.Target.Field} {ψ : QSR.Target.Scalar}
+    {u : QSR.Target.Field} {m : QSR.Integration.Mark Ω B ψ} (full : m.I = Set.univ)
+    (calibrated : QSR.AxisData.FirstFrame Ω B u ψ m.h m.a m.b) (periodic : ∃ P, 0 < P ∧ Function.Periodic m.path P)
+    (analytic :
+      ∀ (s : ℝ),
+        AnalyticAt ℝ m.path s ∧
+          AnalyticAt ℝ (QSR.AxisData.curvature B ∘ m.path) s ∧
+            AnalyticAt ℝ (QSR.Target.magneticAxisTorsion B ∘ m.path) s ∧
+              AnalyticAt ℝ (QSR.AxisData.w B m.a ∘ m.path) s ∧ AnalyticAt ℝ (QSR.Target.magneticAxisShear B ∘ m.path) s)
+    (curl :
+      ∀ (r : QSR.Integration.Remaining) (s : ↑m.interval),
+        QSR.Projection.Gauged.axialCurl (QSR.Projection.Gauged.frame (m.params r)) s = m.lam) :
+    QSR.Integration.Ready u m
+def QSR.Integration.Mark.Sections : {Ω : Set QSR.LocalJet.V} →
+  {B : QSR.Target.Field} →
+    {Ψ : QSR.Target.Scalar} →
+      QSR.Integration.Mark Ω B Ψ → QSR.Target.Field → QSR.Target.Scalar → QSR.Integration.Remaining → Prop :=
+fun {Ω} {B} {Ψ} m u p r =>
+  ∃ c q e P C F A l x y z,
+    q ^ 2 = m.h ∧
+      QSR.Physical.Profiles (m.params r) c q e P C ∧
+        ∀ (i : ↑m.interval),
+          F (↑i, 0) = m.path ↑i ∧
+            QSR.Physical.SectionData Ω B u p Ψ (m.params r) l (QSR.Projection.Gauged.immersion (m.params r) x y z) c q e
+              P C i (↑i) (A i) F
+def QSR.Integration.Mark.CorrectRows : {Ω : Set QSR.LocalJet.V} →
+  {B : QSR.Target.Field} → {Ψ : QSR.Target.Scalar} → QSR.Integration.Mark Ω B Ψ → QSR.Integration.Remaining → Prop :=
+fun {Ω} {B} {Ψ} m r =>
+  QSR.Projection.six (QSR.Projection.Gauged.frame (m.params r)) (QSR.Projection.Gauged.completeLayers (m.params r))
+def QSR.Integration.Pivot.Ordinary : {Ω : Set QSR.LocalJet.V} →
+  {B : QSR.Target.Field} → {ψ : QSR.Target.Scalar} → QSR.Integration.Mark Ω B ψ → ℝ → Prop :=
+fun {Ω} {B} {ψ} m s => QSR.Integration.Pivot.P m s ≠ 0 ∨ QSR.Integration.Pivot.Q m s ≠ 0
+structure QSR.Integration.Pivot.PinneyCase {Ω : Set QSR.LocalJet.V} {B : QSR.Target.Field} {ψ : QSR.Target.Scalar}
+  (m : QSR.Integration.Mark Ω B ψ) : Prop
+number of parameters: 4
+fields:
+  QSR.Integration.Pivot.PinneyCase.singular : ∀ (s : ℝ), ¬QSR.Integration.Pivot.Ordinary m s
+  QSR.Integration.Pivot.PinneyCase.nonconstant : ∃ s, QSR.Integration.Pivot.k m s ≠ QSR.Integration.Pivot.k m 0
+  QSR.Integration.Pivot.PinneyCase.pinney : ∀ (s : ℝ),
+      HasDerivAt (deriv (QSR.Integration.Pivot.k m))
+        (m.a ^ 2 / QSR.Integration.Pivot.k m s ^ 3 - m.a * m.b * QSR.Integration.Pivot.k m s) s
+  QSR.Integration.Pivot.PinneyCase.signs : 0 < QSR.Integration.Pivot.c m ∧
+      2 * QSR.Integration.Pivot.c m < QSR.Integration.Pivot.M m
+  QSR.Integration.Pivot.PinneyCase.laws : ∀ (s : ℝ),
+      0 < QSR.Integration.Pivot.X m s ∧
+        HasDerivAt (QSR.Integration.Pivot.X m) (2 * QSR.Integration.Pivot.Y m s) s ∧
+          HasDerivAt (QSR.Integration.Pivot.Y m) (QSR.Integration.Pivot.M m - 2 * QSR.Integration.Pivot.X m s) s ∧
+            QSR.Integration.Pivot.Y m s ^ 2 =
+                QSR.Integration.Pivot.M m * QSR.Integration.Pivot.X m s - QSR.Integration.Pivot.X m s ^ 2 -
+                  QSR.Integration.Pivot.c m ^ 2 ∧
+              QSR.Integration.Pivot.torsion m s =
+                QSR.Integration.Pivot.t₀ m + QSR.Integration.Pivot.c m / QSR.Integration.Pivot.X m s
+  QSR.Integration.Pivot.PinneyCase.shear : ∀ (s : ℝ),
+      QSR.Integration.Pivot.f m ^ 2 * QSR.Target.magneticAxisShear B (m.path (s / QSR.Integration.Pivot.f m)) /
+          QSR.Integration.Pivot.orient m =
+        -QSR.Integration.Pivot.Y m s / (QSR.Integration.Pivot.c m * QSR.Integration.Pivot.X m s)
+  QSR.Integration.Pivot.PinneyCase.independent : ∀ (A D : Polynomial ℝ),
+      (∀ (s : ℝ),
+          Polynomial.eval (QSR.Integration.Pivot.X m s) A +
+              QSR.Integration.Pivot.Y m s * Polynomial.eval (QSR.Integration.Pivot.X m s) D =
+            0) →
+        A = 0 ∧ D = 0
+constructor:
+  QSR.Integration.Pivot.PinneyCase.mk {Ω : Set QSR.LocalJet.V} {B : QSR.Target.Field} {ψ : QSR.Target.Scalar}
+    {m : QSR.Integration.Mark Ω B ψ} (singular : ∀ (s : ℝ), ¬QSR.Integration.Pivot.Ordinary m s)
+    (nonconstant : ∃ s, QSR.Integration.Pivot.k m s ≠ QSR.Integration.Pivot.k m 0)
+    (pinney :
+      ∀ (s : ℝ),
+        HasDerivAt (deriv (QSR.Integration.Pivot.k m))
+          (m.a ^ 2 / QSR.Integration.Pivot.k m s ^ 3 - m.a * m.b * QSR.Integration.Pivot.k m s) s)
+    (signs : 0 < QSR.Integration.Pivot.c m ∧ 2 * QSR.Integration.Pivot.c m < QSR.Integration.Pivot.M m)
+    (laws :
+      ∀ (s : ℝ),
+        0 < QSR.Integration.Pivot.X m s ∧
+          HasDerivAt (QSR.Integration.Pivot.X m) (2 * QSR.Integration.Pivot.Y m s) s ∧
+            HasDerivAt (QSR.Integration.Pivot.Y m) (QSR.Integration.Pivot.M m - 2 * QSR.Integration.Pivot.X m s) s ∧
+              QSR.Integration.Pivot.Y m s ^ 2 =
+                  QSR.Integration.Pivot.M m * QSR.Integration.Pivot.X m s - QSR.Integration.Pivot.X m s ^ 2 -
+                    QSR.Integration.Pivot.c m ^ 2 ∧
+                QSR.Integration.Pivot.torsion m s =
+                  QSR.Integration.Pivot.t₀ m + QSR.Integration.Pivot.c m / QSR.Integration.Pivot.X m s)
+    (shear :
+      ∀ (s : ℝ),
+        QSR.Integration.Pivot.f m ^ 2 * QSR.Target.magneticAxisShear B (m.path (s / QSR.Integration.Pivot.f m)) /
+            QSR.Integration.Pivot.orient m =
+          -QSR.Integration.Pivot.Y m s / (QSR.Integration.Pivot.c m * QSR.Integration.Pivot.X m s))
+    (independent :
+      ∀ (A D : Polynomial ℝ),
+        (∀ (s : ℝ),
+            Polynomial.eval (QSR.Integration.Pivot.X m s) A +
+                QSR.Integration.Pivot.Y m s * Polynomial.eval (QSR.Integration.Pivot.X m s) D =
+              0) →
+          A = 0 ∧ D = 0) :
+    QSR.Integration.Pivot.PinneyCase m
+structure QSR.Integration.Ord.Obstruction {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {Ψ : QSR.Target.Scalar}
+  {m : QSR.Integration.Mark Ω B Ψ} (h : QSR.Integration.Ready u m) (A : QSR.Integration.Ord.Data) (P : ℝ) : Prop
+number of parameters: 8
+fields:
+  QSR.Integration.Ord.Obstruction.trajectory : QSR.Integration.Ord.Orbit m A
+  QSR.Integration.Ord.Obstruction.period : QSR.Integration.Ord.Primitive m P
+  QSR.Integration.Ord.Obstruction.frenet : IsLeast
+      {d | (Function.Periodic (QSR.Integration.Pivot.k m) d ∧ Function.Periodic (QSR.Integration.Pivot.T m) d) ∧ 0 < d}
+      P
+  QSR.Integration.Ord.Obstruction.exceptional : ∀ (a : ℝ),
+      {s | s ∈ Set.Ico a (a + P) ∧ ¬QSR.Integration.Pivot.Ordinary m s}.Finite
+  QSR.Integration.Ord.Obstruction.embedded : ∀ (a : ℝ),
+      Set.InjOn (QSR.Integration.Ord.jet m) {s | s ∈ Set.Ico a (a + P) ∧ QSR.Integration.Pivot.Ordinary m s}
+  QSR.Integration.Ord.Obstruction.free : QSR.Integration.Ord.FreeArc (QSR.Integration.Pivot.k m) ∨
+      QSR.Integration.Ord.FreeArc (QSR.Integration.Ord.S m)
+  QSR.Integration.Ord.Obstruction.returns : ∀ z ∈ QSR.Integration.Ord.AxisField.intrinsic h,
+      QSR.Integration.Ord.AxisField.Returns P z
+  QSR.Integration.Ord.Obstruction.notSimple : ∀ (f : ℝ → ℝ) (hf : ∀ (x : ℝ), AnalyticAt ℝ f x),
+      QSR.Integration.Ord.AxisField.intrinsic h ≠
+        ℂ⟮QSR.Integration.Ord.AxisField.inc (QSR.Integration.Ord.AxisField.lift f hf)⟯
+  QSR.Integration.Ord.Obstruction.transcendental : ∃ z, Transcendental ℂ z
+constructor:
+  QSR.Integration.Ord.Obstruction.mk {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {Ψ : QSR.Target.Scalar}
+    {m : QSR.Integration.Mark Ω B Ψ} {h : QSR.Integration.Ready u m} {A : QSR.Integration.Ord.Data} {P : ℝ}
+    (trajectory : QSR.Integration.Ord.Orbit m A) (period : QSR.Integration.Ord.Primitive m P)
+    (frenet :
+      IsLeast
+        {d |
+          (Function.Periodic (QSR.Integration.Pivot.k m) d ∧ Function.Periodic (QSR.Integration.Pivot.T m) d) ∧ 0 < d}
+        P)
+    (exceptional : ∀ (a : ℝ), {s | s ∈ Set.Ico a (a + P) ∧ ¬QSR.Integration.Pivot.Ordinary m s}.Finite)
+    (embedded :
+      ∀ (a : ℝ), Set.InjOn (QSR.Integration.Ord.jet m) {s | s ∈ Set.Ico a (a + P) ∧ QSR.Integration.Pivot.Ordinary m s})
+    (free :
+      QSR.Integration.Ord.FreeArc (QSR.Integration.Pivot.k m) ∨ QSR.Integration.Ord.FreeArc (QSR.Integration.Ord.S m))
+    (returns : ∀ z ∈ QSR.Integration.Ord.AxisField.intrinsic h, QSR.Integration.Ord.AxisField.Returns P z)
+    (notSimple :
+      ∀ (f : ℝ → ℝ) (hf : ∀ (x : ℝ), AnalyticAt ℝ f x),
+        QSR.Integration.Ord.AxisField.intrinsic h ≠
+          ℂ⟮QSR.Integration.Ord.AxisField.inc (QSR.Integration.Ord.AxisField.lift f hf)⟯)
+    (transcendental : ∃ z, Transcendental ℂ z) : QSR.Integration.Ord.Obstruction h A P
+structure QSR.Integration.Ord.Seven {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {Ψ : QSR.Target.Scalar}
+  {m : QSR.Integration.Mark Ω B Ψ} (h : QSR.Integration.Ready u m) (A : QSR.Integration.Ord.Data) (P : ℝ) : Prop
+number of parameters: 8
+parents:
+  QSR.Integration.Ord.Seven.toObstruction : QSR.Integration.Ord.Obstruction h A P
+fields:
+  QSR.Integration.Ord.Obstruction.trajectory : QSR.Integration.Ord.Orbit m A
+  QSR.Integration.Ord.Obstruction.period : QSR.Integration.Ord.Primitive m P
+  QSR.Integration.Ord.Obstruction.frenet : IsLeast
+      {d | (Function.Periodic (QSR.Integration.Pivot.k m) d ∧ Function.Periodic (QSR.Integration.Pivot.T m) d) ∧ 0 < d}
+      P
+  QSR.Integration.Ord.Obstruction.exceptional : ∀ (a : ℝ),
+      {s | s ∈ Set.Ico a (a + P) ∧ ¬QSR.Integration.Pivot.Ordinary m s}.Finite
+  QSR.Integration.Ord.Obstruction.embedded : ∀ (a : ℝ),
+      Set.InjOn (QSR.Integration.Ord.jet m) {s | s ∈ Set.Ico a (a + P) ∧ QSR.Integration.Pivot.Ordinary m s}
+  QSR.Integration.Ord.Obstruction.free : QSR.Integration.Ord.FreeArc (QSR.Integration.Pivot.k m) ∨
+      QSR.Integration.Ord.FreeArc (QSR.Integration.Ord.S m)
+  QSR.Integration.Ord.Obstruction.returns : ∀ z ∈ QSR.Integration.Ord.AxisField.intrinsic h,
+      QSR.Integration.Ord.AxisField.Returns P z
+  QSR.Integration.Ord.Obstruction.notSimple : ∀ (f : ℝ → ℝ) (hf : ∀ (x : ℝ), AnalyticAt ℝ f x),
+      QSR.Integration.Ord.AxisField.intrinsic h ≠
+        ℂ⟮QSR.Integration.Ord.AxisField.inc (QSR.Integration.Ord.AxisField.lift f hf)⟯
+  QSR.Integration.Ord.Obstruction.transcendental : ∃ z, Transcendental ℂ z
+  QSR.Integration.Ord.Seven.closed : QSR.Integration.Ord.AxisField.intrinsic h = QSR.Integration.Ord.AxisField.L h 3
+  QSR.Integration.Ord.Seven.generators : ∃ b,
+      QSR.Integration.Ord.AxisField.intrinsic h =
+        QSR.Integration.Ord.AxisField.Principal.chart QSR.Integration.Ord.AxisField.δ
+          (QSR.Integration.Ord.AxisField.inc (QSR.Integration.Ord.AxisField.curvature h))
+          (QSR.Integration.Ord.AxisField.inc (QSR.Integration.Ord.AxisField.shear h)) b
+  QSR.Integration.Ord.Seven.bounds : 1 ≤ Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) ∧
+      Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) ≤ 7
+constructor:
+  QSR.Integration.Ord.Seven.mk {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {Ψ : QSR.Target.Scalar}
+    {m : QSR.Integration.Mark Ω B Ψ} {h : QSR.Integration.Ready u m} {A : QSR.Integration.Ord.Data} {P : ℝ}
+    (toObstruction : QSR.Integration.Ord.Obstruction h A P)
+    (closed : QSR.Integration.Ord.AxisField.intrinsic h = QSR.Integration.Ord.AxisField.L h 3)
+    (generators :
+      ∃ b,
+        QSR.Integration.Ord.AxisField.intrinsic h =
+          QSR.Integration.Ord.AxisField.Principal.chart QSR.Integration.Ord.AxisField.δ
+            (QSR.Integration.Ord.AxisField.inc (QSR.Integration.Ord.AxisField.curvature h))
+            (QSR.Integration.Ord.AxisField.inc (QSR.Integration.Ord.AxisField.shear h)) b)
+    (bounds :
+      1 ≤ Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) ∧
+        Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) ≤ 7) :
+    QSR.Integration.Ord.Seven h A P
+field notation resolution order:
+  QSR.Integration.Ord.Seven, QSR.Integration.Ord.Obstruction
+def QSR.Integration.MarkedFailure : Set QSR.LocalJet.V →
+  QSR.Target.Field → QSR.Target.Scalar → QSR.Target.Scalar → QSR.Target.Field → Prop :=
+fun Ω B p Ψ u =>
+  ∃ m r,
+    ∃ (h : QSR.Integration.Ready u m),
+      m.Sections u p r ∧
+        m.CorrectRows r ∧
+          let A := QSR.Integration.Ord.Lead.system m.a m.b m.lam r;
+          QSR.Integration.Ord.Identification m r A ∧
+            (∀ (s : ℝ),
+                A.rowR (QSR.Integration.Ord.jet m s) = 0 ∧
+                  A.rowH (QSR.Integration.Ord.jet m s) (QSR.Integration.Ord.top m s) = 0) ∧
+              (∃! P, QSR.Integration.Ord.Seven h A P) ∧
+                ∃ f, QSR.Integration.Ord.AxisField.MeasuredFiber h f ∧ QSR.Integration.Ord.AxisField.Alternatives h f
+def QSR.Integration.Ord.AxisField.MeasuredFiber : {Ω : Set QSR.LocalJet.V} →
+  {B u : QSR.Target.Field} →
+    {Ψ : QSR.Target.Scalar} →
+      {m : QSR.Integration.Mark Ω B Ψ} →
+        (h : QSR.Integration.Ready u m) →
+          QSR.Integration.Ord.AxisField.Fiber QSR.Integration.Ord.AxisField.δ
+              (QSR.Integration.Ord.AxisField.inc (QSR.Integration.Ord.AxisField.curvature h))
+              (QSR.Integration.Ord.AxisField.inc (QSR.Integration.Ord.AxisField.shear h)) →
+            Prop :=
+fun {Ω} {B u} {Ψ} {m} h f =>
+  (∃ p q,
+      f.p = QSR.Integration.Ord.AxisField.inc p ∧
+        f.q = QSR.Integration.Ord.AxisField.inc q ∧
+          (∀ (s : ℝ), ↑p s = ↑(QSR.Integration.Pivot.P m s)) ∧ ∀ (s : ℝ), ↑q s = ↑(QSR.Integration.Pivot.Q m s)) ∧
+    f.N ≠ 0 ∧
+      f.z ≠ 0 ∧
+        QSR.Integration.Ord.AxisField.inc (QSR.Integration.Ord.AxisField.curvature h) ^ 3 *
+              QSR.Integration.Ord.AxisField.inc (QSR.Integration.Ord.AxisField.deltaSection h) =
+            (algebraMap ℂ QSR.Integration.Ord.AxisField.K) ↑m.a * f.N ∧
+          QSR.Integration.Ord.AxisField.L h 1 = IntermediateField.adjoin ℂ f.first ∧
+            QSR.Integration.Ord.AxisField.L h 2 = IntermediateField.adjoin ℂ f.second ∧
+              QSR.Integration.Ord.AxisField.δ f.s ∈ QSR.Integration.Ord.AxisField.L h 2 ∧
+                QSR.Integration.Ord.AxisField.L h 3 = IntermediateField.adjoin ℂ f.third ∧
+                  QSR.Integration.Ord.AxisField.intrinsic h = IntermediateField.adjoin ℂ f.third
+def QSR.Integration.Ord.AxisField.Alternatives : {Ω : Set QSR.LocalJet.V} →
+  {B u : QSR.Target.Field} →
+    {Ψ : QSR.Target.Scalar} →
+      {m : QSR.Integration.Mark Ω B Ψ} →
+        (h : QSR.Integration.Ready u m) →
+          QSR.Integration.Ord.AxisField.Fiber QSR.Integration.Ord.AxisField.δ
+              (QSR.Integration.Ord.AxisField.inc (QSR.Integration.Ord.AxisField.curvature h))
+              (QSR.Integration.Ord.AxisField.inc (QSR.Integration.Ord.AxisField.shear h)) →
+            Prop :=
+fun {Ω} {B u} {Ψ} {m} h f =>
+  (Transcendental (↥(QSR.Integration.Ord.AxisField.L h 1)) f.s ∨
+      Transcendental (↥(QSR.Integration.Ord.AxisField.L h 1)) f.m) ∨
+    f.AlgebraicPair ∧
+      QSR.Integration.Ord.AxisField.intrinsic h = QSR.Integration.Ord.AxisField.L h 2 ∧
+        f.ell ∈ QSR.Integration.Ord.AxisField.L h 2 ∧
+          (QSR.Integration.Ord.AxisField.BaseIndependent h ∧
+              Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) = 4 ∨
+            ¬QSR.Integration.Ord.AxisField.BaseIndependent h ∧
+              (Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) = 1 ∨
+                Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) = 2 ∨
+                  Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) = 3))
+def QSR.Integration.Ord.AxisField.RadialBound : {Ω : Set QSR.LocalJet.V} →
+  {B u : QSR.Target.Field} →
+    {Ψ : QSR.Target.Scalar} →
+      {m : QSR.Integration.Mark Ω B Ψ} →
+        (h : QSR.Integration.Ready u m) →
+          QSR.Integration.Ord.AxisField.Fiber QSR.Integration.Ord.AxisField.δ
+              (QSR.Integration.Ord.AxisField.inc (QSR.Integration.Ord.AxisField.curvature h))
+              (QSR.Integration.Ord.AxisField.inc (QSR.Integration.Ord.AxisField.shear h)) →
+            Prop :=
+fun {Ω} {B u} {Ψ} {m} h f =>
+  ∀ (O : ValuationSubring QSR.Integration.Ord.AxisField.K),
+    (∀ x ∈ QSR.Integration.Ord.AxisField.L h 1, x ∈ O) →
+      ∀ (c : QSR.Integration.Ord.AxisField.Scale O f.s f.m), ↑c.e * QSR.Integration.Ord.AxisField.δ f.s ∈ O
+def QSR.Integration.Ord.AxisField.FieldRows : {Ω : Set QSR.LocalJet.V} →
+  {B u : QSR.Target.Field} →
+    {Ψ : QSR.Target.Scalar} →
+      {m : QSR.Integration.Mark Ω B Ψ} → QSR.Integration.Ready u m → QSR.Integration.Remaining → Prop :=
+fun {Ω} {B u} {Ψ} {m} h r =>
+  QSR.Projection.six (QSR.Projection.Gauged.frame (QSR.Integration.Ord.AxisField.domainParams h r))
+    (QSR.Projection.Gauged.completeLayers (QSR.Integration.Ord.AxisField.domainParams h r))
+def QSR.Integration.FieldFailure : Set QSR.LocalJet.V →
+  QSR.Target.Field → QSR.Target.Scalar → QSR.Target.Scalar → QSR.Target.Field → Prop :=
+fun Ω B p Ψ u =>
+  ∃ m r,
+    ∃ (h : QSR.Integration.Ready u m),
+      m.Sections u p r ∧
+        QSR.Integration.Ord.AxisField.FieldRows h r ∧
+          let A := QSR.Integration.Ord.Lead.system m.a m.b m.lam r;
+          QSR.Integration.Ord.Identification m r A ∧
+            (∀ (s : ℝ),
+                A.rowR (QSR.Integration.Ord.jet m s) = 0 ∧
+                  A.rowH (QSR.Integration.Ord.jet m s) (QSR.Integration.Ord.top m s) = 0) ∧
+              (∃! P, QSR.Integration.Ord.Seven h A P) ∧
+                ∃ f,
+                  QSR.Integration.Ord.AxisField.MeasuredFiber h f ∧
+                    QSR.Integration.Ord.AxisField.Alternatives h f ∧ QSR.Integration.Ord.AxisField.RadialBound h f
+def QSR.Integration.Ord.AxisField.intrinsic : {Ω : Set QSR.LocalJet.V} →
+  {B u : QSR.Target.Field} →
+    {Ψ : QSR.Target.Scalar} →
+      {m : QSR.Integration.Mark Ω B Ψ} →
+        QSR.Integration.Ready u m → IntermediateField ℂ QSR.Integration.Ord.AxisField.K :=
+fun {Ω} {B u} {Ψ} {m} h =>
+  QSR.Integration.Ord.AxisField.generated QSR.Integration.Ord.AxisField.δ
+    (QSR.Integration.Ord.AxisField.inc (QSR.Integration.Ord.AxisField.curvature h))
+    (QSR.Integration.Ord.AxisField.inc (QSR.Integration.Ord.AxisField.shear h))
+def QSR.Integration.CenterFailure66 : Set QSR.LocalJet.V →
+  QSR.Target.Field → QSR.Target.Scalar → QSR.Target.Scalar → QSR.Target.Field → Prop :=
+fun Ω B p Ψ u =>
+  ∃ m r,
+    ∃ (h : QSR.Integration.Ready u m),
+      m.Sections u p r ∧
+        QSR.Integration.Ord.AxisField.FieldRows h r ∧
+          let A := QSR.Integration.Ord.Lead.system m.a m.b m.lam r;
+          QSR.Integration.Ord.Identification m r A ∧
+            (∀ (s : ℝ),
+                A.rowR (QSR.Integration.Ord.jet m s) = 0 ∧
+                  A.rowH (QSR.Integration.Ord.jet m s) (QSR.Integration.Ord.top m s) = 0) ∧
+              (∃! P, QSR.Integration.Ord.Seven h A P) ∧
+                ∃ f,
+                  QSR.Integration.Ord.AxisField.MeasuredFiber h f ∧
+                    QSR.Integration.Ord.AxisField.Alternatives h f ∧
+                      QSR.Integration.Ord.AxisField.RadialBound h f ∧
+                        ¬QSR.Integration.Ord.AxisField.Lower.VelocityThree h ∧
+                          ¬QSR.Integration.Ord.AxisField.BaseIndependent h ∧
+                            f.AlgebraicPair ∧
+                              QSR.Integration.Ord.AxisField.intrinsic h = QSR.Integration.Ord.AxisField.L h 2 ∧
+                                QSR.Integration.Ord.AxisField.L h 2 = f.radialField ∧
+                                  f.ell ∈ QSR.Integration.Ord.AxisField.L h 2 ∧
+                                    Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) =
+                                        Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.L h 1) ∧
+                                      Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) ≤ 3 ∧
+                                        (Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) = 3 →
+                                            QSR.Integration.Ord.AxisField.Lower.CurvatureThree h) ∧
+                                          (Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) = 2 →
+                                            QSR.Integration.Ord.AxisField.Lower.CurvatureTwo h ∨
+                                              Transcendental ℂ (QSR.Integration.Ord.AxisField.Third.k h) ∧
+                                                  IsAlgebraic (↥ℂ⟮QSR.Integration.Ord.AxisField.Third.k h⟯)
+                                                      (QSR.Integration.Ord.AxisField.Lower.W h) ∧
+                                                    QSR.Integration.Ord.AxisField.Lower.FastTwo h
+                                                      (QSR.Integration.Ord.AxisField.Third.k h)
+                                                      (QSR.Integration.Ord.AxisField.Lower.X h) ∨
+                                                IsAlgebraic ℂ (QSR.Integration.Ord.AxisField.Third.k h) ∧
+                                                  QSR.Integration.Ord.AxisField.Lower.FastTwo h
+                                                    (QSR.Integration.Ord.AxisField.Lower.W h)
+                                                    (QSR.Integration.Ord.AxisField.Lower.U h))
+def QSR.Integration.Ord.AxisField.Lower.Selected80 : {Ω : Set QSR.LocalJet.V} →
+  {B u : QSR.Target.Field} →
+    {Ψ : QSR.Target.Scalar} → {m : QSR.Integration.Mark Ω B Ψ} → QSR.Integration.Ready u m → Fin 7 → Prop :=
+fun {Ω} {B u} {Ψ} {m} h i =>
+  i = 0 ∧ Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) ≤ 1 ∨
+    i = 1 ∧ Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) = 2 ∨
+      Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) = 3 ∧
+        ∃ O,
+          ∃ (co : QSR.Integration.Ord.AxisField.ConstantsIn O),
+            ∃ w v η,
+              QSR.Integration.Ord.AxisField.Reduces O (QSR.Integration.Ord.AxisField.Third.k h)⁻¹ 0 ∧
+                QSR.Integration.Ord.AxisField.Reduces O (QSR.Integration.Ord.AxisField.Lower.W h) w ∧
+                  QSR.Integration.Ord.AxisField.Reduces O (QSR.Integration.Ord.AxisField.Lower.U h) v ∧
+                    QSR.Integration.Ord.AxisField.Lower.Controlled67 h O ∧
+                      AlgebraicIndependent ℂ ![w, v] ∧
+                        QSR.Integration.Ord.AxisField.Lower.Tangent69 h O η ∧
+                          QSR.Integration.Ord.AxisField.Lower.Edge70 h O co η v ∧
+                            (QSR.Integration.Ord.AxisField.Reduces O
+                                  (η / (QSR.Integration.Ord.AxisField.Third.k h)⁻¹ ^ 2) 0 →
+                                QSR.Integration.Ord.AxisField.Lower.Vertical71 h O η ∧
+                                  QSR.Integration.Ord.AxisField.Lower.Directions79 h O co η v) ∧
+                              (∀
+                                  z ∈
+                                    IntermediateField.adjoin ℂ
+                                      (Set.range
+                                        ![QSR.Integration.Ord.AxisField.Lower.W h,
+                                          QSR.Integration.Ord.AxisField.Lower.U h]),
+                                  z ∈ O) ∧
+                                η / (QSR.Integration.Ord.AxisField.Third.k h)⁻¹ ^ 2 ∈ O ∧
+                                  QSR.Integration.Ord.AxisField.Lower.X h ≠ 0 ∧
+                                    QSR.Integration.Ord.AxisField.Third.k h ^ 2 /
+                                          QSR.Integration.Ord.AxisField.Lower.X h ∈
+                                        O ∧
+                                      ∃ y,
+                                        y ≠ 0 ∧
+                                          QSR.Integration.Ord.AxisField.Reduces O
+                                              (η *
+                                                QSR.Integration.Ord.AxisField.δ
+                                                  (QSR.Integration.Ord.AxisField.Lower.U h))
+                                              y ∧
+                                            (i = 2 ∧
+                                                ¬QSR.Integration.Ord.AxisField.Reduces O
+                                                    (η / (QSR.Integration.Ord.AxisField.Third.k h)⁻¹ ^ 2) 0 ∨
+                                              QSR.Integration.Ord.AxisField.Reduces O
+                                                  (η / (QSR.Integration.Ord.AxisField.Third.k h)⁻¹ ^ 2) 0 ∧
+                                                QSR.Integration.Ord.AxisField.Lower.Fast80 h O co η v i)
+def QSR.Integration.CenterFailure80 : Fin 7 →
+  Set QSR.LocalJet.V → QSR.Target.Field → QSR.Target.Scalar → QSR.Target.Scalar → QSR.Target.Field → Prop :=
+fun i Ω B p Ψ u =>
+  ∃ m r,
+    ∃ (h : QSR.Integration.Ready u m),
+      m.Sections u p r ∧
+        QSR.Integration.Ord.AxisField.FieldRows h r ∧
+          let A := QSR.Integration.Ord.Lead.system m.a m.b m.lam r;
+          QSR.Integration.Ord.Identification m r A ∧
+            (∀ (s : ℝ),
+                A.rowR (QSR.Integration.Ord.jet m s) = 0 ∧
+                  A.rowH (QSR.Integration.Ord.jet m s) (QSR.Integration.Ord.top m s) = 0) ∧
+              (∃! P, QSR.Integration.Ord.Seven h A P) ∧
+                ∃ f,
+                  QSR.Integration.Ord.AxisField.MeasuredFiber h f ∧
+                    QSR.Integration.Ord.AxisField.Alternatives h f ∧
+                      QSR.Integration.Ord.AxisField.RadialBound h f ∧
+                        ¬QSR.Integration.Ord.AxisField.Lower.VelocityThree h ∧
+                          ¬QSR.Integration.Ord.AxisField.BaseIndependent h ∧
+                            f.AlgebraicPair ∧
+                              QSR.Integration.Ord.AxisField.intrinsic h = QSR.Integration.Ord.AxisField.L h 2 ∧
+                                QSR.Integration.Ord.AxisField.L h 2 = f.radialField ∧
+                                  f.ell ∈ QSR.Integration.Ord.AxisField.L h 2 ∧
+                                    Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) =
+                                        Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.L h 1) ∧
+                                      Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) ≤ 3 ∧
+                                        (Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) = 3 →
+                                            QSR.Integration.Ord.AxisField.Lower.CurvatureThree h ∧
+                                              QSR.Integration.Ord.AxisField.Lower.Pole67 h ∧
+                                                QSR.Integration.Ord.AxisField.Lower.SingularPole68 h ∧
+                                                  QSR.Integration.Ord.AxisField.Lower.ScaledPole69 h ∧
+                                                    QSR.Integration.Ord.AxisField.Lower.Projected70 h ∧
+                                                      QSR.Integration.Ord.AxisField.Lower.Constrained71 h ∧
+                                                        QSR.Integration.Ord.AxisField.Lower.Ends72 h ∧
+                                                          QSR.Integration.Ord.AxisField.Lower.Reduced73 h ∧
+                                                            QSR.Integration.Ord.AxisField.Lower.Quadratic74 h ∧
+                                                              QSR.Integration.Ord.AxisField.Lower.Restricted75 h ∧
+                                                                QSR.Integration.Ord.AxisField.Lower.Moving76 h ∧
+                                                                  QSR.Integration.Ord.AxisField.Lower.Growth77 h ∧
+                                                                    QSR.Integration.Ord.AxisField.Lower.FastLimit78 h ∧
+                                                                      QSR.Integration.Ord.AxisField.Lower.Split79 h) ∧
+                                          (Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) = 2 →
+                                              QSR.Integration.Ord.AxisField.Lower.CurvatureTwo h ∨
+                                                Transcendental ℂ (QSR.Integration.Ord.AxisField.Third.k h) ∧
+                                                    IsAlgebraic (↥ℂ⟮QSR.Integration.Ord.AxisField.Third.k h⟯)
+                                                        (QSR.Integration.Ord.AxisField.Lower.W h) ∧
+                                                      QSR.Integration.Ord.AxisField.Lower.FastTwo h
+                                                        (QSR.Integration.Ord.AxisField.Third.k h)
+                                                        (QSR.Integration.Ord.AxisField.Lower.X h) ∨
+                                                  IsAlgebraic ℂ (QSR.Integration.Ord.AxisField.Third.k h) ∧
+                                                    QSR.Integration.Ord.AxisField.Lower.FastTwo h
+                                                      (QSR.Integration.Ord.AxisField.Lower.W h)
+                                                      (QSR.Integration.Ord.AxisField.Lower.U h)) ∧
+                                            QSR.Integration.Ord.AxisField.Lower.Selected80 h i
+def QSR.Integration.Witness80 : Fin 7 → Prop :=
+fun i =>
+  ∃ Ω B p ψ u,
+    QSR.Target.Domain Ω ∧
+      QSR.Target.Equilibrium Ω B p ∧ QSR.Target.StrongQS Ω B p ψ u ∧ QSR.Integration.CenterFailure80 i Ω B p ψ u
+def QSR.Integration.Exclusions80 : Prop :=
+¬QSR.Integration.Witness80 0 ∧
+  ¬QSR.Integration.Witness80 1 ∧
+    ¬QSR.Integration.Witness80 2 ∧
+      ¬QSR.Integration.Witness80 3 ∧
+        ¬QSR.Integration.Witness80 4 ∧ ¬QSR.Integration.Witness80 5 ∧ ¬QSR.Integration.Witness80 6
+structure QSR.Integration.Data179 {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {ψ : QSR.Target.Scalar}
+  {m : QSR.Integration.Mark Ω B ψ} (h : QSR.Integration.Ready u m) (p : QSR.Target.Scalar)
+  (r : QSR.Integration.Remaining) : Prop
+number of parameters: 8
+parents:
+  QSR.Integration.Data179.toData177 : QSR.Integration.Data177 h p r
+fields:
+  QSR.Integration.Data173.domain : QSR.Target.Domain Ω
+  QSR.Integration.Data173.eq : QSR.Target.Equilibrium Ω B p
+  QSR.Integration.Data173.qs : QSR.Target.StrongQS Ω B p ψ u
+  QSR.Integration.Data173.sections : m.Sections u p r
+  QSR.Integration.Data173.rows : QSR.Integration.Ord.AxisField.FieldRows h r
+  QSR.Integration.Data173.chosen : QSR.Integration.Ord.AxisField.Lower.Selected80 h 0
+  QSR.Integration.Data173.system : ∃! P, QSR.Integration.Ord.Seven h (QSR.Integration.Ord.Lead.system m.a m.b m.lam r) P
+  QSR.Integration.Data173.rank : Algebra.trdeg ℂ ↥(QSR.Integration.Ord.AxisField.intrinsic h) = 1
+  QSR.Integration.Data173.ends : QSR.Integration.Ord.AxisField.Lower.EndsW0j h
+  QSR.Integration.Data173.ty : Transcendental ℂ (QSR.Integration.Ord.AxisField.Lower.EndW0r.mass h)
+  QSR.Integration.Data173.barrier : QSR.Integration.Ord.AxisField.Lower.Time0t.Barrier h r
+  QSR.Integration.Data173.limits : QSR.Integration.Ord.AxisField.Lower.Time0u.Limits h r
+  QSR.Integration.Data173.modes : QSR.Integration.Ord.AxisField.Lower.Fast0w.Modes h r
+  QSR.Integration.Data173.spec : QSR.Integration.Ord.AxisField.Lower.Spectrum0x.Spectrum h r
+  QSR.Integration.Data173.bounded : QSR.Integration.Ord.AxisField.Lower.Bound0y.Consequences h r
+  QSR.Integration.Data173.locked : QSR.Integration.Ord.AxisField.Lower.Static0z.Restriction h r
+  QSR.Integration.Data173.strong : QSR.Integration.Ord.AxisField.Lower.Strong0aa.Rule h r
+  QSR.Integration.Data173.poles : QSR.Integration.Ord.AxisField.Lower.PoleDataW0 h
+  QSR.Integration.Data173.tk : Transcendental ℂ (QSR.Integration.Ord.AxisField.Third.k h)
+  QSR.Integration.Data173.tw : Transcendental ℂ (QSR.Integration.Ord.AxisField.Lower.W h)
+  QSR.Integration.Data173.bound : QSR.Integration.Ord.AxisField.Lower.Bounded0i h
+  QSR.Integration.Data173.gain : ∀ (O : ValuationSubring QSR.Integration.Ord.AxisField.K),
+      QSR.Integration.Ord.AxisField.ConstantsIn O →
+        QSR.Integration.Ord.AxisField.Third.k h ∉ O →
+          QSR.Integration.Ord.AxisField.Lower.X h ∉ O →
+            QSR.Integration.Ord.AxisField.Lower.W h ∈ O →
+              QSR.Integration.Ord.AxisField.Lower.GainsN1s h O ∧ QSR.Integration.Ord.AxisField.Lower.EndpointW0r h r O
+  QSR.Integration.Data174.sm : QSR.Integration.Small174 h
+  QSR.Integration.Data174.same : QSR.Integration.Same174 h r
+  QSR.Integration.Data174.moving : QSR.Integration.Moving174 h r
+  QSR.Integration.Data174.test : QSR.Integration.Ord.AxisField.Lower.CommonTC.Test h r
+  QSR.Integration.Data175.noSmall : ∀ (O : ValuationSubring QSR.Integration.Ord.AxisField.K),
+      QSR.Integration.Ord.AxisField.ConstantsIn O →
+        QSR.Integration.Ord.AxisField.Reduces O (QSR.Integration.Ord.AxisField.Third.k h) 0 →
+          QSR.Integration.Ord.AxisField.Lower.EndW0r.mass h ∈ O
+  QSR.Integration.Data175.extra : ∀ (O : ValuationSubring QSR.Integration.Ord.AxisField.K),
+      QSR.Integration.Ord.AxisField.ConstantsIn O →
+        QSR.Integration.Ord.AxisField.Third.k h ∈ O →
+          QSR.Integration.Ord.AxisField.Lower.EndW0r.mass h ∉ O →
+            QSR.Integration.Ord.AxisField.Lower.Bound0y.tag m r = 74 / 19
+  QSR.Integration.Data175.strongh : QSR.Integration.Unique175 h r
+  QSR.Integration.Data176.cone : QSR.Integration.Cone176 h
+  QSR.Integration.Data176.zeroSlope : ∀ (O : ValuationSubring QSR.Integration.Ord.AxisField.K),
+      QSR.Integration.Ord.AxisField.ConstantsIn O →
+        QSR.Integration.Ord.AxisField.Reduces O (QSR.Integration.Ord.AxisField.Third.k h) 0 →
+          QSR.Integration.Ord.AxisField.δ (QSR.Integration.Ord.AxisField.Third.k h ^ 2) ∈ O
+  QSR.Integration.Data176.localObstruction : QSR.Integration.Ord.AxisField.Lower.TraceGa.AllStrong h →
+      QSR.Integration.Local176 h r
+  QSR.Integration.Data177.units : ∀ (O : ValuationSubring QSR.Integration.Ord.AxisField.K),
+      QSR.Integration.Ord.AxisField.ConstantsIn O →
+        QSR.Integration.Ord.AxisField.Third.k h ∈ O →
+          (QSR.Integration.Ord.AxisField.Third.k h)⁻¹ ∈ O →
+            QSR.Integration.Ord.AxisField.Lower.EndW0r.mass h ∈ O →
+              QSR.Integration.Ord.AxisField.Lower.X h ∈ O ∧
+                QSR.Integration.Ord.AxisField.Lower.FaceZ.torque h ∈ O ∧
+                  QSR.Integration.Ord.AxisField.δ (QSR.Integration.Ord.AxisField.Lower.Time0t.U₀ h) ∈ O ∧
+                    QSR.Integration.Ord.AxisField.Lower.Time0t.Z₀ h ∈ O
+  QSR.Integration.Data177.atZero : ∀ (O : ValuationSubring QSR.Integration.Ord.AxisField.K)
+      (co : QSR.Integration.Ord.AxisField.ConstantsIn O),
+      QSR.Integration.Ord.AxisField.Reduces O (QSR.Integration.Ord.AxisField.Third.k h) 0 →
+        QSR.Integration.Ord.AxisField.Lower.Time0t.Z₀ h ∈ O ∨
+          ∃ f y,
+            QSR.Integration.Ord.AxisField.Lower.Cone0ag.Flow h O f y ∧
+              f ≠ 0 ∧ f ^ 2 = -4 * (QSR.Integration.Ord.AxisField.putConstant co) ↑m.a ^ 2 ∧ y = f / 2
+  QSR.Integration.Data177.weakLaw : QSR.Integration.Weak175 h r → QSR.Integration.WeakLaw177 h r
+  QSR.Integration.Data179.every : ∀ (O : ValuationSubring QSR.Integration.Ord.AxisField.K),
+      QSR.Integration.Ord.AxisField.ConstantsIn O →
+        QSR.Integration.Ord.AxisField.Third.k h ∈ O →
+          QSR.Integration.Ord.AxisField.Lower.EndW0r.mass h ∈ O ∧
+            QSR.Integration.Ord.AxisField.δ (QSR.Integration.Ord.AxisField.Lower.Time0t.U₀ h) ∈ O
+  QSR.Integration.Data179.unit : ∀ (O : ValuationSubring QSR.Integration.Ord.AxisField.K),
+      QSR.Integration.Ord.AxisField.ConstantsIn O →
+        QSR.Integration.Ord.AxisField.Third.k h ∈ O →
+          (QSR.Integration.Ord.AxisField.Third.k h)⁻¹ ∈ O →
+            QSR.Integration.Ord.AxisField.Lower.X h ∈ O ∧
+              QSR.Integration.Ord.AxisField.Lower.FaceZ.torque h ∈ O ∧
+                QSR.Integration.Ord.AxisField.Lower.Time0t.Z₀ h ∈ O
+constructor:
+  QSR.Integration.Data179.mk {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {ψ : QSR.Target.Scalar}
+    {m : QSR.Integration.Mark Ω B ψ} {h : QSR.Integration.Ready u m} {p : QSR.Target.Scalar}
+    {r : QSR.Integration.Remaining} (toData177 : QSR.Integration.Data177 h p r)
+    (every :
+      ∀ (O : ValuationSubring QSR.Integration.Ord.AxisField.K),
+        QSR.Integration.Ord.AxisField.ConstantsIn O →
+          QSR.Integration.Ord.AxisField.Third.k h ∈ O →
+            QSR.Integration.Ord.AxisField.Lower.EndW0r.mass h ∈ O ∧
+              QSR.Integration.Ord.AxisField.δ (QSR.Integration.Ord.AxisField.Lower.Time0t.U₀ h) ∈ O)
+    (unit :
+      ∀ (O : ValuationSubring QSR.Integration.Ord.AxisField.K),
+        QSR.Integration.Ord.AxisField.ConstantsIn O →
+          QSR.Integration.Ord.AxisField.Third.k h ∈ O →
+            (QSR.Integration.Ord.AxisField.Third.k h)⁻¹ ∈ O →
+              QSR.Integration.Ord.AxisField.Lower.X h ∈ O ∧
+                QSR.Integration.Ord.AxisField.Lower.FaceZ.torque h ∈ O ∧
+                  QSR.Integration.Ord.AxisField.Lower.Time0t.Z₀ h ∈ O) :
+    QSR.Integration.Data179 h p r
+field notation resolution order:
+  QSR.Integration.Data179, QSR.Integration.Data177, QSR.Integration.Data176, QSR.Integration.Data175, QSR.Integration.Data174, QSR.Integration.Data173
+def QSR.Integration.Bundle191 : {Ω : Set QSR.LocalJet.V} →
+  {B u : QSR.Target.Field} →
+    {ψ : QSR.Target.Scalar} →
+      {m : QSR.Integration.Mark Ω B ψ} → QSR.Integration.Ready u m → QSR.Integration.Remaining → Prop :=
+fun {Ω} {B u} {ψ} {m} h r =>
+  QSR.Integration.Common178 h r ∧
+    QSR.Integration.Ord.AxisField.Lower.CommonTK.Labels m r ∧
+      (QSR.Integration.Ord.AxisField.Lower.Bound0y.tag m r = -169 / 2 ∧
+          QSR.Integration.Ord.AxisField.Lower.CommonTD.H2 m r = -13850455 / 28952 ∨
+        QSR.Integration.Plain191 m r ∧
+          ∃ O,
+            QSR.Integration.Ord.AxisField.ConstantsIn O ∧
+              QSR.Integration.Ord.AxisField.Third.k h ∉ O ∧
+                QSR.Integration.Ord.AxisField.Lower.W h ∈ O ∧ QSR.Integration.Kind191 h r O)
+def QSR.Integration.Site195 : {Ω : Set QSR.LocalJet.V} →
+  {B u : QSR.Target.Field} →
+    {ψ : QSR.Target.Scalar} →
+      {m : QSR.Integration.Mark Ω B ψ} → QSR.Integration.Ready u m → QSR.Integration.Remaining → Prop :=
+fun {Ω} {B u} {ψ} {m} h r =>
+  QSR.Integration.Common178 h r ∧
+    QSR.Integration.Ord.AxisField.Lower.CommonTK.Labels m r ∧
+      QSR.Integration.Plain191 m r ∧
+        ∃ O,
+          QSR.Integration.Ord.AxisField.ConstantsIn O ∧
+            QSR.Integration.Ord.AxisField.Third.k h ∉ O ∧
+              QSR.Integration.Ord.AxisField.Lower.W h ∈ O ∧
+                QSR.Integration.Ord.AxisField.Lower.X h ∈ O ∧ QSR.Integration.Slow193 h r O
+def QSR.Integration.Signs196 : {Ω : Set QSR.LocalJet.V} →
+  {B : QSR.Target.Field} → {ψ : QSR.Target.Scalar} → QSR.Integration.Mark Ω B ψ → QSR.Integration.Remaining → Prop :=
+fun {Ω} {B} {ψ} m r =>
+  ∃ H J,
+    QSR.Integration.Ord.AxisField.Lower.CommonTT.Labels (QSR.Integration.Ord.AxisField.Lower.Taylor0av.consts m r)
+        QSR.Integration.Ord.AxisField.Lower.SlowUa.X0 H QSR.Integration.Ord.AxisField.Lower.SlowUa.L0
+        (QSR.Integration.Ord.AxisField.Lower.SlowUa.D0 H J) (QSR.Integration.Ord.AxisField.Lower.SlowUa.M0 J)
+        (QSR.Integration.Ord.AxisField.Lower.SlowUa.N0 H J) ∨
+      QSR.Integration.Ord.AxisField.Lower.CommonTT.Labels (QSR.Integration.Ord.AxisField.Lower.Taylor0av.consts m r)
+        QSR.Integration.Ord.AxisField.Lower.SlowUa.X1 H QSR.Integration.Ord.AxisField.Lower.SlowUa.L1
+        (QSR.Integration.Ord.AxisField.Lower.SlowUa.D1 H J) (QSR.Integration.Ord.AxisField.Lower.SlowUa.M1 J)
+        (QSR.Integration.Ord.AxisField.Lower.SlowUa.N1 H J)
+def QSR.Integration.Local196 : {Ω : Set QSR.LocalJet.V} →
+  {B : QSR.Target.Field} → {ψ : QSR.Target.Scalar} → QSR.Integration.Mark Ω B ψ → QSR.Integration.Remaining → Prop :=
+fun {Ω} {B} {ψ} m r =>
+  QSR.Integration.Signs196 m r ∧
+    ∃ O,
+      ∃ (co : QSR.Integration.Ord.AxisField.ConstantsIn O),
+        ∃ w x t,
+          QSR.Integration.Ord.AxisField.Lower.Slow0bc.Enhanced
+            (QSR.Integration.Ord.AxisField.Lower.Taylor0av.labels m r co) w x t
+inductive Eq.{u_1} : {α : Sort u_1} → α → α → Prop
+number of parameters: 2
+constructors:
+Eq.refl : ∀ {α : Sort u_1} (a : α), a = a
+inductive Nonempty.{u} : Sort u → Prop
+number of parameters: 1
+constructors:
+Nonempty.intro : ∀ {α : Sort u}, α → Nonempty α
+structure Iff (a b : Prop) : Prop
+number of parameters: 2
+fields:
+  Iff.mp : a → b
+  Iff.mpr : b → a
+constructor:
+  Iff.intro {a b : Prop} (mp : a → b) (mpr : b → a) : a ↔ b
+2026-12-16T08:31:30+00:00 
+exit 0

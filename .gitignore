@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+*.pyc
+/.runs/
+/formal/clean/.lake/
+/formal/clean/compile/
+/formal/clean/build/
+/formal/clean/workers/
+/formal/checks/
+/companion/tmp/
+/companion/logs/
+/paper/tmp/
+/paper/logs/

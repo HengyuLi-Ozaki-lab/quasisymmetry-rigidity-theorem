@@ -1,0 +1,17 @@
+2026-12-16T08:27:46+00:00 cwd [PROJECT]/lean/integration/ReviewFinal 
+$ lean -j1 -s 262144 Extension.lean
+LEAN_PATH [PROJECT]/lean/integration/ReviewFinal/clean/build:[PROJECT]/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/Qq/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/aesop/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/batteries/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/importGraph/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/mathlib/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/plausible/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/proofwidgets/.lake/build/lib/lean
+@Same.all_orders : ∀ {Ω : Set V} {Y : Type u_2} [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y] {f g : V → Y},
+  Same Ω f g → IsOpen Ω → ∀ (n : ℕ), EqOn (iteratedFDeriv ℝ n f) (iteratedFDeriv ℝ n g) (closure Ω)
+@independent : ∀ {Ω : Set V} {p p' ψ ψ' : Scalar} {B B' u u' : V → V},
+  IsOpen Ω →
+    Same Ω B B' →
+      Same Ω p p' →
+        Same Ω ψ ψ' →
+          Same Ω u u' →
+            (Equilibrium Ω B p ↔ Equilibrium Ω B' p') ∧
+              (StrongQS Ω B p ψ u ↔ StrongQS Ω B' p' ψ' u') ∧ (Killing Ω u ↔ Killing Ω u')
+'ReviewFinal.Extensions.Same.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReviewFinal.Extensions.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-16T08:27:48+00:00 
+exit 0

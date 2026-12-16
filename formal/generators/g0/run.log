@@ -1,0 +1,155 @@
+Tue Dec 15 20:02:39 UTC 2026
+$ python -B run.py
+Python 3.12.2 /opt/anaconda3/bin/python SymPy 1.14.0
+input bf84c1816984f956d639a7c119119697708a4cf4edc68fce4a8ebddf1dc5ff16 A55/Calculate55.py
+input 3bbc5b33fb5a24eb0783c9aedd3d1062e8d0df3d319ef29af228039861a5d631 A55/LeftCore55.lean
+input 73b0f5221884d8f81dc541f7184b4c56b703caa17733f868652edf00757a5333 A55/LeftGen55.py
+input 2fd3ded9afe9b5125a486d175adf4c4adac995e0d2eacc9ab8e68b8f96b13b62 W0Gd/lift.py
+input 131a78e88713eaee5e17a9d0895d870aaa3cb642ac50c7756fbc03c120bbd9ee W0Gd/raw.py
+input 741d880b41bf61a7d502a230fc0483d27a51b12a9c1fcc511dd9b44a4c8a605f W0Gd/shift.py
+input c503e54b92e4fd8357d3f5dac5587494a80360839f8ecaf8c196f35c68789525 W0Gg/bridge.py
+input 6145d52ebad17cc5d1d090a564528a47018e97b4aa4f26a7c2fbd965ed892d04 W0Gg/raw.py
+input 00510174a7ac2fc4e9d66b1940b6fae0758115697224c6546b66548c03129e5c W0Gi/logs/f2.txt
+input 8a3f8c51e7e9d19457eddda71a0e5925113f908d9803497b8552f9d31dbe3d66 W0Gi/logs/f3.txt
+input 25c44469208a4c376504cb818a1eee1f9e3e5a617a6f995c475794803f7eb7db W0Gi/logs/f4.txt
+input f8e815a438f50ae8471aaeb08558d08b9dce6b5779f1d253b69aa89beaf26bcb W0Gi/logs/f5.txt
+input 1bc84ba282c42b66282f029e241937ad016d0478579837a85e62c8bbdd6cc6a0 W0Gm/jet.py
+input 5f9db846fe690ab25232918e16e72bf66deb3da4a8174c75a049cefc5ae48d6c W0Ha/basis.py
+input ec048633fdb893d6e5dbcd32e114244b554a791eaedfffe8700de9206c87a27a W0Ha/emit.py
+input f1072a07c9a6055bc94af630c8d5799d3eab8b2e502ee1a0102792a8b2f5f977 W0Ha/scan.py
+input 1a4bb914b79f85a4f6dca68afe30105680febb1b13228182d3584ee28935fce9 W0Ha/solve.py
+input c8cb6ad28cea74db3e8b6b02f7adbdf1b24477b48820443ad3f5e8ec30b4b36e W0Jt/formal.py
+input 6e53e163fb64c1deeba6160b1db0eaf85aef71ecbab5c74af530fc97d0aab7c0 W0Jt/integer.py
+input d207147bc7a76c5b4f4829734c6f9c897d6805a69b8964a34fc4cdc00ecd407d W0Jt/mathcert.py
+input 19a5cef4afc060d574bf0074621f6df11759fbbec65222d7fdbde41fe27b681b W0Jt/start.py
+input 67a37ea49659d7b2b1c49cf55a834be32304dc83d6e8ed2c5691f836ddd121bd W0au/Defs0au.lean
+input 3a66f22efffa73d48d78d66d36773949abd31bb892cdfff50b78fcf7dfa810a0 W0au/normal.json
+input 5cced9d8df52e670ac22b8b518653d8d32d527c6eacba95c28f5cf24c06e826d W0n/GenW0n.py
+input fc8f77323026ddd4870d3b25dbbd22172927a31ff30faee2329725b0378dda3b W0q/TreeW0q.py
+input ba9d89259b0ca350cfd47fbfb8cf62071dc3146303699b086bdfd56d0db38aad W1aa/Face2AA.py
+input 59301171838f93c348c0cd35254088d7aa70089bba280c069debf1a17b0922fd W1ab/AB.py
+input 600c0287ad399e0a4305182f4625591705059465aea66abbce15d6f360ab1795 W1t/smoke.py
+input 52de0aaa335718637cb88c004ef0812c7cd422412ab6fca3600cbdcc700bfaaa W1z/probe.py
+A55 $ /opt/anaconda3/bin/python -B LeftGen55.py
+LeftNodes55.lean 62688 513df5bf5893fadc64a738034f4dd96587167e6b9ceaac1f99c5790205aa52ae
+LeftData.json 19335 3adfbd0d83e89e80447d0855338e6632df647dfeffccacf568132feb693468a3
+nodes 1268 named coefficients 366
+LeftLower55.lean 102156 46edf008c0f80ac6d4895f058c93b396d995aef027c443a139ac3e0e0f96e857
+LeftUpper55.lean 213398 a9105b4b227cf204b3e6f1b8e429b9d8117bce45d421a2f14c02c6df1e5611c9
+Left55.lean 1455 3be517caaa3a3483aa073206ee7b10af5eed9ff9e6fc0c288469155e51d2e72e
+exit 0 seconds 0.049
+W0n $ /opt/anaconda3/bin/python -B GenW0n.py
+nodes 1268 + 1409 top 2676 reused 144 new proofs 291
+CoreW0n.lean 7389 cce20a6cdd55a09c7e9b17f4058f0537462a219acca381c8b6ef6d6ded772a7c
+NodesW0n.lean 79172 184f917e83edcdff9c063c0234c547fe7404237d6c5994ee8595415219b6a5dd
+DataW0n.json 43085 585df6db496d035b2454a6020dd7762e55aa64cf621a49befc7f3ed684c64468
+ReuseW0n.lean 25899 14009123878f1082eeec5a54155b1c08b3f2ece59f8c43819546b85af379c3a2
+FourthW0n.lean 397908 9a8ef178012ffed97493cb41dee83ff226a7e9051c8a6102fd69e36aaa9da9f6
+exit 0 seconds 0.067
+W0q $ /opt/anaconda3/bin/python -B TreeW0q.py
+arithmetic 13722 Counter({'add': 7193, 'mul': 5399, 'sub': 763, 'div': 205, 'neg': 102, 'atom': 42, 'pow': 13, 'lit': 5}) {'F2': 12912, 'R0': 12947, 'R1': 12999, 'R2': 13084, 'R3': 13215, 'Y0': 13276, 'Y1': 13393, 'Y2': 13582, 'X0': 13635, 'X1': 13721}
+slots [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 29, 30, 31, 32, 33, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 52, 53, 54, 55, 56, 57, 58, 59]
+DataW0q.json 240159
+NodesW0q.lean 723393
+exit 0 seconds 0.067
+W0Gm $ /opt/anaconda3/bin/python -B jet.py --write
+M 1197 [((-4, 5), 1), ((-2, 4), 8), ((0, 3), 16), ((2, 0), 125), ((2, 1), 38)]
+M 620 [((-2, 4), 3), ((0, 3), 16), ((2, 0), 79), ((2, 1), 16)]
+R3 terms,deg 716 22 R4 terms,bound 1453 85
+R3Gm 67575
+TableGm 397811
+R4Gm 923
+exit 0 seconds 5.835
+W0Jt $ /opt/anaconda3/bin/python -B integer.py
+using ../W0Gi/logs/f2.txt 00510174a7ac2fc4e9d66b1940b6fae0758115697224c6546b66548c03129e5c
+using ../W0Gi/logs/f3.txt 8a3f8c51e7e9d19457eddda71a0e5925113f908d9803497b8552f9d31dbe3d66
+using ../W0Gi/logs/f4.txt 25c44469208a4c376504cb818a1eee1f9e3e5a617a6f995c475794803f7eb7db
+using ../W0Gi/logs/f5.txt f8e815a438f50ae8471aaeb08558d08b9dce6b5779f1d253b69aa89beaf26bcb
+reduced 3 156590819 1 32 32
+reduced 4 84402451441 1 55 80
+reduced 5 45492921326699 1 84 160
+Sylvester 4 (3, 35) 132 11802
+Sylvester 4 (2, 31) 90 7202
+Sylvester 4 (0, 32) 33 2895
+content 19283851027486417354752
+Sylvester 5 (4, 49) 230 27782
+Sylvester 5 (2, 41) 120 12346
+Sylvester 5 (0, 45) 46 5371
+content 83151965630521431633690624
+degrees, constant bits 44 31 18167
+exit 0 seconds 4.879
+W0Jt $ /opt/anaconda3/bin/python -B formal.py --write
+using ../W0Gi/logs/f2.txt 00510174a7ac2fc4e9d66b1940b6fae0758115697224c6546b66548c03129e5c
+using ../W0Gi/logs/f3.txt 8a3f8c51e7e9d19457eddda71a0e5925113f908d9803497b8552f9d31dbe3d66
+using ../W0Gi/logs/f4.txt 25c44469208a4c376504cb818a1eee1f9e3e5a617a6f995c475794803f7eb7db
+using ../W0Gi/logs/f5.txt f8e815a438f50ae8471aaeb08558d08b9dce6b5779f1d253b69aa89beaf26bcb
+exit 0 seconds 1.709
+W0Ha $ /opt/anaconda3/bin/python -B solve.py --write
+a profile (2, 1, 26) 0 196 194 181 True
+step 100 bits 2658 sec 0.19
+step 200 bits 5316 sec 0.37
+step 300 bits 7973 sec 0.55
+step 400 bits 10631 sec 0.75
+step 500 bits 13288 sec 0.95
+step 600 bits 15946 sec 1.15
+step 700 bits 18603 sec 1.37
+step 800 bits 21261 sec 1.57
+step 900 bits 23918 sec 1.79
+candidate 10648
+a denominator digits 3207 max digits 3192 support [82, 37, 34, 18]
+b profile (1, 1, 19) 0 210 236 205 True
+step 100 bits 2658 sec 0.24
+step 200 bits 5316 sec 0.48
+step 300 bits 7973 sec 0.72
+step 400 bits 10631 sec 0.97
+step 500 bits 13288 sec 1.23
+step 600 bits 15946 sec 1.49
+step 700 bits 18603 sec 1.75
+step 800 bits 21261 sec 2.02
+step 900 bits 23918 sec 2.3
+step 1000 bits 26576 sec 2.58
+step 1100 bits 29233 sec 2.88
+step 1200 bits 31891 sec 3.17
+step 1300 bits 34549 sec 3.48
+step 1400 bits 37206 sec 3.79
+step 1500 bits 39864 sec 4.11
+step 1600 bits 42521 sec 4.44
+step 1700 bits 45179 sec 4.78
+step 1800 bits 47836 sec 5.14
+step 1900 bits 50494 sec 5.51
+step 2000 bits 53151 sec 5.88
+step 2100 bits 55809 sec 6.27
+step 2200 bits 58466 sec 6.67
+step 2300 bits 61124 sec 7.08
+step 2400 bits 63782 sec 7.5
+step 2500 bits 66439 sec 7.94
+step 2600 bits 69097 sec 8.39
+candidate 34065
+b denominator digits 10255 max digits 10165 support [93, 40, 36, 18]
+exit 0 seconds 15.917
+W0Ha $ /opt/anaconda3/bin/python -B emit.py
+a 0 powers 1 constant 51 support [13, 9, 6]
+a 1 powers 0 constant 87 support [36, 36, 15]
+a 2 powers 1 constant 90 support [73, 60, 15]
+a 3 powers 0 constant 85 support [84, 58, 39]
+b 0 powers 1 constant 151 support [14, 12, 6]
+b 1 powers 0 constant 258 support [37, 37, 15]
+b 2 powers 1 constant 268 support [80, 75, 15]
+b 3 powers 0 constant 259 support [93, 62, 42]
+exit 0 seconds 3.47
+intermediate 3adfbd0d83e89e80447d0855338e6632df647dfeffccacf568132feb693468a3 A55/LeftData.json
+intermediate 585df6db496d035b2454a6020dd7762e55aa64cf621a49befc7f3ed684c64468 W0n/DataW0n.json
+intermediate c264860faad82e598d91ba341c0fbd2c4e5dc5f9421c29fc6ac7b92ae7f8dbc6 W0q/DataW0q.json
+intermediate a9cd9b695e5f56e18c680359d7b85eb1391de5970c67a3ad5ec5e5e71b5a9d6f W0Jt/logs/integer.json
+intermediate f9986c04f73ed784e450ed1f09f2ec6a8a7ad7db7643ca1a7d26f26915f0e510 W0Ha/coeff_a.json
+intermediate 5a04ac83013ecae64d8f17784ef6c237ce20a90545aa80a238444a55ccbad607 W0Ha/coeff_b.json
+MATCH 9a8ef178012ffed97493cb41dee83ff226a7e9051c8a6102fd69e36aaa9da9f6 FourthW0n
+MATCH 422084c35a2d26e77b16b4327b97df069fe2dbd034e1cb85c4b6e89ac127eda0 NodesW0q
+MATCH 42558840ee877c059170a86e2c24b3b4a545984c5d49a4209b26dfe488f997e1 GcdJt
+MATCH 6bff62448022fdbb603973cb18236236fa7eb9a21ae997bd66cd13cea7007c72 TableGm
+MATCH 983c45c66228b2f0cc01329598b23ad752e1f20824d4ba877fb085b45dfd2499 CheckAHa
+MATCH 614db015fc94ffd81117632e4bc5c116d53e4b8d124480ebd4f4bf7486f86767 ProjectBHa
+MATCH 5942a1bbbb50532435a76b76503e01ad930a17b2aea91a5dc3ada9160ea120b6 CheckBHa
+PASS W0 preterminal 7 source files
+Tue Dec 15 20:03:11 UTC 2026
+exit 0

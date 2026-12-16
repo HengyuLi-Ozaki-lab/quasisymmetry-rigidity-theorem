@@ -1,0 +1,33 @@
+2026-12-16T08:29:06+00:00 cwd [PROJECT]/lean/integration/ReviewFinal 
+$ lean -j1 -s 262144 Geometry.lean
+LEAN_PATH [PROJECT]/lean/integration/ReviewFinal/clean/build:[PROJECT]/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/Qq/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/aesop/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/batteries/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/importGraph/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/mathlib/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/plausible/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/proofwidgets/.lake/build/lib/lean
+def QSR.Rotation.K : V → V → V → V :=
+fun a o x => (crossProduct a) (x - o)
+def QSR.Integration.Centered : Set V → Scalar → V → V → Prop :=
+fun Ω ψ a o => a ≠ 0 ∧ ∃ r, 0 < r ∧ ∀ (y : V), y ∈ closure Ω ∧ grad ψ y = 0 ↔ a ⬝ᵥ (y - o) = 0 ∧ (y - o) ⬝ᵥ (y - o) = r
+def QSR.Target.ClosedRotationOutput : Set V → QSR.Target.Field → Scalar → Scalar → V → V → Prop :=
+fun Ω B p ψ a o =>
+  ∃ F,
+    ContDiff ℝ (↑⊤) F ∧
+      (StrictMono F ∨ StrictAnti F) ∧
+        (∀ (t : ℝ), deriv F t ≠ 0) ∧
+          StrongQS Ω B p (F ∘ ψ) (QSR.Rotation.K a o) ∧
+            Killing Ω (QSR.Rotation.K a o) ∧
+              ∀ y ∈ frontier Ω,
+                grad (F ∘ ψ) y ≠ 0 ∧ ∀ (ρ : Scalar), DefinesBoundary Ω y ρ → (fderiv ℝ ρ y) (QSR.Rotation.K a o y) = 0
+@killing_output_axis_is_circle : ∀ {Ω : Set V} {B u U : QSR.Target.Field} {p ψ χ : Scalar},
+  Domain Ω →
+    Equilibrium Ω B p →
+      StrongQS Ω B p ψ u →
+        StrongQS Ω B p χ U →
+          Killing Ω U →
+            ∃ a c r, a ≠ 0 ∧ 0 < r ∧ ∀ (y : V), y ∈ closure Ω ∧ grad ψ y = 0 ↔ a ⬝ᵥ (y - c) = 0 ∧ (y - c) ⬝ᵥ (y - c) = r
+@QSR.DC.Rate.circular_output : ∀ {Ω : Set V} {B u : QSR.Target.Field} {p ψ : Scalar} {a o : V},
+  Domain Ω → Equilibrium Ω B p → StrongQS Ω B p ψ u → Centered Ω ψ a o → ClosedRotationOutput Ω B p ψ a o
+ReviewFinal.rotation : ∀ (Ω : Set V) (B : QSR.Target.Field) (p ψ : Scalar) (u : QSR.Target.Field),
+  Domain Ω → Equilibrium Ω B p → StrongQS Ω B p ψ u → ∃ a o, Centered Ω ψ a o ∧ ClosedRotationOutput Ω B p ψ a o
+'QSR.Target.killing_output_axis_is_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSR.DC.Rate.circular_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReviewFinal.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-16T08:29:25+00:00 
+exit 0

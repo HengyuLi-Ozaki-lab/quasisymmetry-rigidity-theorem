@@ -1,0 +1,37 @@
+Command: python -B run.py
+UTC 2026-12-15T20:04:56.320942+00:00
+Python 3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:54:21) [Clang 16.0.6 ] SymPy 1.14.0 ground=python
+INPUTS 42 verified
+[A3] $ python -B -X utf8 -u PinCompute.py --write
+exit=0 elapsed=37.71s children_peak=130.0 MiB
+[A4] $ python -B -X utf8 -u PinBez.py --write
+exit=0 elapsed=38.81s children_peak=130.0 MiB
+[A4] $ python -B -X utf8 -u PinGenerate4.py --write
+exit=0 elapsed=0.05s children_peak=130.0 MiB
+[A55] $ python -B -X utf8 -u LeftGen55.py
+exit=0 elapsed=0.03s children_peak=130.0 MiB
+INTERMEDIATE 3adfbd0d83e89e80447d0855338e6632df647dfeffccacf568132feb693468a3 A55/LeftData.json
+[W4a] $ python -B -X utf8 -u GenW4a.py
+exit=0 elapsed=7.11s children_peak=130.0 MiB
+[W4h] $ python -B -X utf8 -u Emit.py
+exit=0 elapsed=3.72s children_peak=130.0 MiB
+[W4h] $ python -B -X utf8 -u Rows.py
+exit=0 elapsed=3.90s children_peak=130.0 MiB
+[W4h] $ python -B -X utf8 -u Chunk.py Raw Rows
+exit=0 elapsed=0.37s children_peak=130.0 MiB
+[W4m] $ python -B -X utf8 -u Gen4m.py
+exit=0 elapsed=7.50s children_peak=135.1 MiB
+[W4o] $ python -B -X utf8 -u Gen4o.py
+exit=0 elapsed=13.21s children_peak=189.2 MiB
+MATCH 2bd69d7d998cc7a932f7eee15969326e78ea76d390653d5ae7bb725c1851b4ed DataHW4o
+MATCH a90ebc7c564bc9ba7cd2e76576eda39b66594263f34ef79fc7c9c66b15404875 DataJW4o
+MATCH 16c87888c654bfead2152bae4bd8512b7cb4f453eeae5ce4b42f5bc23be842ad FormsW4a
+MATCH 819994ad3d5857254c0baf6cfbbc20564c44accf71456c48ad561f43b30e6343 LowW4o
+MATCH f58a84ff359e1eee879cf1d53d50da762b1903bd66e466990f387f50539d4d77 PinIdentityS
+MATCH 5d1d59e342149cba6599a72bd72ee4188c9229c1cb134684bc7d68320e58b32b PinIdentityT
+MATCH 02e4c0c8ee0d1cef78f324731cc30b474d5bd74b8d70d02021e8fe88b19c853f RawW4h
+MATCH da2ee365a41e9c478d375d39c75d55858be78e949f6d16f58e80b66eff77bb36 RawW4m
+MATCH 2abfdce23d7bcee43f391d9172a7d6847764300c5a83cdd22182e2c8db492370 RawW4o
+MATCH a20039b9b440945cc95cea940a2808bb0e94508acb9d2ddbd7861803cc4b0038 RowsW4h
+RESULT 10/10 elapsed=112.44s
+exit=0

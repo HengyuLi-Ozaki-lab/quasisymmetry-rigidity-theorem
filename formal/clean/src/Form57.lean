@@ -1,0 +1,61 @@
+import Adjust57
+noncomputable section
+namespace QSR.Integration.Ord.AxisField.Fast
+open QSR.Target QSR.LocalJet Third IsLocalRing Lower Lower.Pack
+attribute [local instance] axisModule subModuleSelf subModuleBase
+set_option synthInstance.maxHeartbeats 260000
+set_option maxHeartbeats 12000000
+set_option maxRecDepth 9000
+noncomputable def form57 : Term55 :=
+  (.add (.add (.add (.add (.add (.neg (.mul (.mul (.lit 2000) (.atom 2)) (.pow (.atom 17) 6)))
+    (.add (.neg (.mul (.mul (.mul (.mul (.lit 1360) (.pow (.atom 0) 4)) (.pow (.atom 1) 2)) (.atom 2)) (.pow (.atom 17) 6)))
+    (.neg (.mul (.mul (.mul (.lit 1200) (.pow (.atom 0) 4)) (.atom 3)) (.pow (.atom 17) 6)))))
+    (.add (.neg (.mul (.mul (.mul (.lit 480) (.pow (.atom 0) 2)) (.atom 4)) (.pow (.atom 17) 6)))
+    (.add (.mul (.mul (.mul (.mul (.lit 2336) (.atom 0)) (.atom 2)) (.pow (.atom 17) 4)) (.atom 18))
+    (.mul (.mul (.mul (.mul (.mul (.lit 2872) (.pow (.atom 0) 5)) (.pow (.atom 1) 2)) (.atom 2)) (.pow (.atom 17) 4)) (.atom 18)))))
+    (.add (.add (.mul (.mul (.mul (.mul (.lit 2544) (.pow (.atom 0) 5)) (.atom 3)) (.pow (.atom 17) 4)) (.atom 18))
+    (.add (.mul (.mul (.mul (.mul (.lit 984) (.pow (.atom 0) 3)) (.atom 4)) (.pow (.atom 17) 4)) (.atom 18))
+    (.mul (.mul (.mul (.mul (.lit 320) (.pow (.atom 0) 2)) (.atom 2)) (.pow (.atom 17) 2)) (.pow (.atom 18) 2))))
+    (.add (.neg (.mul (.mul (.mul (.mul (.mul (.lit 1280) (.pow (.atom 0) 6)) (.pow (.atom 1) 2)) (.atom 2)) (.pow (.atom 17) 2)) (.pow (.atom 18) 2)))
+    (.add (.neg (.mul (.mul (.mul (.mul (.lit 1152) (.pow (.atom 0) 6)) (.atom 3)) (.pow (.atom 17) 2)) (.pow (.atom 18) 2)))
+    (.neg (.mul (.mul (.mul (.mul (.lit 384) (.pow (.atom 0) 4)) (.atom 4)) (.pow (.atom 17) 2)) (.pow (.atom 18) 2)))))))
+    (.add (.add (.add (.neg (.mul (.mul (.mul (.lit 192) (.pow (.atom 0) 3)) (.atom 2)) (.pow (.atom 18) 3)))
+    (.add (.mul (.mul (.mul (.mul (.lit 48) (.pow (.atom 0) 7)) (.pow (.atom 1) 2)) (.atom 2)) (.pow (.atom 18) 3))
+    (.mul (.mul (.mul (.lit 48) (.pow (.atom 0) 7)) (.atom 3)) (.pow (.atom 18) 3))))
+    (.add (.neg (.mul (.mul (.mul (.mul (.lit 600) (.pow (.atom 0) 2)) (.atom 2)) (.pow (.atom 17) 3)) (.atom 19)))
+    (.add (.neg (.mul (.mul (.mul (.mul (.mul (.lit 552) (.pow (.atom 0) 6)) (.pow (.atom 1) 2)) (.atom 2)) (.pow (.atom 17) 3)) (.atom 19)))
+    (.neg (.mul (.mul (.mul (.mul (.lit 480) (.pow (.atom 0) 6)) (.atom 3)) (.pow (.atom 17) 3)) (.atom 19))))))
+    (.add (.add (.neg (.mul (.mul (.mul (.mul (.lit 216) (.pow (.atom 0) 4)) (.atom 4)) (.pow (.atom 17) 3)) (.atom 19)))
+    (.add (.neg (.mul (.mul (.mul (.mul (.mul (.lit 192) (.pow (.atom 0) 3)) (.atom 2)) (.atom 17)) (.atom 18)) (.atom 19)))
+    (.mul (.mul (.mul (.mul (.mul (.mul (.lit 216) (.pow (.atom 0) 7)) (.pow (.atom 1) 2)) (.atom 2)) (.atom 17)) (.atom 18)) (.atom 19))))
+    (.add (.add (.mul (.mul (.mul (.mul (.mul (.lit 192) (.pow (.atom 0) 7)) (.atom 3)) (.atom 17)) (.atom 18)) (.atom 19))
+    (.mul (.mul (.mul (.mul (.mul (.lit 72) (.pow (.atom 0) 5)) (.atom 4)) (.atom 17)) (.atom 18)) (.atom 19)))
+    (.add (.mul (.mul (.mul (.lit 24) (.pow (.atom 0) 4)) (.atom 2)) (.pow (.atom 19) 2))
+    (.mul (.mul (.mul (.mul (.lit 88) (.pow (.atom 0) 3)) (.atom 2)) (.pow (.atom 17) 2)) (.atom 20)))))))
+    (.add (.add (.add (.add (.mul (.mul (.mul (.mul (.mul (.lit 56) (.pow (.atom 0) 7)) (.pow (.atom 1) 2)) (.atom 2)) (.pow (.atom 17) 2)) (.atom 20))
+    (.add (.mul (.mul (.mul (.mul (.lit 48) (.pow (.atom 0) 7)) (.atom 3)) (.pow (.atom 17) 2)) (.atom 20))
+    (.mul (.mul (.mul (.mul (.lit 24) (.pow (.atom 0) 5)) (.atom 4)) (.pow (.atom 17) 2)) (.atom 20))))
+    (.add (.mul (.mul (.mul (.mul (.lit 24) (.pow (.atom 0) 4)) (.atom 2)) (.atom 18)) (.atom 20))
+    (.add (.mul (.mul (.mul (.mul (.mul (.lit 708) (.pow (.atom 0) 6)) (.atom 1)) (.atom 2)) (.pow (.atom 17) 4)) (.atom 24))
+    (.neg (.mul (.mul (.mul (.mul (.mul (.mul (.lit 1272) (.pow (.atom 0) 7)) (.atom 1)) (.atom 2)) (.pow (.atom 17) 2)) (.atom 18)) (.atom 24))))))
+    (.add (.add (.mul (.mul (.mul (.mul (.mul (.lit 156) (.pow (.atom 0) 8)) (.atom 1)) (.atom 2)) (.pow (.atom 18) 2)) (.atom 24))
+    (.add (.mul (.mul (.mul (.mul (.mul (.mul (.lit 168) (.pow (.atom 0) 8)) (.atom 1)) (.atom 2)) (.atom 17)) (.atom 19)) (.atom 24))
+    (.mul (.mul (.mul (.mul (.lit 436) (.pow (.atom 0) 8)) (.atom 2)) (.pow (.atom 17) 2)) (.pow (.atom 24) 2))))
+    (.add (.mul (.mul (.mul (.mul (.mul (.lit 128) (.pow (.atom 0) 12)) (.pow (.atom 1) 2)) (.atom 2)) (.pow (.atom 17) 2)) (.pow (.atom 24) 2))
+    (.add (.mul (.mul (.mul (.mul (.lit 108) (.pow (.atom 0) 12)) (.atom 3)) (.pow (.atom 17) 2)) (.pow (.atom 24) 2))
+    (.mul (.mul (.mul (.mul (.lit 60) (.pow (.atom 0) 10)) (.atom 4)) (.pow (.atom 17) 2)) (.pow (.atom 24) 2))))))
+    (.add (.add (.add (.mul (.mul (.mul (.mul (.lit 6) (.pow (.atom 0) 9)) (.atom 2)) (.atom 18)) (.pow (.atom 24) 2))
+    (.add (.mul (.mul (.mul (.mul (.mul (.lit 12) (.pow (.atom 0) 13)) (.pow (.atom 1) 2)) (.atom 2)) (.atom 18)) (.pow (.atom 24) 2))
+    (.mul (.mul (.mul (.mul (.lit 12) (.pow (.atom 0) 13)) (.atom 3)) (.atom 18)) (.pow (.atom 24) 2))))
+    (.add (.mul (.mul (.mul (.mul (.lit 39) (.pow (.atom 0) 14)) (.atom 1)) (.atom 2)) (.pow (.atom 24) 3))
+    (.add (.neg (.mul (.mul (.mul (.mul (.mul (.lit 84) (.pow (.atom 0) 7)) (.atom 1)) (.atom 2)) (.pow (.atom 17) 3)) (.atom 25)))
+    (.neg (.mul (.mul (.mul (.mul (.mul (.mul (.lit 12) (.pow (.atom 0) 8)) (.atom 1)) (.atom 2)) (.atom 17)) (.atom 18)) (.atom 25))))))
+    (.add (.add (.mul (.mul (.mul (.mul (.mul (.lit 174) (.pow (.atom 0) 9)) (.atom 2)) (.atom 17)) (.atom 24)) (.atom 25))
+    (.add (.mul (.mul (.mul (.mul (.mul (.mul (.lit 42) (.pow (.atom 0) 13)) (.pow (.atom 1) 2)) (.atom 2)) (.atom 17)) (.atom 24)) (.atom 25))
+    (.mul (.mul (.mul (.mul (.mul (.lit 36) (.pow (.atom 0) 13)) (.atom 3)) (.atom 17)) (.atom 24)) (.atom 25))))
+    (.add (.add (.mul (.mul (.mul (.mul (.mul (.lit 18) (.pow (.atom 0) 11)) (.atom 4)) (.atom 17)) (.atom 24)) (.atom 25))
+    (.mul (.mul (.mul (.lit 6) (.pow (.atom 0) 10)) (.atom 2)) (.pow (.atom 25) 2)))
+    (.add (.neg (.mul (.mul (.mul (.mul (.mul (.lit 12) (.pow (.atom 0) 8)) (.atom 1)) (.atom 2)) (.pow (.atom 17) 2)) (.atom 26)))
+    (.mul (.mul (.mul (.mul (.lit 6) (.pow (.atom 0) 10)) (.atom 2)) (.atom 24)) (.atom 26))))))))
+
+end QSR.Integration.Ord.AxisField.Fast

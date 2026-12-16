@@ -1,0 +1,80 @@
+Tue Dec 15 20:05:40 UTC 2026
+$ python -B -c "import sys; from importlib.metadata import version; print(sys.version, 'SymPy', version('sympy'))"
+3.12.2 | packaged by conda-forge | (main, Feb 16 2024, 20:54:21) [Clang 16.0.6 ] SymPy 1.14.0
+exit 0
+$ python -B run.py
+PAPER generation check 2026-12-15T20:05:40+00:00
+Python 3.12.2 /opt/anaconda3/bin/python Darwin arm64
+Driver c8497ee3aeb20ba89a26a73380347619c11b8ab7a6a72a0573c6f451c2d7e009 graph e1e47ebaba02798f4f1ac18ca1d5c96a45ebde9b0241af08f57ae802d52fe2e9
+SELECT 27 {'W2ai': 12, 'W2f': 1, 'W2iK': 1, 'W2p': 1, 'W2s': 1, 'W2u': 11}
+INPUTS 39 1444693 bytes 2261cedb13e5f16e95477cf1c994aadf5da3225b4a2126d3344d70da52ea0638
+LEAN_INPUTS 10 short inputs checked against graph and clean sources
+RUN W2e /opt/anaconda3/bin/python -B -S Inverse.py
+EXIT 0 seconds 1.219 children_peak_bytes 19628032
+DETAIL PASS packed right inverse 304 rows bits 22 row width 42
+RUN W2f /opt/anaconda3/bin/python -B -S Generate2f.py
+EXIT 0 seconds 0.232 children_peak_bytes 26017792
+MATCH c84d3c9743e150b707bde2a3255c30c22fccfd74e884f558fe7be412ecbdcb59 Data2f
+RUN W2iK /opt/anaconda3/bin/python -B -S GenInputs2iK.py --write
+EXIT 0 seconds 0.115 children_peak_bytes 26624000
+DETAIL all 149 residuals zero, bound bits 293 maximum group length 144
+RUN W2iK /opt/anaconda3/bin/python -B -S GenChunks2iK.py
+EXIT 0 seconds 0.037 children_peak_bytes 29933568
+DECODE 141 vectors 13136 signed coefficients
+MATCH 04ecd1ccdb7544a77aae31d9e770aa50a3c4ca76393fddcc5bd7c24985b06a3e Chunks2iK
+RUN W2o /opt/anaconda3/bin/python -B -S Enc2o.py --write
+EXIT 0 seconds 0.034 children_peak_bytes 29933568
+AUX cf760c5649e94e7781ddf19d2fa6b18a13f7844dc373cbe116bcdfaf947004b4 Cut2o
+AUX 1875d1c3b1f36354c9f7ab59b0baf945da857f8a8c777d0439d9680d974a9d82 Bound2o
+AUX c48433075f98ef63da683d27bfce1ed61cdd79a1789334664b640c845a375de5 Plan2o
+RUN W2p /opt/anaconda3/bin/python -B -S assemble.py --write
+EXIT 0 seconds 3.169 children_peak_bytes 147259392
+DETAIL groups 35 pairs 25341 plan (152, 48, 191102976) 1567 final (152, 48, 191102976) 0 PASS
+MATCH 6d38c5be9cf4e926ec1253d73b18a9a91cf342970e5442087549bb7c6f41ff79 Values2p
+RUN W1u /opt/anaconda3/bin/python -B -S generate.py --write
+EXIT 0 seconds 0.369 children_peak_bytes 172556288
+AUX 3d3cbeb28a4d57f34dd75fffc997adff64308282e19e99b2ee80a503d1ac6cc5 Rows0U
+AUX 3df086bf4ec81266679551b9140b3da82db07a1805584d6dab054889728777f3 Rows1U
+RUN W1v /opt/anaconda3/bin/python -B -S cells.py 3 --write
+EXIT 0 seconds 3.288 children_peak_bytes 172556288
+AUX 96c2090953ce84c51ca859eb2378da8f894c35ae8f3c6d27d8cca0fb4063d0d7 Cells3V
+RUN W2s /opt/anaconda3/bin/python -B -S GenTables.py --write
+EXIT 0 seconds 0.154 children_peak_bytes 172556288
+MATCH 811cdf65f34528099515a54db21d04bffdc449ce041be29e53d3feb9a0592a1f Tables2s
+RUN W2u /opt/anaconda3/bin/python -B -S GenJet.py --write
+EXIT 0 seconds 0.021 children_peak_bytes 172556288
+AUX 7ebd0fa8fe2fdf43e7ffbc50f449e3643fc7eac06fc0d93dadb0d290c9032552 Jets2u
+RUN W2u /opt/anaconda3/bin/python -B -S Snaps.py --write
+EXIT 0 seconds 0.288 children_peak_bytes 172556288
+RUN W2u /opt/anaconda3/bin/python -B -S Slice.py --write
+EXIT 0 seconds 0.319 children_peak_bytes 172556288
+RUN W2u /opt/anaconda3/bin/python -B -S MixSnaps.py --write
+EXIT 0 seconds 0.846 children_peak_bytes 172556288
+MATCH 0367a96e63236168107e00fca96afd3397f1b8b16220fe7285bf6d55a8499483 Guess2u
+MATCH b04ee3029319dbd7356ced59da0e81544869650d7ec48926e3340764d467269a Slice5U
+MATCH 1016da6256c4fbbe1ffbfff3e335b08b1113190b6350878b29c718ae7585f8cb Slice6U
+MATCH cd26010b2b7b395f98112ff8d32c269ad0e6db70ec97e4d76fbd7c5980c78ca7 Slice7U
+MATCH 424519fb444bad3d608672c71973274cc3fc13b8e0c01b8162dc450bc7b08e8d Slice8U
+MATCH 438857d024973d02a221ac856c434987be9382cfef104986fa409250c40e65a2 Slice9U
+MATCH 455e395fae04f4351b938aca30b5d11f310e278d6d8be83b63dbc3a74ca015eb Slice10U
+MATCH 369c9d586ee6d7f584f15be5cf1b6286402d305f082dc766177d2c068b148ace Slice11U
+MATCH e62d8b39b7a9b11f6600600c5593642299892130b03e87aecca80d5cc51fc40d MixR2u
+MATCH 30b9a1a2a374fdc8f0eb3046a76689b69f8a6a3f2743351c161e49c3f6c2e31a MixD2u
+MATCH aca97ff0c6dcbf3ba77ea5fd757def67b0cb17f5989189d6c891a504f6bb517d MixH2u
+RUN W2ai /opt/anaconda3/bin/python -B -S expand.py
+EXIT 0 seconds 6.294 children_peak_bytes 356204544
+MATCH 7d79ceb1887f127cddb3ed7f8732cf804c15b392dff2100d6e940967f3e12c53 Guess2uI
+MATCH 6885257ae57d45b8999582d1c0218f5d7200644a65bdc437c5a9b36e7abccc3a Slice3UI
+MATCH 092947f733069f8a3c97d3e0664926339c2618a69481a8cc0aecf2b05ae46137 Slice5UI
+MATCH 2bf73a12ddf4afeb91af3b8ef016d05c428f1772d22f6ec0b9aebf8ca883da8e Slice6UI
+MATCH 0997222810d054347e056c00de427bd9a63c3cdc313a1a6dc9febbe5fd9d0fb3 Slice7UI
+MATCH 60622c2324b2564a1b9ba5ccd07b669cbbd074f31f7f03c8ec4740cdc62c6870 Slice8UI
+MATCH 19cf2a2cf23010c50e0a277fdd393466e78a8846d1f9c8264a0e9d128162bcb8 Slice9UI
+MATCH 668f80859d92e331b017745fdde7b5d576a5f6167d27676f52bd6a1f29c4df62 Slice10UI
+MATCH 2a816a3be57a226e32d202b88f02c0082d3e6ff4e26063a11b92f2cfe295df6f Slice11UI
+MATCH b914d9819b58ae5936e70257808f250ac5f0ed7a58c118589babf61b21ea1288 MixR2uI
+MATCH 47a188ccfae968ac3d5fda9827f895308229e3313cc39cf49da9ad1085f30336 MixD2uI
+MATCH 71bb3c95c5dd89566df49ed482d3f0cff158071d7f75f46230b85bdb6f6b7590 MixH2uI
+PASS W2 27 targets 44553621 bytes, 7 auxiliary checks. PAPER only.
+Tue Dec 15 20:05:57 UTC 2026
+exit 0

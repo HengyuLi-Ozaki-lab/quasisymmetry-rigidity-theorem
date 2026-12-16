@@ -1,0 +1,29 @@
+import ProjectGc
+noncomputable section
+namespace QSR.Integration.Ord.AxisField.Lower.ShearGc
+open QSR.Target QSR.LocalJet Third IsLocalRing Fast PackT FaceZ
+attribute [local instance] axisModule subModuleSelf subModuleBase
+set_option synthInstance.maxHeartbeats 260000
+set_option maxHeartbeats 280000000
+set_option maxRecDepth 170000
+attribute [local instance] czW1f
+variable {Ω : Set V} {B u : Target.Field} {Ψ : Scalar} {m : Mark Ω B Ψ}
+variable {h : Ready u m} {O : ValuationSubring K}
+variable {e s t : K} {κ : ResidueField O}
+
+noncomputable def leadH : Term55 := (.sub (.add (.sub (.add (.sub (.sub (.sub (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.add (.add (.add (.sub (.sub (.add (.add (.sub (.add (.sub (.sub (.mul (.mul (.mul (.lit 8) (.atom 43)) (.atom 53)) (.atom 41)) (.mul (.mul (.mul (.lit 8) (.atom 43)) (.atom 53)) (.atom 42))) (.mul (.mul (.lit 4) (.atom 43)) (.atom 54))) (.mul (.mul (.mul (.lit 18) (.atom 43)) (.atom 52)) (.pow (.atom 41) 2))) (.mul (.mul (.mul (.mul (.lit 24) (.atom 43)) (.atom 52)) (.atom 41)) (.atom 42))) (.mul (.mul (.mul (.lit 16) (.atom 43)) (.atom 52)) (.pow (.atom 42) 2))) (.mul (.mul (.lit 4) (.atom 44)) (.atom 53))) (.mul (.mul (.mul (.lit 10) (.atom 44)) (.atom 52)) (.atom 41))) (.mul (.mul (.lit 8) (.pow (.atom 53) 2)) (.atom 52))) (.mul (.mul (.mul (.lit 6) (.atom 53)) (.pow (.atom 52) 2)) (.atom 41))) (.mul (.mul (.mul (.lit 16) (.atom 53)) (.pow (.atom 52) 2)) (.atom 42))) (.mul (.mul (.lit 24) (.atom 53)) (.pow (.atom 41) 3))) (.mul (.mul (.mul (.lit 46) (.atom 53)) (.pow (.atom 41) 2)) (.atom 42))) (.mul (.mul (.mul (.lit 14) (.atom 53)) (.atom 41)) (.pow (.atom 42) 2))) (.mul (.mul (.lit 4) (.atom 45)) (.atom 52))) (.mul (.mul (.lit 8) (.atom 54)) (.pow (.atom 52) 2))) (.mul (.mul (.lit 22) (.atom 54)) (.pow (.atom 41) 2))) (.mul (.mul (.mul (.lit 26) (.atom 54)) (.atom 41)) (.atom 42))) (.mul (.mul (.lit 8) (.atom 54)) (.pow (.atom 42) 2))) (.mul (.mul (.lit 4) (.atom 55)) (.atom 41))) (.mul (.mul (.lit 4) (.atom 55)) (.atom 42))) (.mul (.mul (.lit 6) (.pow (.atom 52) 3)) (.pow (.atom 41) 2))) (.mul (.mul (.mul (.lit 4) (.pow (.atom 52) 3)) (.atom 41)) (.atom 42))) (.mul (.mul (.lit 56) (.atom 52)) (.pow (.atom 41) 4))) (.mul (.mul (.mul (.lit 16) (.atom 52)) (.pow (.atom 41) 3)) (.atom 42))) (.mul (.mul (.mul (.lit 18) (.atom 52)) (.pow (.atom 41) 2)) (.pow (.atom 42) 2))) (.mul (.mul (.mul (.lit 4) (.atom 52)) (.atom 41)) (.pow (.atom 42) 3)))
+
+theorem leadH_read (h : Ready u m) (r : Remaining) :
+    readW0q h r leadH = (((((((((((((((((((((((((((((8*(δ^[1] (X h)))*(δ^[1] (torque h)))*(W h))-(((8*(δ^[1] (X h)))*(δ^[1] (torque h)))*(δ^[0] (X h))))-((4*(δ^[1] (X h)))*(δ^[2] (torque h))))+(((18*(δ^[1] (X h)))*(δ^[0] (torque h)))*((W h)^2)))-((((24*(δ^[1] (X h)))*(δ^[0] (torque h)))*(W h))*(δ^[0] (X h))))+(((16*(δ^[1] (X h)))*(δ^[0] (torque h)))*((δ^[0] (X h))^2)))+((4*(δ^[2] (X h)))*(δ^[1] (torque h))))-(((10*(δ^[2] (X h)))*(δ^[0] (torque h)))*(W h)))-((8*((δ^[1] (torque h))^2))*(δ^[0] (torque h))))+(((6*(δ^[1] (torque h)))*((δ^[0] (torque h))^2))*(W h)))+(((16*(δ^[1] (torque h)))*((δ^[0] (torque h))^2))*(δ^[0] (X h))))+((24*(δ^[1] (torque h)))*((W h)^3)))-(((46*(δ^[1] (torque h)))*((W h)^2))*(δ^[0] (X h))))+(((14*(δ^[1] (torque h)))*(W h))*((δ^[0] (X h))^2)))+((4*(δ^[3] (X h)))*(δ^[0] (torque h))))-((8*(δ^[2] (torque h)))*((δ^[0] (torque h))^2)))-((22*(δ^[2] (torque h)))*((W h)^2)))+(((26*(δ^[2] (torque h)))*(W h))*(δ^[0] (X h))))-((8*(δ^[2] (torque h)))*((δ^[0] (X h))^2)))+((4*(δ^[3] (torque h)))*(W h)))-((4*(δ^[3] (torque h)))*(δ^[0] (X h))))-((6*((δ^[0] (torque h))^3))*((W h)^2)))-(((4*((δ^[0] (torque h))^3))*(W h))*(δ^[0] (X h))))+((56*(δ^[0] (torque h)))*((W h)^4)))-(((16*(δ^[0] (torque h)))*((W h)^3))*(δ^[0] (X h))))+(((18*(δ^[0] (torque h)))*((W h)^2))*((δ^[0] (X h))^2)))-(((4*(δ^[0] (torque h)))*(W h))*((δ^[0] (X h))^3))) := by
+  have z : readW0q h r leadH = (((((((((((((((((((((((((((((((8:ℕ):K)*(δ^[1] (X h)))*(δ^[1] (torque h)))*(W h))-(((((8:ℕ):K)*(δ^[1] (X h)))*(δ^[1] (torque h)))*(δ^[0] (X h))))-((((4:ℕ):K)*(δ^[1] (X h)))*(δ^[2] (torque h))))+(((((18:ℕ):K)*(δ^[1] (X h)))*(δ^[0] (torque h)))*((W h)^2)))-((((((24:ℕ):K)*(δ^[1] (X h)))*(δ^[0] (torque h)))*(W h))*(δ^[0] (X h))))+(((((16:ℕ):K)*(δ^[1] (X h)))*(δ^[0] (torque h)))*((δ^[0] (X h))^2)))+((((4:ℕ):K)*(δ^[2] (X h)))*(δ^[1] (torque h))))-(((((10:ℕ):K)*(δ^[2] (X h)))*(δ^[0] (torque h)))*(W h)))-((((8:ℕ):K)*((δ^[1] (torque h))^2))*(δ^[0] (torque h))))+(((((6:ℕ):K)*(δ^[1] (torque h)))*((δ^[0] (torque h))^2))*(W h)))+(((((16:ℕ):K)*(δ^[1] (torque h)))*((δ^[0] (torque h))^2))*(δ^[0] (X h))))+((((24:ℕ):K)*(δ^[1] (torque h)))*((W h)^3)))-(((((46:ℕ):K)*(δ^[1] (torque h)))*((W h)^2))*(δ^[0] (X h))))+(((((14:ℕ):K)*(δ^[1] (torque h)))*(W h))*((δ^[0] (X h))^2)))+((((4:ℕ):K)*(δ^[3] (X h)))*(δ^[0] (torque h))))-((((8:ℕ):K)*(δ^[2] (torque h)))*((δ^[0] (torque h))^2)))-((((22:ℕ):K)*(δ^[2] (torque h)))*((W h)^2)))+(((((26:ℕ):K)*(δ^[2] (torque h)))*(W h))*(δ^[0] (X h))))-((((8:ℕ):K)*(δ^[2] (torque h)))*((δ^[0] (X h))^2)))+((((4:ℕ):K)*(δ^[3] (torque h)))*(W h)))-((((4:ℕ):K)*(δ^[3] (torque h)))*(δ^[0] (X h))))-((((6:ℕ):K)*((δ^[0] (torque h))^3))*((W h)^2)))-(((((4:ℕ):K)*((δ^[0] (torque h))^3))*(W h))*(δ^[0] (X h))))+((((56:ℕ):K)*(δ^[0] (torque h)))*((W h)^4)))-(((((16:ℕ):K)*(δ^[0] (torque h)))*((W h)^3))*(δ^[0] (X h))))+(((((18:ℕ):K)*(δ^[0] (torque h)))*((W h)^2))*((δ^[0] (X h))^2)))-(((((4:ℕ):K)*(δ^[0] (torque h)))*(W h))*((δ^[0] (X h))^3))) := rfl
+  simpa only [Nat.cast_ofNat] using z
+
+theorem leadH_test : ShearGc.test (1,1) (1,1) 5 5
+    ((runCode leadH).plus (shiftedH 3).neg)=true := by decide +kernel
+
+theorem leadH_face (r : Remaining) (rows : FieldRows h r)
+    (g : Frame O s t (1,1) (1,1) (symbolW0q h r)) :
+    Reduces O (s^5*t^5*readW0q h r leadH) 0 :=
+  read_head r g (correctShift r rows 3) 5 5 leadH leadH_test
+
+end QSR.Integration.Ord.AxisField.Lower.ShearGc

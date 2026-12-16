@@ -1,0 +1,112 @@
+2026-12-16T08:32:17+00:00 cwd [PROJECT]/lean/integration/ReviewFinal 
+$ /opt/homebrew/opt/python@3.15/bin/python3.15 -B -u paths.py '[PROJECT]/lean/integration/ReviewFinal/logs/clean-check'
+LEAN_PATH [PROJECT]/lean/integration/ReviewFinal/clean/build:[PROJECT]/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/Qq/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/aesop/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/batteries/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/importGraph/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/mathlib/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/plausible/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/proofwidgets/.lake/build/lib/lean
+PASS equal vertex sets, module and outdegree for each vertex, proof root, BFS distances
+reachable declarations 158257 references 5424638 modules 6878 max BFS distance 149
+including external Lean and mathlib {'thm': 99039, 'def': 55617, 'ind': 1524, 'ctor': 1717, 'axiom': 3, 'rec': 303, 'opaque': 50, 'quot': 4}
+project declarations 94441 {'thm': 48760, 'def': 44402, 'ind': 557, 'ctor': 681, 'rec': 41} from modules 4879
+Imported project modules contributing no reachable declaration 205
+
+PATH QSR.Target.ConjectureA 1
+  QSR.Integration.conjectureA in lean/integration/A197/Witness197.lean
+  QSR.Target.ConjectureA in lean/QSR/Target.lean
+
+PATH QSR.Integration.witness197 1
+  QSR.Integration.conjectureA in lean/integration/A197/Witness197.lean
+  QSR.Integration.witness197 in lean/integration/A197/Witness197.lean
+
+PATH QSR.Integration.witness172 2
+  QSR.Integration.conjectureA in lean/integration/A197/Witness197.lean
+  QSR.Integration.conjectureA_iff_exclusion172 in lean/integration/A172/Witness172.lean
+  QSR.Integration.witness172 in lean/integration/A172/Witness172.lean
+
+PATH QSR.Integration.witness170 3
+  QSR.Integration.conjectureA in lean/integration/A197/Witness197.lean
+  QSR.Integration.conjectureA_iff_exclusion172 in lean/integration/A172/Witness172.lean
+  QSR.Integration.conjectureA_iff_exclusions170 in lean/integration/A170/Witness170.lean
+  QSR.Integration.witness170 in lean/integration/A170/Witness170.lean
+
+PATH QSR.Integration.no_four158 4
+  QSR.Integration.conjectureA in lean/integration/A197/Witness197.lean
+  QSR.Integration.conjectureA_iff_exclusion172 in lean/integration/A172/Witness172.lean
+  QSR.Integration.conjectureA_iff_exclusions170 in lean/integration/A170/Witness170.lean
+  QSR.Integration.conjectureA_iff_exclusions158 in lean/integration/A158/Assembly158.lean
+  QSR.Integration.no_four158 in lean/integration/A158/Assembly158.lean
+
+PATH QSR.Integration.Ord.AxisField.Lower.SlowUa.bezout0 4
+  QSR.Integration.conjectureA in lean/integration/A197/Witness197.lean
+  QSR.Integration.witness197 in lean/integration/A197/Witness197.lean
+  QSR.Integration.reject196 in lean/integration/W0Uc/FinalUc.lean
+  QSR.Integration.Ord.AxisField.Lower.SlowUa.exclude0 in lean/integration/W0Ua/End0Ua.lean
+  QSR.Integration.Ord.AxisField.Lower.SlowUa.bezout0 in lean/integration/W0Ua/Check0Ua.lean
+
+PATH QSR.Integration.Ord.AxisField.Lower.SlowUa.bezout1 4
+  QSR.Integration.conjectureA in lean/integration/A197/Witness197.lean
+  QSR.Integration.witness197 in lean/integration/A197/Witness197.lean
+  QSR.Integration.reject196 in lean/integration/W0Uc/FinalUc.lean
+  QSR.Integration.Ord.AxisField.Lower.SlowUa.exclude1 in lean/integration/W0Ua/End1Ua.lean
+  QSR.Integration.Ord.AxisField.Lower.SlowUa.bezout1 in lean/integration/W0Ua/Check1Ua.lean
+
+PATH QSR.Integration.not_radial93 5
+  QSR.Integration.conjectureA in lean/integration/A197/Witness197.lean
+  QSR.Integration.conjectureA_iff_exclusion172 in lean/integration/A172/Witness172.lean
+  QSR.Integration.conjectureA_iff_exclusions170 in lean/integration/A170/Witness170.lean
+  QSR.Integration.conjectureA_iff_exclusions158 in lean/integration/A158/Assembly158.lean
+  QSR.Integration.conjectureA_iff_exclusions93 in lean/integration/A93/Assembly93.lean
+  QSR.Integration.not_radial93 in lean/integration/A93/Assembly93.lean
+
+PATH QSR.Integration.not_line82 6
+  QSR.Integration.conjectureA in lean/integration/A197/Witness197.lean
+  QSR.Integration.conjectureA_iff_exclusion172 in lean/integration/A172/Witness172.lean
+  QSR.Integration.conjectureA_iff_exclusions170 in lean/integration/A170/Witness170.lean
+  QSR.Integration.conjectureA_iff_exclusions158 in lean/integration/A158/Assembly158.lean
+  QSR.Integration.conjectureA_iff_exclusions93 in lean/integration/A93/Assembly93.lean
+  QSR.Integration.conjectureA_iff_exclusions82 in lean/integration/A82/Assembly82.lean
+  QSR.Integration.not_line82 in lean/integration/A82/Assembly82.lean
+
+PATH QSR.Integration.not_rotating81 7
+  QSR.Integration.conjectureA in lean/integration/A197/Witness197.lean
+  QSR.Integration.conjectureA_iff_exclusion172 in lean/integration/A172/Witness172.lean
+  QSR.Integration.conjectureA_iff_exclusions170 in lean/integration/A170/Witness170.lean
+  QSR.Integration.conjectureA_iff_exclusions158 in lean/integration/A158/Assembly158.lean
+  QSR.Integration.conjectureA_iff_exclusions93 in lean/integration/A93/Assembly93.lean
+  QSR.Integration.conjectureA_iff_exclusions82 in lean/integration/A82/Assembly82.lean
+  QSR.Integration.conjectureA_iff_exclusions81 in lean/integration/A81/Assembly81.lean
+  QSR.Integration.not_rotating81 in lean/integration/A81/Assembly81.lean
+
+PATH QSR.Target.killing_output_axis_is_circle 14
+  QSR.Integration.conjectureA in lean/integration/A197/Witness197.lean
+  QSR.Integration.conjectureA_iff_exclusion172 in lean/integration/A172/Witness172.lean
+  QSR.Integration.conjectureA_iff_exclusions170 in lean/integration/A170/Witness170.lean
+  QSR.Integration.conjectureA_iff_exclusions158 in lean/integration/A158/Assembly158.lean
+  QSR.Integration.conjectureA_iff_exclusions93 in lean/integration/A93/Assembly93.lean
+  QSR.Integration.conjectureA_iff_exclusions82 in lean/integration/A82/Assembly82.lean
+  QSR.Integration.conjectureA_iff_exclusions81 in lean/integration/A81/Assembly81.lean
+  QSR.Integration.conjectureA_iff_exclusions80 in lean/integration/A80/Assembly80.lean
+  QSR.Integration.counterexample_iff_general80 in lean/integration/A80/Assembly80.lean
+  QSR.Integration.counterexample_iff_field in lean/integration/A28/Assembly28.lean
+  QSR.Integration.counterexample_iff_radial in lean/integration/A27/Assembly27.lean
+  QSR.Integration.counterexample_iff_measured in lean/integration/A25/Assembly25.lean
+  QSR.Integration.failure_iff_measured in lean/integration/A25/Assembly25.lean
+  QSR.Integration.output_iff_round in lean/integration/A25/Assembly25.lean
+  QSR.Target.killing_output_axis_is_circle in lean/QSR/AxisCircle.lean
+
+PATH QSR.DC.Rate.circular_output 15
+  QSR.Integration.conjectureA in lean/integration/A197/Witness197.lean
+  QSR.Integration.conjectureA_iff_exclusion172 in lean/integration/A172/Witness172.lean
+  QSR.Integration.conjectureA_iff_exclusions170 in lean/integration/A170/Witness170.lean
+  QSR.Integration.conjectureA_iff_exclusions158 in lean/integration/A158/Assembly158.lean
+  QSR.Integration.conjectureA_iff_exclusions93 in lean/integration/A93/Assembly93.lean
+  QSR.Integration.conjectureA_iff_exclusions82 in lean/integration/A82/Assembly82.lean
+  QSR.Integration.conjectureA_iff_exclusions81 in lean/integration/A81/Assembly81.lean
+  QSR.Integration.conjectureA_iff_exclusions80 in lean/integration/A80/Assembly80.lean
+  QSR.Integration.counterexample_iff_general80 in lean/integration/A80/Assembly80.lean
+  QSR.Integration.counterexample_iff_field in lean/integration/A28/Assembly28.lean
+  QSR.Integration.counterexample_iff_radial in lean/integration/A27/Assembly27.lean
+  QSR.Integration.counterexample_iff_measured in lean/integration/A25/Assembly25.lean
+  QSR.Integration.failure_iff_measured in lean/integration/A25/Assembly25.lean
+  QSR.Integration.output_iff_round in lean/integration/A25/Assembly25.lean
+  QSR.DC.Rate.circle in lean/integration/A24/Assembly24.lean
+  QSR.DC.Rate.circular_output in lean/integration/A24/Assembly24.lean
+2026-12-16T08:32:18+00:00 
+exit 0

@@ -1,0 +1,91 @@
+2026-12-16T08:28:27+00:00 cwd [PROJECT]/lean/integration/ReviewFinal 
+$ lean -j1 -s 262144 Direct.lean
+LEAN_PATH [PROJECT]/lean/integration/ReviewFinal/clean/build:[PROJECT]/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/Qq/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/aesop/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/batteries/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/importGraph/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/mathlib/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/plausible/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/proofwidgets/.lake/build/lib/lean
+def QSR.Integration.Exclusions80 : Prop :=
+And
+  (Not
+    (Witness80
+      (@OfNat.ofNat (Fin (@OfNat.ofNat Nat 7 (instOfNatNat 7))) 0
+        (@Fin.instOfNat (@OfNat.ofNat Nat 7 (instOfNatNat 7)) Exclusions80._proof_8 0))))
+  (And
+    (Not
+      (Witness80
+        (@OfNat.ofNat (Fin (@OfNat.ofNat Nat 7 (instOfNatNat 7))) 1
+          (@Fin.instOfNat (@OfNat.ofNat Nat 7 (instOfNatNat 7)) Exclusions80._proof_8 1))))
+    (And
+      (Not
+        (Witness80
+          (@OfNat.ofNat (Fin (@OfNat.ofNat Nat 7 (instOfNatNat 7))) 2
+            (@Fin.instOfNat (@OfNat.ofNat Nat 7 (instOfNatNat 7)) Exclusions80._proof_8 2))))
+      (And
+        (Not
+          (Witness80
+            (@OfNat.ofNat (Fin (@OfNat.ofNat Nat 7 (instOfNatNat 7))) 3
+              (@Fin.instOfNat (@OfNat.ofNat Nat 7 (instOfNatNat 7)) Exclusions80._proof_8 3))))
+        (And
+          (Not
+            (Witness80
+              (@OfNat.ofNat (Fin (@OfNat.ofNat Nat 7 (instOfNatNat 7))) 4
+                (@Fin.instOfNat (@OfNat.ofNat Nat 7 (instOfNatNat 7)) Exclusions80._proof_8 4))))
+          (And
+            (Not
+              (Witness80
+                (@OfNat.ofNat (Fin (@OfNat.ofNat Nat 7 (instOfNatNat 7))) 5
+                  (@Fin.instOfNat (@OfNat.ofNat Nat 7 (instOfNatNat 7)) Exclusions80._proof_8 5))))
+            (Not
+              (Witness80
+                (@OfNat.ofNat (Fin (@OfNat.ofNat Nat 7 (instOfNatNat 7))) 6
+                  (@Fin.instOfNat (@OfNat.ofNat Nat 7 (instOfNatNat 7)) Exclusions80._proof_8 6)))))))))
+conjectureA_iff_exclusions80 : Iff QSR.Target.ConjectureA Exclusions80
+witness196 : Witness80
+    (@OfNat.ofNat (Fin (@OfNat.ofNat Nat 7 (instOfNatNat 7))) 0
+      (@Fin.instOfNat (@OfNat.ofNat Nat 7 (instOfNatNat 7)) ⋯ 0)) →
+  ∃ Ω B p ψ u m r,
+    ∃ (h : @Ready Ω B ψ u m),
+      And (@Data179 Ω B u ψ m h p r)
+        (And
+          (@Eq Real
+            (r.p₂
+              (@OfNat.ofNat (Fin (@OfNat.ofNat Nat 3 (instOfNatNat 3))) 1
+                (@Fin.instOfNat (@OfNat.ofNat Nat 3 (instOfNatNat 3)) ⋯ 1)))
+            (@OfNat.ofNat Real 0 (@Zero.toOfNat0 Real Real.instZero)))
+          (@Local196 Ω B ψ m r))
+@reject196 : ∀ {Ω : Set QSR.LocalJet.V} {B : QSR.Target.Field} {ψ : QSR.Target.Scalar} {m : Mark Ω B ψ} {r : Remaining},
+  @Local196 Ω B ψ m r → False
+witness172 : Not
+  (Witness80
+    (@OfNat.ofNat (Fin (@OfNat.ofNat Nat 7 (instOfNatNat 7))) 1
+      (@Fin.instOfNat (@OfNat.ofNat Nat 7 (instOfNatNat 7)) ⋯ 1)))
+witness170 : Not
+  (Witness80
+    (@OfNat.ofNat (Fin (@OfNat.ofNat Nat 7 (instOfNatNat 7))) 2
+      (@Fin.instOfNat (@OfNat.ofNat Nat 7 (instOfNatNat 7)) ⋯ 2)))
+not_radial93 : Not
+  (Witness80
+    (@OfNat.ofNat (Fin (@OfNat.ofNat Nat 7 (instOfNatNat 7))) 3
+      (@Fin.instOfNat (@OfNat.ofNat Nat 7 (instOfNatNat 7)) ⋯ 3)))
+no_four158 : Not
+  (Witness80
+    (@OfNat.ofNat (Fin (@OfNat.ofNat Nat 7 (instOfNatNat 7))) 4
+      (@Fin.instOfNat (@OfNat.ofNat Nat 7 (instOfNatNat 7)) ⋯ 4)))
+not_line82 : Not
+  (Witness80
+    (@OfNat.ofNat (Fin (@OfNat.ofNat Nat 7 (instOfNatNat 7))) 5
+      (@Fin.instOfNat (@OfNat.ofNat Nat 7 (instOfNatNat 7)) ⋯ 5)))
+not_rotating81 : Not
+  (Witness80
+    (@OfNat.ofNat (Fin (@OfNat.ofNat Nat 7 (instOfNatNat 7))) 6
+      (@Fin.instOfNat (@OfNat.ofNat Nat 7 (instOfNatNat 7)) ⋯ 6)))
+ReviewFinal.direct : QSR.Target.ConjectureA
+'ReviewFinal.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSR.Integration.conjectureA_iff_exclusions80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSR.Integration.witness196' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSR.Integration.reject196' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSR.Integration.witness172' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSR.Integration.witness170' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSR.Integration.not_radial93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSR.Integration.no_four158' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSR.Integration.not_line82' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSR.Integration.not_rotating81' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-16T08:29:06+00:00 
+exit 0

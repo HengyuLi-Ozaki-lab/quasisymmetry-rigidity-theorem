@@ -1,0 +1,15 @@
+import classification
+import remaining_front
+
+#print axioms QSR.Target.strongQS_circular_N_constant_on_closure
+#print axioms QSR.Target.strongQS_circular_N_closed_killing_output
+#print axioms QSR.Target.circular_N_input_has_killing_output
+#print axioms QSR.Target.smooth_N_killing_output_iff_circle
+#print axioms QSR.Target.smooth_N_killing_output_iff_axis_jerk_zero
+#print axioms QSR.Target.strongQS_boundary_regular_tangent
+#print axioms QSR.Target.strongQS_regular_rotation_parallel
+#print axioms QSR.Target.regular_rotation_constant_of_N
+#print axioms QSR.Target.strongQS_circular_failure_degenerate_front
+#print axioms QSR.Target.strongQS_field_strength_constant_on_regular_level
+#print axioms QSR.ControlWitness.instantiate_T2_reg
+#print axioms QSR.Target.strongQS_circular_invariance_iff_degenerate_front_extension

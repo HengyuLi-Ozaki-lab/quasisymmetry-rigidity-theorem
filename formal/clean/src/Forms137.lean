@@ -1,0 +1,88 @@
+import Mask137
+noncomputable section
+namespace QSR.Integration.Ord.AxisField.Lower
+open QSR.Target QSR.LocalJet Third IsLocalRing Fast Pack
+attribute [local instance] axisModule subModuleSelf subModuleBase
+set_option synthInstance.maxHeartbeats 260000
+set_option maxHeartbeats 68000000
+set_option maxRecDepth 64000
+noncomputable def cx137 : Form65 :=
+  (.add (.lit (20)) (.add (.mul (.atom 1) (.atom 1)) (.mul (.lit (8)) (.atom 1))))
+
+noncomputable def cv137 : Form65 :=
+  (.add (.lit (-20)) (.mul (.lit (-4)) (.atom 1)))
+
+noncomputable def cu137 : Form65 :=
+  (.mul (.lit (-6)) (.atom 1))
+
+noncomputable def bX137 : Form65 :=
+  (.add (.add (.add (.add (.mul (.lit (-594)) (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))) (.mul (.lit (-336)) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))))) (.add (.mul (.lit (-42)) (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))))) (.mul (.lit (852)) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))))) (.add (.add (.mul (.lit (-354)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))))) (.mul (.lit (-30)) (.mul (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 12) (.atom 12))))) (.add (.mul (.lit (-21)) (.mul (.atom 12) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))))) (.add (.mul (.lit (24)) (.mul (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 12) (.mul (.atom 12) (.atom 12))))) (.mul (.lit (1440)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))))))))) (.add (.add (.add (.mul (.lit (1584)) (.mul (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 12) (.atom 12)))) (.mul (.lit (2640)) (.mul (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 12) (.mul (.atom 12) (.atom 12)))))) (.add (.mul (.lit (4584)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))) (.mul (.lit (9600)) (.mul (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 12) (.mul (.atom 12) (.atom 12))))))) (.add (.add (.mul (.lit (13368)) (.mul (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 12) (.atom 12)))) (.mul (.lit (15264)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))))) (.add (.mul (.lit (20400)) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 12) (.atom 12)))) (.add (.mul (.mul (.lit (-320)) (.mul (.atom 0) (.atom 10))) (.mul (.atom 12) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 11) (.atom 11))))) (.mul (.mul (.lit (-320)) (.mul (.atom 0) (.atom 2))) (.mul (.mul (.atom 3) (.atom 10)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))))))))))
+
+noncomputable def bV137 : Form65 :=
+  (.add (.add (.add (.add (.add (.mul (.lit (-1608)) (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))) (.mul (.lit (-960)) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))) (.add (.mul (.lit (24)) (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))))) (.add (.mul (.lit (24)) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))))) (.mul (.lit (-32640)) (.mul (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 12) (.mul (.atom 12) (.atom 12)))))))) (.add (.add (.mul (.lit (-29712)) (.mul (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 12) (.atom 12)))) (.add (.mul (.lit (-19392)) (.mul (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 12) (.mul (.atom 12) (.atom 12))))) (.mul (.lit (-14400)) (.mul (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))) (.mul (.mul (.atom 12) (.atom 12)) (.mul (.atom 12) (.atom 12))))))) (.add (.mul (.lit (-10296)) (.mul (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 12) (.atom 12)))) (.add (.mul (.lit (-6240)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))) (.mul (.lit (-3312)) (.mul (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 12) (.mul (.atom 12) (.atom 12))))))))) (.add (.add (.add (.mul (.lit (-2880)) (.mul (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))) (.mul (.mul (.atom 12) (.atom 12)) (.mul (.atom 12) (.atom 12))))) (.mul (.lit (-2832)) (.mul (.atom 14) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))))) (.add (.mul (.lit (-1992)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))))) (.add (.mul (.lit (-1920)) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 14) (.atom 14)))) (.mul (.lit (-1056)) (.mul (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 12) (.atom 12))))))) (.add (.add (.mul (.lit (-408)) (.mul (.atom 14) (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))) (.add (.mul (.lit (-72)) (.mul (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))) (.mul (.atom 12) (.mul (.atom 12) (.atom 12))))) (.mul (.lit (-48)) (.mul (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))) (.mul (.mul (.atom 12) (.atom 12)) (.mul (.atom 12) (.atom 12))))))) (.add (.mul (.lit (-12)) (.mul (.atom 12) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))))) (.add (.mul (.lit (12)) (.mul (.atom 12) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))))) (.mul (.lit (48)) (.mul (.atom 14) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))))))))) (.add (.add (.add (.add (.mul (.lit (48)) (.mul (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))) (.mul (.atom 14) (.atom 14)))) (.mul (.lit (144)) (.mul (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 14) (.atom 14))))) (.add (.mul (.lit (384)) (.mul (.atom 15) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))) (.add (.mul (.lit (384)) (.mul (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 14) (.atom 14)))) (.mul (.lit (504)) (.mul (.atom 14) (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))))))))) (.add (.add (.mul (.lit (636)) (.mul (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 14) (.atom 14)))) (.add (.mul (.lit (660)) (.mul (.atom 14) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))))) (.mul (.lit (10080)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))))) (.add (.mul (.lit (11520)) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 12) (.atom 12)))) (.add (.mul (.mul (.lit (-16320)) (.atom 14)) (.mul (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 12) (.atom 12)))) (.mul (.mul (.lit (-10176)) (.atom 14)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))))))) (.add (.add (.add (.mul (.mul (.lit (-7680)) (.atom 14)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))) (.mul (.mul (.lit (-1584)) (.atom 14)) (.mul (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 12) (.atom 12))))) (.add (.mul (.mul (.lit (-696)) (.atom 14)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))))) (.add (.mul (.mul (.lit (-192)) (.atom 12)) (.mul (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 14) (.atom 14)))) (.mul (.mul (.lit (24)) (.atom 14)) (.mul (.atom 12) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))))))) (.add (.add (.mul (.mul (.lit (48)) (.atom 14)) (.mul (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))) (.mul (.atom 12) (.atom 12)))) (.add (.mul (.mul (.lit (414)) (.atom 14)) (.mul (.atom 12) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))))) (.mul (.mul (.lit (636)) (.atom 14)) (.mul (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))) (.mul (.atom 12) (.atom 12)))))) (.add (.mul (.mul (.lit (1272)) (.atom 14)) (.mul (.atom 12) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))))) (.add (.mul (.mul (.lit (-320)) (.mul (.atom 0) (.atom 10))) (.mul (.atom 12) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 11) (.atom 11))))) (.mul (.mul (.lit (-320)) (.mul (.atom 0) (.atom 2))) (.mul (.mul (.atom 3) (.atom 10)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))))))))))
+
+noncomputable def bU137 : Form65 :=
+  (.add (.add (.mul (.lit (96)) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))) (.mul (.lit (-288)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))))) (.add (.mul (.mul (.lit (-320)) (.mul (.atom 0) (.atom 10))) (.mul (.atom 12) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 11) (.atom 11))))) (.mul (.mul (.lit (-320)) (.mul (.atom 0) (.atom 2))) (.mul (.mul (.atom 3) (.atom 10)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))))))
+
+noncomputable def tX137 : Form65 :=
+  (.add (.add (.add (.mul (.lit (-2736)) (.atom 1)) (.add (.mul (.lit (-1544)) (.mul (.atom 1) (.atom 1))) (.mul (.lit (-16)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))) (.add (.mul (.lit (3)) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))) (.add (.mul (.lit (172)) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))) (.mul (.lit (-12720)) (.mul (.atom 12) (.mul (.atom 1) (.atom 1))))))) (.add (.add (.mul (.lit (-4800)) (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.atom 12) (.atom 12)))) (.add (.mul (.lit (-2808)) (.mul (.atom 12) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))) (.mul (.lit (16)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))))) (.add (.mul (.lit (16)) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 12) (.atom 12)))) (.add (.mul (.lit (240)) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.atom 12) (.atom 12)))) (.mul (.lit (456)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))))))))
+
+noncomputable def tV137 : Form65 :=
+  (.add (.add (.add (.add (.mul (.lit (-56)) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))) (.mul (.lit (-8)) (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))) (.add (.mul (.lit (288)) (.mul (.atom 1) (.atom 1))) (.mul (.lit (744)) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))))) (.add (.add (.mul (.lit (1368)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))) (.mul (.lit (-332)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))))) (.add (.mul (.lit (-212)) (.mul (.atom 14) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))) (.mul (.lit (-32)) (.mul (.atom 14) (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))))))) (.add (.add (.add (.mul (.lit (-32)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))) (.mul (.lit (208)) (.mul (.atom 14) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))) (.add (.mul (.lit (3072)) (.mul (.atom 12) (.mul (.atom 1) (.atom 1)))) (.mul (.lit (3144)) (.mul (.atom 12) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))))))) (.add (.add (.mul (.lit (13200)) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.atom 12) (.atom 12)))) (.mul (.lit (13264)) (.mul (.atom 12) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))))) (.add (.mul (.lit (14400)) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))) (.mul (.atom 12) (.mul (.atom 12) (.atom 12))))) (.mul (.lit (23040)) (.mul (.mul (.atom 1) (.mul (.atom 1) (.atom 1))) (.mul (.atom 12) (.atom 12))))))))
+
+noncomputable def tU137 : Form65 :=
+  (.lit (0))
+
+noncomputable def fix137 : Form65 :=
+  (.add (.mul (.atom 12) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))) (.mul (.atom 13) (.atom 13)))) (.mul (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1)))) (.mul (.mul (.atom 12) (.atom 12)) (.mul (.atom 13) (.atom 13)))))
+
+noncomputable def ht137 : Form65 :=
+  (.add (.mul (.lit (4)) (.mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1)))) (.add (.mul (.lit (32)) (.mul (.atom 1) (.atom 1))) (.mul (.lit (53)) (.mul (.atom 1) (.mul (.atom 1) (.atom 1))))))
+
+
+noncomputable def eps137 (p q r : Form65) : Form65 :=
+  .add (.mul p (.add (.mul (.lit 2) X136) (.mul (.atom 13) cx137)))
+    (.add (.mul q (.add (.mul (.lit 2) (.atom 14)) (.mul (.atom 13) cv137)))
+      (.mul r (.add (.mul (.lit 2) (.atom 15)) (.mul (.atom 13) cu137))))
+
+noncomputable def err137 (a p q r u v w : Form65) : Form65 :=
+  .mul (.atom 13) (.add (.mul a (eps137 p q r)) (.mul (.atom 13) (combination136 u v w)))
+
+noncomputable def g4137 : Form65 :=
+  .mul (.mul (.atom 1) (.atom 1)) (.mul (.atom 1) (.atom 1))
+noncomputable def be137 : Form65 :=
+  err137 g4137 bx136 bv136 bu136 bX137 bV137 bU137
+noncomputable def te137 : Form65 :=
+  err137 (.atom 1) rx136 rv136 (.lit 0) tX137 tV137 tU137
+
+noncomputable def s137 : Form65 := .add rowS131 fix137
+noncomputable def j137 : Form65 :=
+  .add K136 (.mul (.lit (-1)) (.mul (.mul (.atom 13) (.atom 13)) ht137))
+noncomputable def pol137 : Form65 :=
+  .mul (.mul (.atom 1) (.add (.atom 1) (.lit 2)))
+    (.add (.add (.mul (.lit 11) (.mul (.atom 1) (.atom 1))) (.mul (.lit 88) (.atom 1))) (.lit (-316)))
+noncomputable def first137 : Form65 :=
+  .add (.mul (.mul (.lit 36) (.atom 2)) s137)
+    (.add (.mul (.lit (-3)) rowN131)
+      (.add (.mul rowNF131 plusF131)
+        (.add (.mul rowNL131 minusL131) (.mul (.mul (.lit 3) rowNU131) rowP131))))
+noncomputable def rem137 : Form65 :=
+  .add (.mul (.mul (.lit (-1)) rowRF131) plusF131)
+    (.add (.mul (.mul (.lit (-1)) rowRU131) rowP131)
+      (.mul (.mul (.lit (-3)) rowRS131) s137))
+noncomputable def base137 : Form65 :=
+  .mul (.lit 8) (.add (.mul (.lit 12) (diff131 drive131 s137)) rem137)
+noncomputable def step137 : Form65 :=
+  .add base137 (.mul (.lit (-1)) (.add
+    (.mul (.mul (.mul (.lit 6) (.mul (.atom 1) (.atom 1))) q136) j137) be137))
+noncomputable def inner137 : Form65 :=
+  .add (.mul (.lit 2) (diff131 drive131 j137))
+    (.add (.mul (.mul (.lit (-2)) kx136) rowP131)
+      (.mul (.mul (.mul (.lit (-1)) (.atom 1)) dx136) j137))
+noncomputable def fin137 : Form65 :=
+  .add (.mul left134 inner137) (.mul kx136 s137)
+noncomputable def close137 : Form65 :=
+  .add (.mul (.lit 2) fin137) (.mul (.lit (-1))
+    (.add te137 (.mul (.lit (-4)) (.mul (.mul (.atom 13) (.atom 13)) pol137))))
+
+end QSR.Integration.Ord.AxisField.Lower
