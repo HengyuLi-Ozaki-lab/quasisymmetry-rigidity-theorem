@@ -1,59 +1,51 @@
-# Magnetic-axis displacement and lower bounds on quasi-axisymmetry breaking
+# Quasi-axisymmetry breaking by changes in magnetic-axis curvature and torsion
 
 **Li Hengyu** · The University of Tokyo · [li-hengyu@g.ecc.u-tokyo.ac.jp](mailto:li-hengyu@g.ecc.u-tokyo.ac.jp)
 
-[Paper](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Reproduction guide](REPRODUCE.md) · [Inputs and conventions](DATA.md) · [Run record](REPLAY.txt) · [Citation](CITATION.cff)
+[Article with supplementary material](paper/main.pdf) · [LaTeX](paper/main.tex) · [Reproduction guide](REPRODUCE.md) · [Inputs and conventions](DATA.md) · [Run record](REPLAY.txt) · [Citation](CITATION.cff)
 
-How small can a prescribed harmonic of the Boozer field strength be when the magnetic axis is displaced and the surrounding surfaces can be shaped? The answer depends on which radii are observed and how the admissible variation between those radii is bounded.
+Consider two magnetic axes that trace the same ellipse in a poloidal projection, in opposite senses. How much toroidal variation of the magnetic field strength remains after shaping the surrounding surfaces?
 
-The [companion rigidity manuscript](https://github.com/HengyuLi-Ozaki-lab/quasisymmetry-rigidity-theorem/blob/9a87fe53dd85a821b679eca7b121d002e706ef03/paper/main.pdf) concerns **exact strong quasisymmetry**. Its Theorem 1.2 implies a circular axis under the stated global hypotheses. The present calculation uses a separate local argument. It gives conditional bounds on one reflection sector. It neither assumes a numerical stability modulus for the rigidity theorem nor inherits its proof status.
+In one reflection sector, the equilibrium equations select a signed combination of curvature and torsion changes. Four on-axis derivatives of the reference determine the direction in which this combination vanishes. Under the rank and regularity conditions of the paper, the minimum rms field variation in the cubic model then scales with the **cube** of the observation radius. For a fixed direction away from cancellation, it scales with the **square**. Both statements concern the first variation on an entire flux tube.
 
-## Main results
+## A three-period example
 
-- **Two equilibria.** Three compatibility conditions at cubic order have a residual bounded quadratically in specified changes of geometry and profiles. Comparing the two endpoints requires a common smooth flux chart.
-- **Full tube and annulus.** The direction of the displacement controls two rates on a full tube. Removing an inner interval changes the inference. A finite derivative budget can allow zero signal on the annulus. An analytic budget leads to a continuation bound and a transition in the number of Gauss nodes.
-- **Signed samples.** For one retrospective numerical design, twelve core radii admit a common vanishing alternative under any set of scale budgets admitting a common fit. Requiring one additional signed observation at normalized radius 0.06 raises the minimum norm for vanishing to at least 9.17 times the minimum for fitting. The same enclosure for the worst ratio survives removal of the three compatibility rows. The fixed-budget comparison in Table 5 separates these effects.
+The example uses a 15 MA numerical equilibrium. The signed pair consists of the cosine amplitude of major radius and sine amplitude of height in geometric toroidal angle. Its Euclidean length is 10 mm. Reversing just the vertical component changes the design outcome.
 
-The matching upper constructions are functions in a relaxed class. Their realizability as smooth equilibria is open. There are no device measurements, fitted measurement uncertainties, transport predictions or operational recommendations here.
+| Target direction | Largest axis amplitude in the linear family | Finite calculations at 10 mm, 301 radial nodes |
+|---|---:|---|
+| Selected by the local rule | 10.16 mm | Core and outer rms of 0.54 and 9.38 mT |
+| Vertical component reversed | 2.78 mm | Outer rms of 25.73 or 10.43 mT for two different shapes |
 
-## Reproduce
+The linear comparison fixes the peak boundary displacement at or below 29 mm, core rms at or below 0.60 mT and outer rms at or below 9.50 mT. One set of 24 shape coefficients works at all radii and for every convex mixture of seven responses. Two translations adjust after mixing. The selected direction reaches **99.07%** of the largest amplitude over all directions in this model. At 10 mm, every angle from −37.3° to −30.7° is feasible. All angles outside (−37.5°, −30.6°) are excluded, modulo 180°. Each angle permits a new shape.
 
-Use a clean checkout of the `penalty-paper` branch and enter its `penalty` directory. With Python 3.12 and a POSIX shell, run
+The finite calculations use different limits and all retained nonaxisymmetric harmonics. At the selected axis on the 801-node grid, shaping reduces the core rms from 5.28 to 0.606 mT, a factor of **8.71**, while the maximum toroidally varying current-density rms increases by a factor of **3.89**. Both signed spectra fall outside the linear family at the applied inputs. The finite comparisons do not establish a global optimum or an exclusion for finite equilibria.
+
+## Try the calculation
+
+Enter `penalty/` on the `penalty-paper` branch. The two small tools require only Python 3.12 and the files here.
+
+```sh
+python3.12 -B axis_rule.py 3 2.31744 1.36096 1.150608 -0.70537468032
+python3.12 -B query.py 8.187 -5.742
+python3.12 -B query.py 8.187 5.742
+```
+
+The first command returns −35.04548° with the hypotheses in Sec. II of the paper. The other two classify the rounded axis targets as feasible and excluded for the linear family. [The guide](REPRODUCE.md) explains how to export a shape, handle an unresolved query, verify all bounds and reproduce the figures.
+
+For the full offline check after installing the pinned packages, use
 
 ```sh
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
-python -B verify.py
 python -B verify.py --all
 ```
 
-After dependency installation the checks work offline. Compilation of the paper is optional and independent of Python.
+The verification starts from the distributed numerical inputs. It performs no equilibrium solve. The [checksums](SHA256SUMS) are local to this directory. The root distribution manifest belongs to the separate rigidity project.
 
-```sh
-sh paper/build.sh
-```
+## Scope and citation
 
-For the 147-piece calculation at a relative budget of two, run
+The [companion rigidity manuscript, Theorem 1.2](https://github.com/HengyuLi-Ozaki-lab/quasisymmetry-rigidity-theorem/blob/9b2ac23e9359471b53696f43d440c3665620d3bd/paper/main.pdf) concerns exact strong quasisymmetry under global assumptions. The quantitative estimates here use a separate local calculation. The numerical example is retrospective. It uses no experimental measurements and makes no claim about transport, coil feasibility or stability.
 
-```sh
-python -B budget.py --k 2 --chi 0 --inner-uT 0
-```
-
-The printed conditional lower bound is **0.637479167356002 µT**. This example sets the row discrepancy and inner observation error to zero as mathematical inputs. Neither value has been established for a device. See [the guide](REPRODUCE.md) for the meaning of the relative budget and the independent fixed-budget test.
-
-## Scope of the numerical comparison
-
-| Computation | Translation reference, mT | Design P, mT | Core reduction factor |
-|---|---:|---:|---:|
-| VMEC++ 301 | 4.711215 | 0.539024 | 8.7403 |
-| VMEC++ 801 | 5.280663 | 0.606248 | 8.7104 |
-| DESC after translation adjustment | 4.387674 | 0.543261 | 8.0766 |
-
-These are flux-weighted RMS values over **all retained non-axisymmetric modes**. The seven-channel functional in the analytic example is a different quantity. The maximum outer-layer current diagnostic on the 801 grid rises from 9.981 to 38.805 kA/m². A current-limited alternative misses both its 1.30 mT and fourfold targets. Direct transfer to DESC misses the axis target. The numerical spectrum alone cannot establish the regularity assumptions of the theorems.
-
-## Repository boundary and citation
-
-The subdirectory is self-contained. Its [checksums](SHA256SUMS) cover the local analysis code, numerical inputs and records, build script, dependency pins and article source. The root distribution manifest belongs to the separate QSR snapshot at revision `9a87fe5`. Neither the QSR formal build nor an equilibrium solver is part of this reproduction.
-
-Please cite the manuscript by title and author and identify the revision of this directory used in a computation. The [citation file](CITATION.cff) records the author and manuscript metadata. The software versions and provenance of the numerical inputs are listed in [DATA.md](DATA.md).
+Please cite the manuscript by title and author and identify the revision used. The data, scope of independent reimplementation and physical conventions are described in [DATA.md](DATA.md) and [REPRODUCE.md](REPRODUCE.md).

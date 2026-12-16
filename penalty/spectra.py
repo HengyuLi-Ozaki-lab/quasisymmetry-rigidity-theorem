@@ -18,10 +18,13 @@ def bands(rho, energy):
 def vmec(case, arm, show=False):
     folder = OUT / case / arm
     record = read(folder / "summary.json")
-    expected = read(OUT / case / "acceptance.json")[arm]
-    current = read(folder / "resonance.json")
+    report = read(OUT / case / "acceptance.json")
+    opposite = case in ("core301", "shell301")
+    expected = report if opposite else report[arm]
+    current = None if opposite else read(folder / "resonance.json")
     path = folder / "field.npz"
-    assert current["spectrum_sha256"] == sha(path)
+    if current is not None:
+        assert current["spectrum_sha256"] == sha(path)
     r = np.array(record["rhos"])
     with np.load(path, allow_pickle=False) as data:
         m, n = data["xm"], data["xn"]
@@ -33,11 +36,28 @@ def vmec(case, arm, show=False):
     energy = np.sum(B[:, n != 0]**2, axis=1) / 2
     core, outer = bands(r, energy)
     close([core, outer], [expected["core_mT"], expected["outer_mT"]])
+    if case == "blind801" and arm == "shaped":
+        retained = (abs(n) == 3) & (m <= 8)
+        limited = bands(r,(B[:,retained]**2).sum(axis=1)/2)[0]
+        higher = bands(r,(B[:,abs(n)>3]**2).sum(axis=1)/2)[0]
+        weighted = (sector**2) @ np.where(np.asarray(record["ms"]) == 0,.5,.25)
+        close(limited,bands(r,weighted)[0])
+        close(higher,expected["higher_mT"])
+        assert .601 <= limited < .6015 and .606 <= core < .6065
+        print(f"801 shaped core (mT) n=3 through m=8 {limited:.9f}, higher n {higher:.9f}")
+    if opposite:
+        assert sha(folder/"input.json") == report["input_sha256"]
+        print(f"{case:10} {arm:7} core {core:.9f} outer {outer:.9f} mT")
+        return core, None
     # Input is the angular RMS profile, already in geometric angles.
     profile = current["aligned"]
     s, J = np.asarray(profile["s"]), np.asarray(profile["profile_Am2"])
     jmax = np.max(J[(s >= .3**2) & (s <= .95**2)])
     close(jmax, profile["maximum_Am2"])
+    peak = np.argmax(np.where((s >= .3**2) & (s <= .95**2),J,-np.inf))
+    close(np.sqrt(s[peak]),profile["rho"])
+    if case == "blind801" and arm == "shaped":
+        assert abs(profile["rho"]-.61)<.005 and abs(profile["q"]-1.)<.01
     print(f"{case:10} {arm:7} core {core:.9f} outer {outer:.9f} mT   J {jmax/1000:.6f} kA/m^2")
     if case == "blind801" and arm == "shaped":
         doc = read(OUT / "annulus/in06.json")
@@ -86,6 +106,8 @@ def run(show=False):
     assert trial > 1.30 and reference/trial < 4 and L/J < 1
     assert not read(OUT/"check801/acceptance.json")["passed"]
     print(f"missed targets, gain {reference/trial:.8f}, current ratio {L/J:.8f}")
+    for name in ("core301", "shell301"):
+        vmec(name, "shaped")
     gain = desc("rigid")/desc("shaped")
     close(gain, read(OUT/"feedback14/decision.json")["gain"])
     print(f"DESC gain {gain:.8f}")

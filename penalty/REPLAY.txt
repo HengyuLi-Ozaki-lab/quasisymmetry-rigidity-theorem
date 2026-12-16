@@ -1,4 +1,4 @@
-PASS 94 file digests
+PASS 196 file digests
 
 >>> python -B -m unittest discover -s checks -v
 test_anchor (test_annulus.AnalyticTests.test_anchor) ... ok
@@ -9,16 +9,30 @@ test_minimum_and_sensitivity (test_annulus.AnalyticTests.test_minimum_and_sensit
 test_single_and_joint (test_annulus.AnalyticTests.test_single_and_joint) ... ok
 test_intercepts (test_budget.JointErrors.test_intercepts) ... ok
 test_limits (test_budget.JointErrors.test_limits) ... ok
+test_arc_interior_and_extrema (test_design.Design.test_arc_interior_and_extrema) ... ok
+test_calibration_after_mixing (test_design.Design.test_calibration_after_mixing) ... ok
+test_distance_can_be_interior (test_design.Design.test_distance_can_be_interior) ... ok
+test_query_output_and_signs (test_design.Design.test_query_output_and_signs) ... ok
+test_radius_and_unbounded_region (test_design.Design.test_radius_and_unbounded_region) ... ok
+test_physical_grid (test_direction.Direction.test_physical_grid) ... ok
+test_rank_exceptions (test_direction.Direction.test_rank_exceptions) ... ok
+test_row_changes (test_direction.Direction.test_row_changes) ... ok
+test_tube_law (test_direction.Direction.test_tube_law) ... ok
 test_axis_rotation (test_endpoints.FiniteJets.test_axis_rotation) ... ok
 test_exact_algebra_and_signs (test_endpoints.FiniteJets.test_exact_algebra_and_signs) ... ok
 test_inverse (test_endpoints.FiniteJets.test_inverse) ... ok
 test_taylor_cone (test_endpoints.FiniteJets.test_taylor_cone) ... ok
 test_thresholds (test_endpoints.FiniteJets.test_thresholds) ... ok
-test_constants (test_paper.Paper.test_constants) ... ok
+test_current_and_limit (test_paper.Paper.test_current_and_limit) ... ok
 test_design (test_paper.Paper.test_design) ... ok
+test_directional_design (test_paper.Paper.test_directional_design) ... ok
 test_fixed_budget (test_paper.Paper.test_fixed_budget) ... ok
-test_inner (test_paper.Paper.test_inner) ... ok
-test_rows (test_paper.Paper.test_rows) ... ok
+test_front_matter_and_figures (test_paper.Paper.test_front_matter_and_figures) ... ok
+test_local_rule (test_paper.Paper.test_local_rule) ... ok
+test_spectrum_distance (test_paper.Paper.test_spectrum_distance) ... ok
+test_chart_and_resonances (test_rule.Rule.test_chart_and_resonances) ... ok
+test_derivatives (test_rule.Rule.test_derivatives) ... ok
+test_other_orientations (test_rule.Rule.test_other_orientations) ... ok
 test_analytic_upper_construction (test_tube.Tube.test_analytic_upper_construction) ... ok
 test_angular_normalization (test_tube.Tube.test_angular_normalization) ... ok
 test_compact_cutoff_scaling_and_missing_annulus (test_tube.Tube.test_compact_cutoff_scaling_and_missing_annulus) ... ok
@@ -28,7 +42,7 @@ test_power_optimum_and_unresolved (test_tube.Tube.test_power_optimum_and_unresol
 test_small_angle_and_bound (test_tube.Tube.test_small_angle_and_bound) ... ok
 
 ----------------------------------------------------------------------
-Ran 25 tests in 1.998s
+Ran 39 tests in 3.078s
 
 OK
 
@@ -63,11 +77,54 @@ ITER01-5  15.8351921 0.2735660254 1.121395254 2.585764849
 ITER01-6  15.19616877 0.6510971352 2.204150176 3.865635815
 PASS 24 graded metrics and their two-column representatives
 
+>>> python -B rule_proof.py
+PASS symbolic compatibility, mixed curvature and torsion, and signed channels
+ITER01 2 PASS exact normal row inputs 7242/3125 4253/3125 71913/62500 -551073969/781250000 angle -6.24798968 c2 0.759067132
+ITER01 3 PASS exact normal row inputs 7242/3125 4253/3125 71913/62500 -551073969/781250000 angle -35.04548194 c2 7.407662775
+ITER01 4 PASS exact normal row inputs 7242/3125 4253/3125 71913/62500 -551073969/781250000 angle -30.41028596 c2 14.987870082
+ITER01 5 PASS exact normal row inputs 7242/3125 4253/3125 71913/62500 -551073969/781250000 angle -25.96994988 c2 27.055685741
+ITER01 6 PASS exact normal row inputs 7242/3125 4253/3125 71913/62500 -551073969/781250000 angle -22.44109353 c2 44.708511517
+10MA 3 PASS exact normal row inputs 81012619/50000000 951473691/1000000000 400228763/500000000 -344775902960127681/1000000000000000000 angle -38.42735393 c2 4.149718783
+PASS nonresonant zero-cost vertical direction in the formal cubic system
+
+>>> python -B direction.py
+background-n, limit angle (deg), quadratic prefactor, cubic prefactor
+10MA-3     -38.42735     4.149719    21.431532
+ITER01-2    -6.24799     0.759067     3.363662
+ITER01-3   -35.04548     7.407663     6.707437
+ITER01-4   -30.41029    14.987870    34.300815
+ITER01-5   -25.96995    27.055686    93.434632
+ITER01-6   -22.44109    44.708512   288.001712
+R, min, max, minimizing angle, near-null, sign-reversed (per unit d)
+0.01 6.7027881e-06 0.00074434287 -35.050434 6.7030968e-06 0.00069988243
+0.02 5.3511022e-05 0.0030208634 -35.06484 5.3520751e-05 0.0028407255
+0.05 0.00082411995 0.020940332 -35.14744 0.00082496067 0.019703458
+0.1 0.0062704863 0.12226311 -35.221642 0.0062817141 0.11510293
+0.12 0.010532219 0.20975766 -35.142567 0.010538199 0.19737441
+
+>>> python -B direction_reference.py
+ITER01-2 R=0.1 principal RMS [0.00246527 0.01359842]
+ITER01-3 R=0.1 principal RMS [0.00627049 0.12226311]
+ITER01-4 R=0.1 principal RMS [0.03492064 0.38339725]
+ITER01-5 R=0.1 principal RMS [0.05677079 0.67794136]
+ITER01-6 R=0.1 principal RMS [0.1218435  0.79544527]
+10MA-3 R=0.1 principal RMS [0.02293281 0.05508577]
+
+>>> python -B local_bounds.py
+ITER01-2 c2 0.7590671323 0.7590671324 c3 3.3636619066 3.3636619067 c3/c2 4.4313101745 4.4313101746
+ITER01-3 c2 7.4076627745 7.4076627746 c3 6.7074365028 6.7074365029 c3/c2 0.9054727121 0.9054727122
+ITER01-4 c2 14.9878700823 14.9878700824 c3 34.3008151070 34.3008151071 c3/c2 2.2885716862 2.2885716863
+ITER01-5 c2 27.0556857406 27.0556857407 c3 93.4346321758 93.4346321759 c3/c2 3.4534194797 3.4534194798
+ITER01-6 c2 44.7085115166 44.7085115167 c3 288.0017117896 288.0017117897 c3/c2 6.4417647114 6.4417647115
+10MA-3 c2 4.1497187834 4.1497187835 c3 21.4315321605 21.4315321606 c3/c2 5.1645745842 5.1645745843
+PASS normalized ray error bound 0.00000000000000000935
+
 >>> python -B spectra.py
 blind301   rigid   core 4.711215089 outer 14.730523846 mT   J 5.830034 kA/m^2
 blind301   shaped  core 0.539024144 outer 9.376946361 mT   J 23.728802 kA/m^2
 blind301 gain 8.74026727, current ratio 4.07009694
 blind801   rigid   core 5.280663348 outer 14.758158838 mT   J 9.981103 kA/m^2
+801 shaped core (mT) n=3 through m=8 0.601422075, higher n 0.076341182
 blind801   shaped  core 0.606247878 outer 9.397332249 mT   J 38.804915 kA/m^2
 inner seven-component RMS (uT) 269.3687756624966
 rho,full_mT,seven_mT,m0_uT,c1_uT,s1_uT,c2_uT,s2_uT,c3_uT,s3_uT
@@ -88,6 +145,8 @@ rho,full_mT,seven_mT,m0_uT,c1_uT,s1_uT,c2_uT,s2_uT,c3_uT,s3_uT
 blind801 gain 8.71040302, current ratio 3.88783840
 check801   shaped  core 1.338573803 outer 9.949127850 mT   J 9.638987 kA/m^2
 missed targets, gain 3.94499230, current ratio 0.96572360
+core301    shaped  core 2.292594936 outer 25.734266269 mT
+shell301   shaped  core 6.872024884 outer 10.434947392 mT
 DESC       rigid   core 4.387673725 outer 14.813522431 mT
 DESC       shaped  core 0.543260708 outer 9.204543140 mT
 DESC gain 8.07655268
@@ -99,6 +158,43 @@ blind301/shaped/field.npz PASS angular synthesis 29 radii
 blind801/rigid/field.npz PASS angular synthesis 30 radii
 blind801/shaped/field.npz PASS angular synthesis 30 radii
 check801/shaped/field.npz PASS angular synthesis 30 radii
+core301/shaped/field.npz PASS angular synthesis 29 radii
+shell301/shaped/field.npz PASS angular synthesis 29 radii
+
+>>> python -B finite.py
+blind301 rigid axis error <= 0.03347 um
+blind301 shaped axis error <= 0.12982 um
+core301 shaped axis error <= 0.06279 um
+shell301 shaped axis error <= 0.04600 um
+blind801 rigid axis error <= 0.01378 um
+rigid distance to all mixtures (uT) 201.230584 201.230585
+blind801 shaped axis error <= 0.10843 um
+shaped distance to all mixtures (uT) 78.197083 78.197084
+check801 shaped axis error <= 0.62742 um
+PASS fixed profiles, signed controls, surface displacement and response exclusion
+
+>>> python -B finite_reference.py
+rigid distance in uT 201.23058480275344 active (0,)
+shaped distance in uT 78.19708335727962 active (0,)
+DESC rigid 24 6 core and outer (mT) 4.387673725081691 14.813522431033736
+DESC rigid 32 8 core and outer (mT) 4.38767372508171 14.813522431080948
+DESC shaped 24 6 core and outer (mT) 0.5432607077651219 9.204543140270447
+DESC shaped 32 8 core and outer (mT) 0.5432607077652959 9.20454485557614
+PASS independent convex projection and angular synthesis
+
+>>> python -B reach_reference.py
+length (mm), fraction 10.253723365176281 10.253794473442417 0.9907126293073192 0.9907324974963787
+PASS independent numerical all-direction comparison
+
+>>> python -B figure_data.py
+axis PASS 301 4
+local PASS 181 3
+region PASS 49 2
+field301 PASS 29 4
+field801 PASS 30 4
+current801 PASS 651 4
+signals PASS 13 5
+anchor PASS 3 5
 
 >>> python -B tube.py
 ITER01-2 b2 ['-0.9320643648924881', '-8.5133791282238879'] polynomial minimum [('4', '0.0024652684080730'), ('5', '0.0014427571586076'), ('6', '0.0005429435440068'), ('8', '0.0001916253555867'), ('12', '0.0000437462176416'), ('20', '0.0000065051812475'), ('32', '0.0000010777126971')]
@@ -116,6 +212,29 @@ ITER01-5 maximum relative distance to interval 3.0249362245265826e-15 {'4': 0.05
 ITER01-6 maximum relative distance to interval 3.1433901777443145e-15 {'4': 0.12184350264128974, '5': 0.04079929868375603, '6': 0.0309043768548044, '8': 0.011851221115279448, '12': 0.0030083245112829974, '20': 0.0004967904509443029, '32': 8.733134462166676e-05}
 10MA-3 maximum relative distance to interval 0.0 {'4': 0.022932809488291343, '5': 0.018642718172465784, '6': 0.004366342961040494, '8': 0.0014384587464105183, '12': 0.00030646730180569696, '20': 4.327797029624665e-05, '32': 7.00110934951898e-06}
 PASS 42
+
+>>> python -B boundary.py
+fixed7 core (10 mT units) 0.057049471337 0.057049600601
+flipped_all core (10 mT units) 0.229241438297 0.229241490316
+48 1.006507149 {'P': {'mm_lo': '10.1585636', 'mm_hi': '10.1586970'}, 'R': {'mm_lo': '4.2924914', 'mm_hi': '4.2925642'}, 'Z': {'mm_lo': '3.1687177', 'mm_hi': '3.1687621'}, 'equal': {'mm_lo': '2.6595968', 'mm_hi': '2.6596602'}, 'opposed': {'mm_lo': '8.7664037', 'mm_hi': '8.7664429'}} pass True
+10 mm angle (deg, modulo 180): [-37.3,-30.7] feasible, outside (-37.5,-30.6) excluded. 56 edges, 4 excluded intervals.
+0 best length (mm) 10.2380006 10.2822235 ratio 0.9879734 0.9922540
+1 best length (mm) 10.2504868 10.2597672 ratio 0.9901358 0.9910454
+2 best length (mm) 10.2524325 10.2561662 ratio 0.9904835 0.9908573
+3 best length (mm) 10.2537167 10.2546797 ratio 0.9906271 0.9907332
+4 best length (mm) 10.2537167 10.2545816 ratio 0.9906365 0.9907332
+5 best length (mm) 10.2537233 10.2537945 ratio 0.9907126 0.9907325
+all 10.3659053 10.3659515 excluded True
+vm601 10.3624593 10.3625068 excluded True
+vm401 10.3486821 10.3487076 excluded True
+vm201 10.3231035 10.3231115 excluded True
+jvp22 10.3635927 10.3636033 excluded True
+desc18 10.3367033 10.3367258 excluded True
+desc14 10.3194616 10.3195038 excluded True
+desc10 10.0875147 10.0875314 excluded True
+Coarse fan only, common inradius (mm) > 2.620491
+reflected length (mm) 2.77598688 2.77600297
+PASS exact bounds, continuous peak, mixtures, maximum length and sign test
 
 >>> python -B exact_cylinder.py
 ITER01 2 exact projected rank 9
@@ -338,5 +457,5 @@ PASS full open-domain separation, including two limits
 >>> python -B ablation_reference.py
 PASS 24 prices, including zero, signed and reversed drives
 PASS 147 pure interpolation cells, smallest ratio 9.170742199066277
-PASS 94 file digests
+PASS 196 file digests
 PASS full reproduction

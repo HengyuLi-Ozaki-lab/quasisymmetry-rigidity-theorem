@@ -1,0 +1,18 @@
+{
+  "name": "shell301",
+  "checks": {
+    "axis": true,
+    "peak": true,
+    "force": true,
+    "core": true,
+    "outer": true
+  },
+  "passed": true,
+  "core_mT": 6.872024884035939,
+  "outer_mT": 10.43494739159406,
+  "ratio_to_original": 12.749011257588235,
+  "axis_hi_um": "0.04599109",
+  "cap_hi_mm": "29.01087602",
+  "geometry": 1496,
+  "input_sha256": "3d9c202357ce4016ca8f6acac8f446ce3c6d0315cd2861a2391b21d506727a45"
+}

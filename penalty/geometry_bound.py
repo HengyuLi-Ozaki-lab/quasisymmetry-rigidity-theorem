@@ -1,6 +1,6 @@
 """BD. Forward, inverse and uniform estimates under specified geometric control.
 
-The defaults of the archive are mathematical examples only. See the paper, Section 3 and Appendix A.
+The defaults of the archive are mathematical examples only. See the paper, Supplementary Sec. S5.
 No physical geometry norm, axis error or background error is estimated.
 """
 import argparse

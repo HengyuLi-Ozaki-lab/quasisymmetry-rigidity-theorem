@@ -1,4 +1,4 @@
-"""Evaluate the conditional lower bound in Section 7.4 using rational arithmetic."""
+"""Evaluate the conditional lower bound in Supplementary Sec. S9 using rational arithmetic."""
 import argparse
 from fractions import Fraction as Q
 from paths import OUT, read
@@ -28,10 +28,17 @@ def bound(k, chi, inner_uT):
 
 
 def simple(chi, inner_uT):
-    """Rounded, more conservative intercept formula for k = 2 in the paper."""
+    """Conservative intercept formula for k = 2 before rounding in the article."""
     chi, inner_uT = map(Q, (chi,inner_uT))
     require(min(chi,inner_uT) >= 0, "negative error")
     return Q(".637479")*max(Q(0), 1-chi/Q("1.12107")-inner_uT/Q("14.42897"))
+
+
+def displayed(chi, inner_uT):
+    """The more coarsely rounded inequality in Supplementary Sec. S9."""
+    chi, inner_uT = map(Q, (chi, inner_uT))
+    require(min(chi,inner_uT) >= 0, "negative error")
+    return Q(".637")*max(Q(0), 1-chi/Q("1.12")-inner_uT/Q("14.4"))
 
 
 if __name__ == "__main__":
@@ -43,5 +50,6 @@ if __name__ == "__main__":
     lo = bound(a.k, a.chi, a.inner_uT)
     print("Conditional core RMS lower bound (uT)", outward(lo, False, 15))
     if a.k == 2:
-        print("Rounded formula (uT)", outward(simple(a.chi, a.inner_uT), False, 15))
+        print("Before rounding for display (uT)", outward(simple(a.chi, a.inner_uT), False, 15))
+        print("Paper formula (uT)", outward(displayed(a.chi, a.inner_uT), False, 15))
     print("A zero lower bound is inconclusive.")

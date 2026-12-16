@@ -7,8 +7,10 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-QUICK = ["witness/poles", "graded", "spectra", "spectra_reference", "tube", "tube_reference"]
-FULL = ["exact_cylinder", "endpoints", "endpoint_reference", "geometry_bound",
+QUICK = ["witness/poles", "graded", "rule_proof", "direction", "direction_reference",
+         "local_bounds", "spectra", "spectra_reference", "finite", "finite_reference", "reach_reference",
+         "figure_data", "tube", "tube_reference"]
+FULL = ["boundary", "exact_cylinder", "endpoints", "endpoint_reference", "geometry_bound",
         "annulus_rates", "analytic_price", "analytic_cover", "analytic_joint",
         "anchored", "anchor_cover", "anchor_edge", "ablation", "analytic_reference",
         "joint_reference", "anchor_reference", "anchor_audit", "ablation_reference"]
@@ -21,9 +23,15 @@ def check_manifest():
         if p in records or not (ROOT/p).resolve().is_relative_to(ROOT):
             raise ValueError(p)
         records[p] = h
-    paths = {str(p.relative_to(ROOT).as_posix()) for p in ROOT.rglob("*")
-             if p.is_file() and (p.suffix in {".py", ".npz", ".json", ".tex", ".sh"} or p.name == "requirements.txt") and
-             not any(part.startswith(".") for part in p.relative_to(ROOT).parts)}
+    paths = set()
+    for p in ROOT.rglob("*"):
+        rel = p.relative_to(ROOT)
+        if any(a.startswith(".") or a == "__pycache__" for a in rel.parts):
+            continue
+        if p.is_symlink():
+            raise ValueError(f"Unexpected symlink {rel}")
+        if p.is_file() and rel.as_posix() not in {"SHA256SUMS", "REPLAY.txt"}:
+            paths.add(rel.as_posix())
     if set(records) != paths or not paths:
         raise ValueError(f"Unlisted or missing data/code {set(records) ^ paths}")
     for name, digest in records.items():
@@ -44,7 +52,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Assertions are required. Run without -O.")
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--all", action="store_true", help="Add endpoint and analytic calculations")
+    cli.add_argument("--all", action="store_true", help="Add exact boundary and endpoint checks and analytic comparisons")
     args = cli.parse_args()
     check_manifest()
     run(["-m", "unittest", "discover", "-s", "checks", "-v"])

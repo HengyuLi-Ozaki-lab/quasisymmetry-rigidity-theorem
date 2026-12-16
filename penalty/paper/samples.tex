@@ -1,0 +1,143 @@
+\section{What the signed samples can distinguish}\label{sec:samples}
+
+\subsection{A common axis and two possible radial continuations}
+
+Use the seven signed channels of the shaped $\aminus$ equilibrium at 801 radial nodes. We divide the field by $\Bax$, the recorded axis harmonic by $\Rax$, and convert $\rho$ to $r$ using the archived flux scale. We impose the three rows at $\chi=0$ as a conditional diagnostic. The applicability of zero residual at finite amplitude has not been established.
+Write $F_\lambda$ for the least norm \eqref{N} compatible with the signed samples and $Z_\lambda$ for the least norm with those twelve core samples set to zero. Both problems prescribe the same axis and equations. A zero-core alternative is a different field profile. It need not fit the original core data. The comparison asks whether an upper bound on regularity that allows one profile could also allow the other.
+
+For the twelve nodes alone $F_\lambda/Z_\lambda>4.06$ for every $\lambda>19/11$. Below we prove a stronger assertion for a common fit across scales. The result depends on the data. For translations alone $F_4/Z_4\simeq0.65$.
+
+Now add a signed observation at $\rho=0.06$ to \emph{both} problems. Keep the original analytic ellipse and give this observation zero weight in the core rms. Denote the new costs by $F_\lambda^+$ and $Z_\lambda^+$. The ratio reverses, with
+\begin{equation}
+  9.1707 < \inf_{\lambda>19/11} Z_\lambda^+/F_\lambda^+ < 9.1708.
+  \label{sep}
+\end{equation}
+In Fig.~\ref{fig:samples}(b) all displayed scales for this one additional point give much larger ratios. The infimum requires control close to the open endpoint. Requiring the signed values at both $0.04$ and $0.06$ can lower the ratio relative to $0.06$ alone because \emph{both} minimum norms change.
+
+\begin{figure}[!bp]
+\centering
+\includegraphics[width=.92\linewidth]{figures/sampling.pdf}
+\caption{(a) Four signed $n=3$ channels for $\aminus$ on the 801-node grid. The dashed line marks $\rho=0.06$. Shading denotes the core. (b) Minimum analytic norm for a zero core divided by that for a fit, at fixed inner data. Below unity the zero core costs less. Symbols are offset horizontally.}
+\label{fig:samples}
+\end{figure}
+
+\subsection{A conditional lower bound and a control comparison}
+
+Let $v,x$ denote, respectively, a lower bound on the zero-core norm and an upper bound on the fit norm on a scale interval. Assume independently that $\N_\lambda\le k F_\lambda^+$ for some admissible scale. For the zero-core representer at the lower end of each interval, divide the bounds on the action of the row error, inner angular error, and unknown core rms in Sec.~\ref{sec:kernel} by the representer norm. Denote the resulting coefficients by $c,h,j$. Then
+\[
+ E_c\ \ge\ \min_{\rm intervals}\frac{[v-kx-c\chi-h\epsilon_{\rm in}]_+}{j}.
+\]
+For the infinite tail, first divide the support inequality by $(\lambda/16)^{13}$. For $k=2$ and $\varepsilon_B=\Bax\epsilon_{\rm in}$, taking separate lower bounds on $(v-2x)/j$, $(v-2x)/c$, and $(v-2x)/h$ gives, with conservative rounding,
+\[
+ \Bax E_c\ge 0.637\,\mu{\rm T}
+ \left[1-\frac{\chi}{1.12}-\frac{\varepsilon_B}{14.4\,\mu{\rm T}}\right]_+ .
+\]
+These thresholds apply to the assumed norm and row normalization. The fit gives no independent upper bound on the norm of an actual field, and the thresholds are not error estimates for the computation.
+
+Removing all three compatibility equations leaves the infimum in the same interval \eqref{sep}. Thus radial regularity alone can account for the large ratio, to this precision. To separate the two effects, take $\lambda=4$ and fix a common absolute budget at the pure interpolation threshold for a zero core (approximately 597 in the norm \eqref{N}, with upward rounding specified in the archive). The inner datum at $0.06$ remains fixed. Table~\ref{tab:split} compares the resulting minima. The difference between the last two rows is a change of sign of the \emph{entire algebraic drive} with observations fixed. This is a different test from the physical reversal of the vertical component in Eq.~\eqref{targets}.
+
+\begin{table}[tbp]
+\caption{Effect of the compatibility equations at a common analytic budget and $\lambda=4$. Each value is a minimum over a class of radial functions, in the seven observed channels.}
+\label{tab:split}
+\centering
+\begin{tabular*}{.78\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Constraints in addition to the inner datum & Minimum core rms ($\mu$T)\\
+\midrule
+Interpolation alone &0\\
+Homogeneous equations, $Cg=0$ &2.685\\
+Recorded drive, $Cg=-Dd$ &2.679\\
+Opposite drive, $Cg=+Dd$ &2.691\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The recorded drive lowers the minimum by about $6$ nT relative to the homogeneous equations. In the objective of Proposition~\ref{price} the signed data produce a cross term. At a common $\tau$ the even part of $\Omega(d)-\Omega(0)$ is $\norm{S^{-1/2}Dd}^2$. The identity need not survive separate optimization of $\tau$ at a fixed budget.
+
+\subsection{A single zero-core alternative for all scales}
+The minimizing function may depend on $\lambda$. Write
+$\pi(x)=\prod_{i=1}^{12}\frac{x-x_i}{x_0-x_i}$. A fit of degree at most 12 exists
+by adding $\pi$ times seven amplitudes to $\calI z$, since $C\pi$ acting on
+those amplitudes has rank three. A single vanishing $G$ with
+$\N_\lambda(G)\le F_\lambda$ at every scale would therefore have degree at most
+12 by taking $\lambda\to\infty$. Such $G$ must be $\pi$ times a constant vector.
+At $\lambda=2.5$ the smallest norm for such a polynomial is more than 1.7 times the fit cost. Therefore no single vanishing polynomial can lie below all separate minima.
+\begin{prop}[Two fixed alternatives for the archived input]\label{joint}
+For every single function $g$ fitting the twelve samples and the three rows there
+exists one of two fixed polynomials $G_{12},G_{13}$ such that
+\[
+ BG=0,\qquad CG=-Dd,\qquad 2\N_\lambda(G)\le\N_\lambda(g)
+ \quad\text{for all }\lambda>19/11 .
+\]
+The comparison concerns a single coefficient sequence for which $\N_{\lambda_0}<\infty$ at some $\lambda_0>q$. The right-hand norm may be infinite at some scales. Consequently any collection of scale budgets
+that accepts a common fit also accepts a common vanishing alternative.
+\end{prop}
+\begin{proof}
+The comparisons below use outward rounding as detailed in Sec.~\ref{app:intervals}. Minimize $\N_3$ under the three rows over $\pi a$ and
+$\pi(a+b(x-x_0))$ to obtain $G_{12}$ and $G_{13}$. Set
+$R_h^2=\sum_m w_m\sum_{j\ge13}8^{2(j-13)}c_{mj}^2$ and $r_*=1.7\cdot10^{-8}$.
+If $R_h\ge r_*$ use $G_{13}$. Above 8, $\N_\lambda(g)\ge r_*\lambda^{13}$
+while $\N_\lambda(G_{13})/\lambda^{13}$ decreases weakly. Thus $\N_\lambda(g)/\N_\lambda(G_{13})\ge2.08238$ there. On the 129 finite intervals up to 8 the endpoint method gives at least
+2.16112.
+
+Otherwise split $g=b+h$ at degree 12, with $h$ the high tail. For $0\le k\le12$
+use the coefficients of $\pi$ to define
+\[
+ m_k=\sum_{j=k}^{12}q^{2j}\pi_j^2,\quad
+ \ell_k b=m_k^{-1}\sum_{j=k}^{12}q^{2j}\pi_j b_j,\qquad
+ M_k=(I-\pi\ell_k)\calI .
+\]
+Componentwise $b=\pi a+M_k(z-Bh)$ with $a=\ell_k b$. These terms are orthogonal
+on this weighted suffix. Set $Ua=C(\pi a)$, $W=\op{diag}(w_m)$,
+$h_k=Dd+CM_kz$, $\alpha_k=(UW^{-1}U^T)^{-1}h_k$, and $T_k^2=\alpha_k^Th_k$.
+Testing $Ua=-h_k-(C-CM_kB)h$ against $\alpha_k$ gives
+\[
+ \norm{a}_W\ge T_k-r_*\,\norm{(C-CM_kB)^*\alpha_k}_{h,*}/T_k .
+\]
+
+The dual norm uses only degrees at least 13 and weights defining $R_h$.
+Subtract degrees 0 through 12 from the kernel at 8 and multiply the remaining
+Gram by $8^{26}$. The 13 lower ratios against the amplitude norm of $G_{12}$
+are all at least 2.15608. Thus all weighted suffix sums of squares dominate
+the corresponding ones of $2G_{12}$. Summation by parts with increasing weights
+$(\lambda/q)^{2j}$ proves the assertion. All evaluations at $q$ here concern
+polynomials.
+\end{proof}
+
+\subsection{Interval comparisons for analytic norms}\label{app:intervals}
+For a set of $s$ nodal values, interpolation by polynomials of degree below
+$s$ gives a right inverse $\calI$ of $B$ on each channel. Put
+$W=\op{diag}(w_m)$ and let $\pi$ have degree $s$, vanish at the nodes and
+equal one at $x_0$. On the unbounded scale interval we use the following two
+estimates at $\lambda_0=16$.
+\begin{enumerate}
+\item An admissible polynomial $p=\calI z+\pi a$ of degree at most $s$
+satisfies $\N_\lambda(p)\le(\lambda/\lambda_0)^s\N_{\lambda_0}(p)$.
+Choose $a$ by constrained least squares at $\lambda_0$.
+\item Every feasible $g$ obeys
+$L g=b$ with $L=C-C\calI B$, $b=-Dd-C\calI z$. For any real three-vector
+$\alpha$, the functional $L^*\alpha$ has no coefficient below degree $s$.
+Its dual norm at $\lambda$ is bounded by
+$(\lambda_0/\lambda)^s\norm{L^*\alpha}_{\lambda_0,*}$.
+For example, take $\alpha=(LL^*)^{-1}b$ with the adjoint at $\lambda_0$
+when this inverse exists. Testing against $\alpha$ gives the corresponding
+lower bound with the same growth factor as in the first estimate.
+\end{enumerate}
+In the first calculation $s=12$ and the polynomial supplies the upper bound on
+the cost of vanishing. With the additional observation $s=13$ and the polynomial
+supplies the upper bound on fitting. If the compatibility conditions are removed,
+one uses the leading coefficient of the interpolant and exponent $s-1$ instead.
+On a finite interval $[\lambda_1,\lambda_2]$ the norm at the left endpoint is a
+lower bound for every fixed function in the interval. A dual inequality calculated
+there therefore remains valid throughout. The upper bound is evaluated
+at the right endpoint. Dropping the rows at $q$ avoids evaluating a derivative
+on the ellipse boundary.
+
+All nodal kernel entries and their derivatives at rational parameters are
+rational. The compatibility input is given in powers $1,e_0,e_0^2,e_0^3$
+with $e_0^4=a/h$ using the Hessian coefficients of Section~\ref{sec:finite}. The code encloses the positive root by rational endpoints,
+propagates intervals through the three-dimensional solve and rounds square
+roots outwards. For the absolute-budget comparisons in Table~\ref{tab:split},
+a numerical search proposes a rational $\tau$. The two inequalities following
+Proposition~\ref{price} are then checked at that value.
+The numerical archive gives the scale subdivisions and the interval comparisons for the tail, the endpoint, and the additional data. A separate series calculation checks these values numerically. A trial point strictly inside the permitted range provides the upper bound in Eq.~\eqref{sep}. No attainment at the excluded endpoint is required.

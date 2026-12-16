@@ -1,7 +1,7 @@
 """Open scale interval, errors at the intercepts, and nominal-cost degeneracy."""
 import unittest
 from fractions import Fraction as Q
-from budget import bound, simple
+from budget import bound, simple, displayed
 from paths import OUT, read
 
 
@@ -16,6 +16,7 @@ class JointErrors(unittest.TestCase):
         for e in (0, Q("14.42897")/2, Q("14.42897"), 20):
             for chi in (0, Q("1.12107")/2, Q("1.12107"), 2):
                 self.assertLessEqual(simple(chi,e),bound(2,chi,e))
+                self.assertLessEqual(displayed(chi,e),simple(chi,e))
 
     def test_limits(self):
         self.assertEqual(bound(10,0,0),0)

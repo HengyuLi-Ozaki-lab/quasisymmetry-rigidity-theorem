@@ -1,6 +1,6 @@
 """BC. A two-equilibrium estimate using only the endpoint geometry and profiles.
 
-See the paper, Section 3 and Appendix A for the precise smallness condition. There is no estimate of
+See the paper, Supplementary Sec. S5 for the precise smallness condition. There is no estimate of
 that quantity from the ITER01 dimensions or the numerical equilibrium data.
 The reduced 46 x 55 system and the exact left factors use the cylindrical route
 of BB. All constants use induced norms of explicit finite maps. Q(i,e) is

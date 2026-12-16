@@ -1,0 +1,79 @@
+\section{Local curvature and torsion rule}\label{sec:geometryproof}
+
+\subsection{From a geometric perturbation to a field constraint}
+
+Scale the axis by $\Rax$. With a small perturbation parameter $\varepsilon$ its cylindrical graph is
+$(1+\varepsilon u_0(\phi))\mathbf e_R+\varepsilon v_0(\phi)\mathbf e_Z$.
+Differentiating the curvature $|\mathbf X'\times\mathbf X''|/|\mathbf X'|^3$ and torsion
+$(\mathbf X'\times\mathbf X'')\cdot\mathbf X'''/|\mathbf X'\times\mathbf X''|^2$ gives
+$-u_0-u_0''$ and $v_0'+v_0'''$, respectively. Substitution of the cosine and sine in Eq.~\eqref{axis} yields Eq.~\eqref{curvature}. A tangential reparametrization has zero first variation on the constant curvature and torsion of the circle.
+
+For clarity, first set $y_0=y_{11}=0$. In the first variation this means that the relative strength increment $v$ in Sec.~\ref{sec:finite} starts in degree two. Take the complex coefficient convention $\Re(\cdot\,e^{in\phi})$ and write $w=in$. In this section only, use $x,y$ for the local radial and vertical coordinates and $u,f,z$ for the radial, azimuthal, and vertical displacements. Define $A_\perp=W_y$, $B_\perp=-W_x$, $R_c=1+x$, and $P=p_2/a$. In the normalization of Eq.~\eqref{localinputs} the reference expansion is
+\[
+ W=(h x^2+a y^2)/2+(h-k-2P)x^3/6+kxy^2/2+O(4).
+\]
+Indeed $k=W_{xyy}(0)$, $P=p_{0,W}(0)$, and the linear term in the Grad--Shafranov equation fixes $W_{xxx}(0)$. The pressure transport equation in Eq.~\eqref{res} forces the constant and linear parts of its radial covector $t$ to vanish. Its linear homogeneous operator has eigenvalues $i(n\pm\iota_0)$ on degree one. Consequently $t\nabla W$ starts at degree three.
+
+Suppressing terms of degree three or higher, the transverse components of the covariant equation give
+\begin{align}
+ f_x&=(f-wu)/R_c-2A_\perp u_x-B_\perp(u_y+z_x),\notag\\
+ f_y&=-wz/R_c-A_\perp(u_y+z_x)-2B_\perp z_y .
+ \label{partials}
+\end{align}
+Subtract these components, multiplied by $A_\perp,B_\perp$, from the toroidal equation and use the divergence equation. With $\mathcal G=A_\perp^2 u_x+A_\perp B_\perp(u_y+z_x)+(B_\perp)^2z_y$ this gives
+\[
+ u=R_c(\mathcal G-v)-wf+O(3),\qquad
+ z_y=-u_x-\mathcal G-v+O(3).
+\]
+Here $v(A_\perp^2+(B_\perp)^2)$ has degree at least four. These relations suffice to check compatibility of the two derivatives in Eq.~\eqref{partials}.
+
+\subsection{Eliminating the last shape coefficient}
+
+Let $U=d_R$, $V=-i d_Z$, $L=1+w^2$, and $T=V+(a-h)U/w$. A numerical subscript now denotes homogeneous degree. Put $v_2=Xx^2+Yxy+Zy^2$. Substitution through degree one in Eq.~\eqref{partials} and equality of the constant mixed derivatives give
+\begin{align*}
+ f_0&=-U/w,\qquad
+ u_1=-wf_1=L U x+w^2 V y,\qquad
+ z_1=(2LT-w^2V)x-L U y,\\
+ f_2&=\tfrac12 L\{(-wU+2hT)x^2-2(wV+2aU)xy+(wU-2aT)y^2\}.
+\end{align*}
+The next terms are
+\[
+ u_2=L\big[(a^2 y^2-h^2x^2)U-2ahTxy\big]-wf_2-v_2,\qquad
+ z_2=s x^2-\int_0^y \partial_x u_2(x,y')\dd y'.
+\]
+The remaining free scalar $s$ is a boundary value for the integration in $y$. Let $r_x x+r_y y$ denote the degree-one part of $\partial_y(f_x)-\partial_x(f_y)$ computed from the right sides of Eq.~\eqref{partials}. The coefficients of $s$ are $2w,2a$ respectively. Since $w\ne0$, the condition on the pair after eliminating $s$ is
+\begin{align}
+ 0=\tfrac12(w r_y-a r_x)
+  ={}& L(C_\kappa U+wC_\tau V)
+     +(\iota_0^2-n^2+2a\Delta)X
+      -w\Delta Y+(\iota_0^2-n^2)Z ,
+ \label{mixed}
+\end{align}
+with the two coefficients in Eq.~\eqref{rule}. This computation uses no fourth derivative of the reference flux function.
+
+At leading order the disk coordinates are $x=e_0r\cos\alpha$, $y=-r\sin\alpha/e_0$, $e_0^2=a/\iota_0$. Because $v$ starts at degree two, multiplying by the reference field strength or changing toroidal angle affects only higher degrees. Thus
+\[
+ X=(y_{20}+y_{22c})h/\iota_0,\qquad Y=2i y_{22s},\qquad
+ Z=(y_{20}-y_{22c})a/\iota_0 .
+\]
+In particular the sine term has a positive $2i$ in this convention. Equation~\eqref{mixed} becomes
+\begin{align}
+ K_0 y_{20}+K_c y_{22c}+K_s y_{22s}
+ &=C_\kappa\delta\kappa_n-C_\tau\delta\tau_n,\label{rowgeometry}\\
+ K_0&=\frac{(3h-a)\iota_0^2-(h+a)n^2}{\iota_0},\qquad
+ K_c=\Delta\frac{3\iota_0^2-n^2}{\iota_0},\qquad K_s=2n\Delta .\notag
+\end{align}
+
+The three conditions in Eq.~\eqref{rows} are assumed to be the complete elimination of the retained system. On the subspace $y_0=y_{11}=0$, allowing arbitrary cubic coefficients leaves exactly one constraint, since the cubic columns have rank two and $w_*^TH_{20}=1$. Equation~\eqref{rowgeometry} is necessary and nontrivial. If $\Delta\ne0$, $K_s\ne0$, and otherwise nonresonance gives $K_0\ne0$. Thus this equation is the unique constraint up to scale. In particular $K_0\ne0$ in this chart, and
+\begin{equation}
+ b_2=\frac{n^2-1}{K_0}(C_\kappa,nC_\tau)^T,\qquad
+ c_2=\frac{(n^2-1)\sqrt{C_\kappa^2+n^2 C_\tau^2}}
+                 {\sqrt{24K_0^2+12(K_c^2+K_s^2)}} .
+ \label{cheap}
+\end{equation}
+The last equality follows from Sec.~\ref{sec:proof}. Although we set two lower orders to zero to obtain the drive, the formula for $c_2$ accounts for their optimal adjustment through Eq.~\eqref{orth}. The full cubic rank and $c_3$ still require higher reference data.
+
+\subsection{A zero-cost direction away from resonance}
+
+The rank test on $D$ is essential. One formal counterexample uses $n=2$, $h=2$, $a=1$, $k=3$ and $p_2=-101/6$.
+Here $\iota_0^2=2$ and $C_\tau=0$. The remaining Taylor coefficients, including the two profile slopes, are specified in the accompanying data archive. In the exact cylindrical system set all ten strength coefficients to zero. Appending the vertical axis column to the hidden block leaves its rank unchanged, whereas appending the radial column increases the rank by one. Hence a vertical perturbation can be balanced through cubic order. This is a statement about the linearized local equations. It supplies no finite family of quasisymmetric equilibria.

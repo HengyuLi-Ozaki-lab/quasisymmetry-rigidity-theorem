@@ -4,11 +4,18 @@ Uniform-grid cubic interpolation from the continuity equations and physical
 angle synthesis are independent of the SciPy/Parseval implementation.
 """
 import json
-from fractions import Fraction as Q
 from pathlib import Path
 import numpy as np
-from paths import OUT, DATA, read, write, sha
-from rigorous import require
+OUT=Path(__file__).resolve().parent/"results"
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def require(condition, message):
+    if not condition:
+        raise ArithmeticError(message)
 
 SAMPLES=np.r_[np.arange(4,41,2),np.arange(45,96,5)]/100.
 
@@ -93,6 +100,7 @@ if __name__ == "__main__":
         record=read(folder.parent/"summary.json")
         indices=[record["rhos"].index(u) for u in rho]
         np.testing.assert_allclose(sector,np.array(record["B1_T"])[indices],rtol=4e-11,atol=2e-14)
-        expected=read(folder.parents[1]/"acceptance.json")[folder.parent.name]
+        item=read(folder.parents[1]/"acceptance.json")
+        expected=item.get(folder.parent.name,item)
         np.testing.assert_allclose(1000*np.array(energies),[expected["core_mT"],expected["outer_mT"]],rtol=5e-12)
         print(folder.relative_to(OUT), "PASS angular synthesis", len(rho), "radii")
