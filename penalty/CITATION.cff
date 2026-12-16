@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript and identify the repository revision used."
+type: software
+title: "Reproduction materials for Magnetic-axis displacement and lower bounds on quasi-axisymmetry breaking"
+authors:
+  - family-names: Li
+    given-names: Hengyu
+    affiliation: The University of Tokyo
+    email: li-hengyu@g.ecc.u-tokyo.ac.jp
+repository-code: "https://github.com/HengyuLi-Ozaki-lab/quasisymmetry-rigidity-theorem"
+url: "https://github.com/HengyuLi-Ozaki-lab/quasisymmetry-rigidity-theorem/tree/penalty-paper/penalty"
+preferred-citation:
+  type: unpublished
+  title: "Magnetic-axis displacement and lower bounds on quasi-axisymmetry breaking"
+  authors:
+    - family-names: Li
+      given-names: Hengyu
+      affiliation: The University of Tokyo
+  year: 2026
+  notes: "Manuscript. Computational materials are in the penalty directory."

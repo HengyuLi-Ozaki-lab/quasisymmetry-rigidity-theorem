@@ -1,0 +1,52 @@
+{
+  "shaped": {
+    "tests": {
+      "free_axis": true,
+      "force": true,
+      "nontranslation": true,
+      "peak": true,
+      "transform": true
+    },
+    "steps": 3,
+    "force": 4.065929946240344e-05,
+    "whole_hi_um": "0.062862548",
+    "nontranslation_l1_m": 4.236849276089221e-15,
+    "cap_hi_mm": "29.174279236",
+    "translation_mm": [
+      0.07573075596167822,
+      5.783242807206399,
+      0.15891464492069624,
+      -0.07220974432161226,
+      0.13608186541092587
+    ],
+    "sensitivity": 1.863542342661617e-07,
+    "core_mT": 0.5432607077651894,
+    "outer_mT": 9.204543140270502
+  },
+  "rigid": {
+    "tests": {
+      "free_axis": true,
+      "force": true,
+      "nontranslation": true,
+      "peak": true,
+      "transform": true
+    },
+    "steps": 2,
+    "force": 6.297636106960113e-06,
+    "whole_hi_um": "0.000000001",
+    "nontranslation_l1_m": 5.317855015595197e-15,
+    "cap_hi_mm": "14.630063233",
+    "translation_mm": [
+      0.0028361547390609587,
+      13.266463208172715,
+      -14.621000956736461,
+      -0.0028166529728732926,
+      0.006226020551175847
+    ],
+    "sensitivity": 3.1796787425264483e-12,
+    "core_mT": 4.387673725081621,
+    "outer_mT": 14.813522431033794
+  },
+  "gain": 8.076552679709133,
+  "passed": true
+}
