@@ -6,30 +6,30 @@ box/.style={draw=ink!50,rounded corners=2pt,align=center,text width=6.35cm,
 joint/.style={box,text width=11.4cm,fill=ink!4},
 arr/.style={->,ink!85,semithick,shorten >=1pt,shorten <=1pt}]
 \node[joint] (one) at (0,0)
- {\textcolor{ink}{\textbf{I\quad Identify the axis}\qquad \S\ref{sec:axis}}\\
- A test on $B$ fixes $\Gamma$ for every strong pair on this equilibrium.};
+ {\textcolor{ink}{\textbf{I\quad Intrinsic magnetic axis}\qquad \S\ref{sec:axis}}\\
+ Differential invariants of $B$ determine $\Gamma$ independently of the label.};
 \node[joint] (two) at (0,-1.7)
- {\textcolor{ink}{\textbf{II\quad Transport a transverse disc}\qquad \S\ref{sec:section}}\\
- One return time gives a common set of profiles around the axis.};
+ {\textcolor{ink}{\textbf{II\quad Transport of a transverse disc}\qquad \S\ref{sec:section}}\\
+ A common return time fixes the profiles along the axis.};
 \node[box] (three) at (-3.65,-4.36)
- {\textcolor{sea}{\textbf{III\quad Assume a circle}\qquad \S\S\ref{sec:circle}--\ref{sec:front}}\\
+ {\textcolor{sea}{\textbf{III\quad Circular axis}\qquad \S\S\ref{sec:circle}--\ref{sec:front}}\\
  All jets of $[K,B]$ vanish on $\Gamma$\\
  $\Downarrow$\\
  symmetry on an open tube\\
  $\Downarrow$\\
  continuation to the wall};
 \node[box] (four) at (3.65,-3.83)
- {\textcolor{sea}{\textbf{IV\quad Assume a noncircle}\qquad \S\ref{sec:jets}}\\
+ {\textcolor{sea}{\textbf{IV\quad Noncircular axis}\qquad \S\ref{sec:jets}}\\
  Transverse compatibility gives a nonconstant periodic motion.};
 \node[box] (five) at (3.65,-5.86)
- {\textcolor{sea}{\textbf{V\quad Test every dimension}\qquad \S\S\ref{sec:sectors}--\ref{sec:ends}}\\
+ {\textcolor{sea}{\textbf{V\quad Algebraic obstructions}\qquad \S\S\ref{sec:sectors}--\ref{sec:ends}}\\
  Exclude the motion by algebraic constraints at one or more places.};
 \node[align=center,text=ink] (left) at (-3.65,-7.23)
- {A circle gives a rotation output};
+ {A rotation preserves the equilibrium};
 \node[align=center,text=ink] (right) at (3.65,-7.23)
- {The axis $\Gamma$ must be a circle};
+ {Noncircular axes are excluded};
 \node[joint] (six) at (0,-8.63)
- {\textcolor{ink}{\textbf{VI\quad Combine the two implications}\qquad \S\ref{sec:end}}\\
+ {\textcolor{ink}{\textbf{VI\quad Rigidity}\qquad \S\ref{sec:end}}\\
  The same field and pressure admit a rotation with $\chi=F(\psi)$.};
 \draw[arr] (one)--(two);
 \draw[arr] (two.south -| three.north)--(three.north);
@@ -40,6 +40,6 @@ arr/.style={->,ink!85,semithick,shorten >=1pt,shorten <=1pt}]
 \draw[arr] (left.south)--(six.north -| left.south);
 \draw[arr] (right.south)--(six.north -| right.south);
 \end{tikzpicture}
-\caption{Logical structure of the proof. The two columns establish separate implications. The left column can assume a circle because the right column rules out its alternative independently. Section~\ref{sec:end} identifies the formal results used in step~V.}
+\caption{Logical structure of the proof. The left branch propagates a rotation conditional on circularity. The right branch establishes circularity from the measured data without using the left branch. Section~\ref{sec:end} identifies the formal results used in step~V.}
 \lab{fig:route}
 \end{figure}

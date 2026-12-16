@@ -1,10 +1,12 @@
-# Quasisymmetry Rigidity Theorem
+# From strong quasisymmetry to axisymmetry in toroidal magnetohydrostatic equilibria
 
 **Li Hengyu, The University of Tokyo**
 
 [Manuscript (PDF)](paper/main.pdf) · [Statement](paper/statement.tex) · [Verification guide](docs/VERIFY.md) · [Paper ↔ Lean index](docs/INDEX.md) · [Proof guide](docs/PROOF.md)
 
 Consider a smooth nonvanishing magnetic field in isotropic magnetohydrostatic equilibrium on a solid torus. Assume a strong quasisymmetry pair with a global flux function constant on the boundary, a single critical curve with definite normal Hessian, and pressure constant on flux surfaces. The critical curve is a circle. For the **same domain, field and pressure**, one can choose a rotation generator and a smooth strictly monotone relabelling of the flux with nowhere vanishing derivative. The result is existential in the generator. It gives no lower bound on approximate symmetry errors or transport.
+
+The Quasisymmetry Rigidity Theorem (QSR) proves the equilibrium formulation of the Garren–Boozer question given in Section 1.4. Sections 1.1 and 1.5 distinguish it from the metric condition on a given generator and from Grad's conjecture. The [literature guide](docs/CONTEXT.md) identifies the scope of these comparisons.
 
 ## Where the theorem lives
 

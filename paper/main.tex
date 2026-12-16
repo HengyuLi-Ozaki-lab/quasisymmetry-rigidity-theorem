@@ -1,27 +1,42 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1.06in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\documentclass[11pt,reqno,letterpaper]{amsart}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[textwidth=455pt,textheight=658pt,headheight=14pt,headsep=19pt,footskip=26pt,centering]{geometry}
+\usepackage{mathtools,amssymb}
 \usepackage{newtxtext,newtxmath}
 \usepackage[final]{microtype}
-\usepackage{booktabs,tabularx,fancyhdr,xcolor,enumitem}
+\usepackage{booktabs,tabularx,xcolor,enumitem}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc}
-\definecolor{ink}{RGB}{28,44,64}
-\definecolor{sea}{RGB}{26,77,83}
-\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
- pdftitle={Quasisymmetry Rigidity Theorem},pdfauthor={Li Hengyu},pdfdisplaydoctitle]{hyperref}
+\definecolor{ink}{RGB}{25,38,51}
+\definecolor{sea}{RGB}{16,77,86}
+\usepackage[unicode,hidelinks,pdfdisplaydoctitle,
+ pdftitle={From strong quasisymmetry to axisymmetry in toroidal magnetohydrostatic equilibria},pdfauthor={Li Hengyu},
+ pdfsubject={Rigidity of exact strong quasisymmetry on a solid torus},
+ pdfkeywords={quasisymmetry, magnetohydrostatic equilibrium, stellarators, magnetic axis}]{hyperref}
 \usepackage{bookmark}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\scshape\color{ink}Quasisymmetry Rigidity Theorem}
-\fancyhead[R]{\small\scshape Li Hengyu}
-\fancyfoot[C]{\thepage}
-\setlength{\parindent}{1.15em}
+\setlength{\parindent}{1.25em}
 \setlength{\emergencystretch}{2em}
 \setlist{topsep=4pt,itemsep=3pt,leftmargin=1.7em}
+\setcounter{tocdepth}{1}
 \raggedbottom
 \widowpenalty=7000\clubpenalty=7000
 \allowdisplaybreaks[2]
+\makeatletter
+\renewcommand{\@settitle}{\begin{center}\normalfont\bfseries
+  \fontsize{17}{21}\selectfont \@title\par\end{center}}
+\renewcommand{\@setauthors}{\begin{center}
+  \vspace{.45em}\normalfont\large\scshape\authors\par
+  \normalfont\small\medskip The University of Tokyo\par
+  \href{mailto:li-hengyu@g.ecc.u-tokyo.ac.jp}{\texttt{li-hengyu@g.ecc.u-tokyo.ac.jp}}\par
+  \end{center}}
+\renewcommand*\l@section{\@tocline{1}{0pt}{0pt}{}{\bfseries}}
+\renewcommand*\l@subsection{\@tocline{2}{0pt}{1.7em}{3.4em}{}}
+\renewcommand{\bibliofont}{\small}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}
+  {2.2ex plus .6ex minus .2ex}{.75ex plus .2ex}{\normalfont\bfseries}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}
+  {1.5ex plus .3ex minus .2ex}{-.55em}{\normalfont\itshape}}
+\makeatother
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -31,6 +46,7 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}[theorem]{Example}
 \newtheorem{remark}[theorem]{Remark}
+\newtheorem*{rigidityconj}{Conjecture A}
 \numberwithin{equation}{section}
 \newcommand{\R}{\mathbb R}
 \newcommand{\C}{\mathbb C}
@@ -50,22 +66,27 @@
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\pair}[2]{\langle #1,#2\rangle}
 \newcommand{\lab}[1]{\label{#1}}
-\newcommand{\route}[2]{\par\noindent\textcolor{sea}{\textbf{Step #1.}}\enspace #2\par\smallskip}
+\newcommand{\route}[2]{\par\noindent\textsc{Step #1.}\enspace #2\par\smallskip}
 \newcommand{\scope}[1]{\par\smallskip\noindent\emph{Scope.} #1\par\smallskip}
-\title{\bfseries Quasisymmetry Rigidity Theorem}
-\author{Li Hengyu\\[3pt]\normalsize The University of Tokyo\\
-\normalsize\href{mailto:li-hengyu@g.ecc.u-tokyo.ac.jp}{\texttt{li-hengyu@g.ecc.u-tokyo.ac.jp}}}
-\date{}
+\title[Strong quasisymmetry and axisymmetry]{From strong quasisymmetry to axisymmetry\\
+in toroidal magnetohydrostatic equilibria}
+\author[Li Hengyu]{Li Hengyu}
+\subjclass[2020]{Primary 76W05, Secondary 82D10}
+\keywords{Strong quasisymmetry, magnetohydrostatic equilibrium, stellarators, magnetic axis, rigidity}
 \begin{document}
-\maketitle
 \begin{abstract}
-We prove a rigidity theorem for smooth, nonvanishing magnetic fields in isotropic magnetohydrostatic equilibrium on a solid torus. We assume exact strong quasisymmetry with a global flux function, constant on the boundary, whose critical set is a single magnetic axis with definite normal Hessian. The pressure is constant on flux surfaces. Then the magnetic axis is a circle and the equilibrium admits a Euclidean rotation as a quasisymmetry generator. A smooth monotone relabelling preserves every flux surface. The proof recovers the axis from the magnetic field, propagates a rotation from a circular axis to the boundary and excludes noncircular axes by differential and algebraic compatibility conditions. The last step uses the periodicity of the axis and compares local expansions with common profile coefficients. The proof includes a formal verification in Lean. For stellarator design the result excludes prescribed noncircular axes in this exact class. It gives no quantitative lower bound on a symmetry defect or on transport.
+In its geometric form, the Garren--Boozer conjecture asks whether exact quasisymmetry forces a toroidal plasma equilibrium to be axisymmetric. We prove this implication for strong quasisymmetry in smooth magnetohydrostatic equilibria on a solid torus. The field is nowhere zero and the isotropic pressure is constant on flux surfaces. The global flux function is constant on the boundary and its critical set consists of a single interior curve with definite normal Hessian. We show that the magnetic axis is a circle and that the same equilibrium admits a Euclidean rotation as a quasisymmetry generator. The rotation may replace the original generator, with every flux surface preserved by a smooth monotone relabelling. We identify the axis from the field alone and propagate rotational symmetry from a circular axis to the boundary. To exclude noncircular axes we combine periodicity with differential and algebraic constraints on transverse expansions. The proof includes formal verification in Lean. For stellarator design, the result rules out a prescribed noncircular axis in this exact class. It supplies no quantitative lower bound on a symmetry defect.
 \end{abstract}
+\maketitle
 
 \input{statement}
 \clearpage
-\setcounter{tocdepth}{1}
+\begingroup
+\setcounter{tocdepth}{2}
+\small
+\setlength{\baselineskip}{11pt}
 \tableofcontents
+\endgroup
 \clearpage
 \input{axis}
 \input{circle}
@@ -75,6 +96,7 @@ We prove a rigidity theorem for smooth, nonvanishing magnetic fields in isotropi
 \input{ends}
 \input{conclusion}
 \input{availability}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
 \appendix
 \input{estimates}
 \input{fibre}
@@ -90,9 +112,6 @@ We prove a rigidity theorem for smooth, nonvanishing magnetic fields in isotropi
 \input{nullcalc}
 \input{unitnullcalc}
 \input{origincalc}
-\clearpage
-\phantomsection
-\addcontentsline{toc}{section}{References}
-\bibliographystyle{plain}
+\bibliographystyle{amsplain}
 \bibliography{references}
 \end{document}

@@ -1,4 +1,4 @@
-Quasisymmetry Rigidity Theorem
+From strong quasisymmetry to axisymmetry in toroidal magnetohydrostatic equilibria
 Li Hengyu
 
 Coefficient data for Section 8.2 and Appendices F and K

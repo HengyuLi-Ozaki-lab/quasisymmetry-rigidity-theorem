@@ -1,6 +1,6 @@
 """Build a minimal source archive and typeset it in an isolated directory."""
 from pathlib import Path
-import gzip,hashlib,re,subprocess,tarfile,tempfile,sys,os,io
+import csv,gzip,hashlib,re,subprocess,tarfile,tempfile,sys,os,io
 root=Path(__file__).resolve().parents[1]
 paper=root/'paper'
 out=root/'.runs'
@@ -20,7 +20,16 @@ add(paper/'main.tex')
 files['main.bbl']=paper/'tmp/pdfs/main.bbl'
 refs=set(re.findall(r'\\bibitem\{([^}]+)\}', files['main.bbl'].read_text()))
 keys={k for f in files.values() for group in re.findall(r'\\cite(?:\[[^\]]+\])?\{([^}]+)\}',f.read_text()) for k in group.split(',')}
-require(keys==refs and len(refs)==15,(keys^refs,len(refs)))
+bibkeys=re.findall(r'@\w+\{\s*([^,]+),',(paper/'references.bib').read_text())
+with (root/'records/checks/references.tsv').open() as stream:
+    ledger=list(csv.DictReader(stream,delimiter='\t'))
+ledgerkeys=[d['key'] for d in ledger]
+require(keys==refs==set(bibkeys)==set(ledgerkeys) and len(ledgerkeys)==len(bibkeys)==len(refs) and refs,
+        ('cites vs bbl',keys^refs,'bib vs bbl',set(bibkeys)^refs,'ledger vs bbl',set(ledgerkeys)^refs))
+urls={line.split()[-1].lower() for line in subprocess.check_output(['pdfinfo','-url',str(paper/'main.pdf')],text=True).splitlines() if line.strip()}
+for d in ledger:
+    require(d['url'].lower() in urls,('missing reference URL',d['key']))
+print('PASS citation keys, BibTeX, typeset bibliography and linked sources',len(refs))
 content={name:f.read_bytes() for name,f in files.items()}
 compan=root/'companion'
 cited={fn for f in files.values() for fn in re.findall(r'\\texttt\{([a-z0-9]+\.csv)\}',f.read_text())}

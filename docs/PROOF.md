@@ -10,7 +10,7 @@ The geometric refinement has a separate proof in [Geometry.lean](../formal/Geome
 
 ## Follow the two implications
 
-The diagram on page 5 of the [paper](../paper/main.pdf#page=5) is a mathematical outline. It places the two uses of the circularity criterion side by side. The [edge table](../records/clean-check/edges.tsv) records actual declaration dependencies, including structural edges. They should be read in different ways.
+The diagram on page 6 of the [paper](../paper/main.pdf#page=6) is a mathematical outline. It places the two uses of the circularity criterion side by side. The [edge table](../records/clean-check/edges.tsv) records actual declaration dependencies, including structural edges. They should be read in different ways.
 
 | Milestones | Mathematical purpose | What to inspect |
 |---|---|---|

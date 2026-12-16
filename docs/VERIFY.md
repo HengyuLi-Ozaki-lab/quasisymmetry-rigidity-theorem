@@ -67,7 +67,7 @@ The companion driver uses `lean` on PATH by default. It reads `formal/clean/buil
 
 ## 5. Typesetting and statement index
 
-Use a TeX Live distribution with pdfLaTeX, BibTeX, newtx, TikZ, microtype and the standard packages in [main.tex](../paper/main.tex), plus Poppler's pdfinfo and pdftotext. The recorded builds used TeX Live 2026 with shell escape disabled. All figures are drawn by TeX. A warning from epstopdf about disabled shell escape is harmless here.
+Use a TeX Live distribution with pdfLaTeX, BibTeX, the AMS article class and amsplain style, newtx, TikZ, microtype and the standard packages in [main.tex](../paper/main.tex), plus Poppler's pdfinfo and pdftotext. The recorded builds used TeX Live 2026 with shell escape disabled. All figures are drawn by TeX. A warning from epstopdf about disabled shell escape is harmless here.
 
 ```sh
 sh paper/build.sh
