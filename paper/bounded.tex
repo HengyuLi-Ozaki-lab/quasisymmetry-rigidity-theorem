@@ -1,0 +1,82 @@
+Now suppose $[\tau/k]=0$. We need the two further conclusions
+\begin{equation}\lab{eq:smallhead}
+ \tau\in\val,\qquad X\in\val,\quad [X]=w .
+\end{equation}
+\scope{We assume \eqref{eq:smallhead} in this calculation. The vanishing of $[\tau/k]$ alone would still allow a pole of $\tau$ of smaller order than that of $k$.}
+
+The strategy is again to use one scalar observation to recover rational functions. There is a new difficulty. The quantities we want to recover are corrections divided by a small parameter, and at first we do not even know whether the quotients are integral.
+
+Put $\xi=k^{-2}$, $f=D\tau$, $v=Wf$ and $U=c\tau+v$. The usefulness of $U$ is that the leading terms in $DU$ cancel when $Df$ agrees with $Wf$. As in the preceding argument $D$ preserves the valuation ring and its maximal ideal. In the following formulas we write $z=W^2$ before reduction and $z=w^2$ after it. In particular the reduced $z$ is transcendental. The operator $E=-WD$ induces $2z(z+c)d/dz$ on $\C(z)$.
+
+\begin{lemma}[One observation for smaller torsion]\lab{lem:bounded}
+Under \eqref{eq:smallhead} there are constants $\theta,d,n\in\C$ with
+\begin{equation}\lab{eq:match}
+ \begin{gathered}
+ [\tau]=\theta,\quad [f]=0,\quad
+ ad=c(2c\theta^2-c\theta\lambda-2a\theta+2a\lambda),\\
+ 2d\theta+n+2c\theta^2-4c\theta\lambda=0 .
+ \end{gathered}
+\end{equation}
+Define three polynomials of a scalar argument $u$ by
+\begin{align*}
+ L(u)&=2(a-9d-12u+15c\lambda),\\
+ B_0(u)&=6u^2+(4d-2a-9c\lambda)u-da+2nc+2ac\lambda,\\
+ C_0(u)&=c\big(2u^2+(2d-4c\lambda)u+nc\big).
+\end{align*}
+Then the column $A$ is small, and the two quotients $h$ and $b_0 A/\xi$ are integral, where
+\[
+ A=(v^2,L(U)v,B_0(U),C_0(U))^t,\quad
+ b_0=(18z-6c,z,z,1),\quad h=(Df-Wf)/\xi .
+\]
+Their residues $H(z)=[h]$ and $e(z)=[b_0 A/\xi]$ are polynomials of degrees at most one and three. Writing subscripts for coefficients, the entries we need are
+\begin{equation}\lab{eq:initialobs}
+ \begin{aligned}
+ e_3&=-132c\theta^2,& H_1&=-8(a+\theta^3),\\
+ e_2\big|_{\theta=0}&=-8ca\lambda,&
+ H_0\big|_{\theta=\lambda=0}&=-3ca .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+The proof in Appendix~\ref{app:bounded} first determines the leading torsion by testing for an algebraic primitive. A single product identity then produces $b_0 A$. Keeping the observation intact makes the following recovery possible.
+
+\begin{proof}[Exclusion assuming the lemma]
+Write $W_1=(DW+c+W^2)/\xi=a(\lambda-2\tau)-a^2\xi$. By direct differentiation,
+\[
+ Ez=2z(z+c)-2z\xi W_1,\quad E\xi/\xi=2WX,\quad
+ Ev=cv+EU,\quad EU=-\xi(z h+W W_1f).
+\]
+Let $\Delta=\operatorname{diag}(2c,c,0,0)$ and $r=(0,L(c\theta),B_0'(c\theta),C_0'(c\theta))^t$, where primes differentiate the polynomial argument. The four expressions were chosen so that their derivatives separate to first order,
+\[
+ \left[(EA-\Delta A)/\xi\right]=-zH(z)r.
+\]
+Indeed $E(v^2)-2cv^2=2vEU$ and $E(Lv)-cLv=(L+vL')EU$. The remaining two entries follow by the chain rule.
+
+\emph{Recovery.} Suppose $b$ is a polynomial row with $bA/\xi$ integral and residue in $\C(z)$. The same holds for
+\[
+ b_{\rm new}=2z(z+c)b'+b\Delta-m(z)b
+\]
+with any polynomial $m$. To see this, differentiate $bA/\xi$ by $E$. The correction $-2z\xi W_1 b'A/\xi$ is small because $A$ is small. All the other terms apart from $b_{\rm new}A/\xi$ have known rational residues. Starting from $b_0$, choose $m$ successively to clear the last nonzero column of each new row. The three steps are
+\[
+\begin{array}{c|rrrr}
+m &1&2&3&4\\ \hline
+0&12(-c^2+6cz+3z^2)&z(3c+2z)&2z(z+c)&0\\
+2c+4z&192c^2z&3c^2z&0&0\\
+3c+2z&192c^3z&0&0&0
+\end{array}
+\]
+Together with $b_0$ the rows are triangular in reverse column order. Their pivots are units since $c\ne0$ and $w$ is transcendental. Only now can we conclude that every $A_j/\xi$ is integral with rational residue $F_j(z)$.
+
+\emph{Comparison at infinity.} Each component satisfies a scalar equation
+\begin{equation}\lab{eq:scalarres}
+ 2z(z+c)F_j'+(2z-\Delta_{jj})F_j=-zH(z)r_j .
+\end{equation}
+A leading power $z^m$ with $m>1$ would produce a nonzero term of degree $m+1$ with multiplier $2(m+1)$. Hence $F_j=O(z)$ and the coefficient of $z$ in its expansion at infinity is $-H_1r_j/4$. Since $e=b_0 F$ has growth at most quadratic, \eqref{eq:initialobs} gives $\theta=0$. Thus $d=2c\lambda$ and $r_2+r_3=-7c\lambda$. The coefficient of $z^2$ in $b_0F$ is now $2a(r_2+r_3)=-14ac\lambda$. Comparison with $-8ac\lambda$ forces $\lambda=0$.
+
+\emph{One scalar equation suffices.} Now $r_2=2a$. A finite pole of $F_2$ could occur only at $0$ or $-c$, since elsewhere differentiation would increase its order. For a negative leading exponent $m$ at these two points the leading multipliers on the left of \eqref{eq:scalarres} are respectively $c(2m-1)$ and $-c(2m+3)$. Neither vanishes for an integer $m$. Thus $F_2$ is a polynomial, and substitution at zero gives $F_2(0)=0$. It must be $\alpha z$. Comparing $z^2$ and $z$ now gives
+\begin{equation}\lab{eq:smalltest}
+ 4\alpha=16a^2,\qquad c\alpha=6ca^2 .
+\end{equation}
+This is impossible since $ac\ne0$.
+\end{proof}
+
+Both contradictions in dimension two exploit the same constraint. A local correction that looked like an additional unknown function has to be rational with very few possible poles. The equilibrium fixes more of its coefficients than such a function can accommodate.

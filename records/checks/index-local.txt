@@ -1,0 +1,8 @@
+PASS all 5084 formal sources match graph SHA-256
+Target 3bc8a008569a2ddd7305d46a966662ddc9dc96b7781bad41e581ea68ed238241 Witness197 19ae9edb680369602908217c070fd66b98af7b9874cc319478d2e9bff985481d
+PASS cross-reference labels 238
+PASS recorded trace 158257 reachable, 5424638 edges, 94441 from 4879 project modules
+PASS both local shortcuts at the original excludeOne interface
+PASS both generated identity checks and both characteristic-zero contradictions
+PASS 21 types in the recorded output and logs bound to sixteen Lean file digests
+PASS bidirectional bindings 167 original graph paths 113 local Lean results 50 generated 4

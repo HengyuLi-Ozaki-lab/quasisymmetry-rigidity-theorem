@@ -1,0 +1,70 @@
+\section{Four equations and two small determinants}\lab{sec:cert}
+This appendix gives a second elimination for the last step of Section~\ref{sec:labels}. Fix either label and use the same scalars $H,Y,J$. Appendix~\ref{app:slow} shows how the rows below and the direct coefficient calculation lead to the same reduced equations. The four input rows $A,B,C,D\in\Z[H,Y,J]$ are given by the supplementary coefficient tables \texttt{rows0.csv} and \texttt{rows1.csv}. Each line specifies the row, the exponents of $H,Y,J$ and the signed coefficient. Their sizes suggest where to start.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&$A$&$B$&$C$&$D$\\\midrule
+Total degree&2&3&5&8\\
+Degree in $H$&1&1&3&4\\
+Terms&8&11&49&140\\\bottomrule
+\end{tabular}
+\end{center}
+Two rows are linear in the same unknown. Eliminating it leaves a quartic with a \emph{constant} leading coefficient. Consequently all the remaining arithmetic can be done in a space of rank four. We first record the precaution needed to do this arithmetic in a small finite field.
+
+\begin{lemma}[One preserved degree suffices]\lab{lem:lift}
+Let $P,Q\in\Z[1/c][J]$, with $c$ prime to a prime number $p$. Suppose $\overline{P}$ is nonzero of the same degree as $P$ and $\overline{P},\overline{Q}$ are relatively prime modulo $p$. Then $P,Q$ have no common zero in any field of characteristic zero.
+\end{lemma}
+\begin{proof}
+Clear denominators by powers of $c$. A common zero implies a nonconstant common factor over $\mathbb Q$ by the Euclidean algorithm. Its primitive integral associate divides both cleared polynomials over $\Z$ by Gauss's lemma. The leading coefficient of the first product survives reduction, hence so does that of the common factor. Its reduction is a nonconstant common divisor, a contradiction.
+\end{proof}
+For example the factor $23J+1$ disappears modulo $23$. Without a degree check, even two equal polynomials could pass the proposed coprimality test.
+
+\begin{proposition}\lab{prop:cert}
+For either label the four rows have no common zero in any field of characteristic zero.
+\end{proposition}
+\begin{proof}
+For $L=\ell H+L_0$ and $G=\sum_{i=0}^nG_iH^i$ put
+\begin{equation}\lab{eq:homogeneous}
+ [G:L]=\sum_{i=0}^n G_i(-L_0)^i\ell^{n-i}.
+\end{equation}
+At a zero of $L$ this is $\ell^nG$, even when $\ell=0$. Thus a common zero annihilates
+\[
+ F=[B:A],\qquad Q=[C:A],\qquad T=[D:B].
+\]
+Using two different linear rows avoids forcing all three expressions to vanish whenever both coefficients of $A$ vanish. Write $A=aH+A_0$, $B=bH+B_0$. Then $F=aB_0-bA_0$. The total degrees in $(Y,J)$ of $F,Q,T$ are $4,8,15$. The coefficient $c$ of $Y^4$ in $F$ is a nonzero integer.
+
+\smallskip\noindent\emph{Eliminate $Y$.}
+For $G=Q,T$ form the matrix $M_G$ with column $j$ equal to the coefficients of the remainder of $Y^jG$ modulo $F$ in the basis $1,Y,Y^2,Y^3$, $0\le j\le3$. The entries lie in $\Z[1/c][J]$. At a common zero, $(1,Y,Y^2,Y^3)M_G=0$. The vector has first coordinate one, so $N_Q=\det M_Q$ and $N_T=\det M_T$ would have the common root $J$. No simplicity of a quartic root is needed.
+
+\smallskip\noindent\emph{Bound one degree before reducing.}
+Denote the part of total degree $r$ by a superscript $(r)$. The top parts of the input give the following identities for both labels.
+\begin{equation}\lab{eq:quartic}
+ F^{(4)}=a^{(1)}B_0^{(3)},\qquad
+ B_0^{(3)}=YG_2,\qquad
+ G_2\mid C_i^{(5-i)}\quad(0\le i\le2),\qquad \deg C_3=1 .
+\end{equation}
+Here $C_i$ is the coefficient of $H^i$. For the three divisibility tests set $J=1$ and divide by the quadratic $G_2(Y,1)$ over $\mathbb Q$. Its leading coefficient is nonzero, so homogenization recovers the original tests. Since $\deg A_0=2$, every term in $Q^{(8)}$ contains $a^{(1)}G_2$. Thus $F^{(4)}$ divides $Y Q^{(8)}$.
+
+Reduction by $F$ cannot raise total degree since its leading coefficient in $Y$ is constant. In columns $j=1,2,3$ one can first subtract a multiple of $F$ cancelling the entire top part of $Y^jQ$. The entry in row $i$, column $j$ therefore has $J$-degree at most $8+j-i-\mathbf 1_{j>0}$. In each determinant term the row and column indices have equal sums. It follows that $\deg N_Q\le 4\cdot8-3=29$.
+
+\smallskip\noindent\emph{Reduce modulo $23$.}
+The following table gives the computation over $\mathbb F_{23}$. The final column uses consecutive Euclidean remainders starting with $N_Q,N_T$, without making the remainders monic.
+\begin{center}\small
+\begin{tabular}{@{}crccrrr@{}}
+\toprule
+Label&$c$&$\deg N_Q$&$\deg N_T$&$\operatorname{lc} N_Q$&$\operatorname{lc} N_T$&Last nonzero remainder\\\midrule
+0&12&29&46&9&18&7\\
+1&13&29&46&21&7&14\\\bottomrule
+\end{tabular}
+\end{center}
+For reproducibility start each matrix with $G\bmod F$, then multiply each column polynomial by $Y$ and replace $Y^4$ by $Y^4-c^{-1}F$ to get the next. Sum the 24 signed products for each determinant. In descending order from $29$ to zero the remainders encounter every degree except $11$ for label zero, and every degree for label one. Both computations preserve the first degree and end at a unit. Lemma~\ref{lem:lift} excludes a common root.
+\end{proof}
+
+\subsection{An independent integer identity}
+A check over $\Z$ is also available for each label $i$. Write $A_{ij}$ for the four input rows in order. The larger tables \texttt{label0.csv} and \texttt{label1.csv} supply polynomial multipliers with degrees $11,10,8,5$ satisfying
+\begin{equation}\lab{eq:integer}
+ \sum_{j=1}^4 M_{ij} A_{ij}=n_i,\qquad n_i\in\Z_{>0}.
+\end{equation}
+One constructs these by solving for the coefficients of the multipliers over $\mathbb Q$ with right side one, then clearing denominators. Each column of the linear system is a monomial translate of one input row. To verify, multiply the sparse tables and collect equal exponent triples. Only the constant survives. Its decimal length is $904$ or $2572$ according to the label.
+
+A second verification evaluates the difference from the indicated constant at all $560$ nonnegative integer triples of sum at most $13$. All values vanish. The degree bound is $13$ and the products $\binom{H}{a}\binom{Y}{b}\binom{J}{d}$ with $a+b+d\le13$ form a basis by their leading terms. Evaluation in order of increasing total degree is triangular with diagonal one. Thus these checks prove the identity exactly. Either method of excluding a common zero requires the same geometric derivation of the four input rows.

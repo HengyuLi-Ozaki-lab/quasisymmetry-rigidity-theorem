@@ -1,0 +1,139 @@
+\section{The three curves at unit speed}\lab{app:unull}
+\subsection{Changing the clock without dividing by a small velocity}
+Start from the jet products of Appendix~\ref{app:nullscalar} with $\sigma=2a/Z_+$ in place of $\rho$. In the two jet lists use $(1,h,v,f)$ and $(1,t,H_-,l)$, respectively. The entries $H_-,f,l$ are the scaled second derivative of $Z_-$ and third derivatives of $Z_+,Z_-$, each divided by its own factor. Thus $h,t,v,H_-,f,l$ are integral. Use
+\[
+ Z_+=1/(Ad),\qquad Z_-=a^2d/g,\qquad \sigma=2aAd .
+\]
+In the three rows $P,H,N$ of \eqref{eq:nullraw}, replace $a^2Ad^2/g$ by $\chi$ whenever it occurs as a monomial factor carrying a negative power of $g$. This leaves polynomials with powers of $a$ allowed in the denominator. Let $C=1+\chi+4aAdw$. The product rule gives
+\begin{equation}\lab{eq:unitdrift}
+\begin{aligned}
+ h'&=v-2h^2,& t'&=H_--(h+t)t,& v'&=f-3hv,\\
+ H_-'&=l-(2h+t)H_-,& g'&=(C-h-t)g,& \chi'&=(t-h)\chi,\\
+ A'&=-AC,&d'&=(C-h)d,&
+ w'&=aA\{2d(a^2A^2-ab-w^2)-i(1-\chi)\}.
+\end{aligned}
+\end{equation}
+In particular $\sigma'=-h\sigma$. The first two rows are affine in $g$. At $A=\chi=0$ their coefficients of $g$ are
+\[
+ h,\qquad v-5h-2-\tfrac{10i}{3}hd(ab+w^2).
+\]
+If $[h]\ne0$ the first is a unit. If $[h]=0$, then $[h']=0$, so $[v]=0$ and the second is a unit. This proves integrality of $g$, including when the velocity of $Z_+$ has zero residue.
+
+Solve $P,P',H$ for $H_-,f,l$ using the same pivots as at fast speed. Denote the resulting $N$ by $Y$ and the resulting derivative by $\partial$. In $Y,t',v'$ reduce each product $g\chi$ to $a^2Ad^2$. For a check on the change of scale, a jet of order $j$ acquires the factor $h^j$ when $\rho$ is replaced by $\sigma$. Thus $Y=h^4 F$ after the substitutions $E=1/h$ and $(g,t,v)_{\rm fast}=(g/h,t/h,v/h^2)$. This identity of expressions can be checked before evaluating any velocity. The preceding direct construction involves no inversion of $h$.
+
+\subsection{Reading the three lines from two projections}
+At $A=\chi=0$ substitute $h=p-1,\ t=B-g-h,\ v=V+h^2-h$. The three terms in $Y$ grouped by degree in $V$ are the displayed scalar equation in the proof of Lemma~\ref{lem:unitnull}. Here are complete row instructions for verifying its two consequences. They work over $\mathbb Q$. All rows continue to vanish at the given tuple in the residue field, since the derivation there acts by \eqref{eq:unitface}.
+
+Give $g,B,p,V$ weights $1,1,1,2$. Use the 420 monomials of weight at most nine as columns. For exponents $(i,j,k,l)$ choose the leading column by the largest lexicographic key
+\[
+ (i+j+k+2l,-k,-i,-j).
+\]
+Start with the single row $Y|_{A=\chi=0}$ in these coordinates. At each round select the new pivot rows of the preceding round. For each such row $q$, enter
+\[
+ gq,\quad Bq,\quad pq,\quad Vq,\quad
+ g' q_g+B' q_B+p' q_p+V' q_V,
+\]
+omitting a product when its weight exceeds nine and the derivative when the weight of $q$ is nine. Use the four right sides in \eqref{eq:unitface} for the last entry. Reduce against existing pivots, always cancelling the leading column first. Keep any nonzero remainder as a new pivot. At the end of each round eliminate the other pivot entries in all rows. In increasing order of the pivot keys this gives successive dimensions
+\[
+ 1,\ 6,\ 21,\ 55,\ 110,\ 175,\ 229,\ 269,\ 322,\ 338,\ 346,\ 348,\ 348 .
+\]
+One can read off the three lines without guessing the powers to test. Let $L$ be the final row space. In a fresh echelon calculation eliminate first every column involving a variable outside the indicated set. The intersections are
+\begin{align*}
+ L\cap\mathbb Q[B]&=B^5\langle 1,B,B^2,B^3,B^4\rangle,\\
+ L\cap\mathbb Q[g,p]&=p^3(g+p)^2(g+2p)\langle g^3,g^2p,gp^2,p^3\rangle .
+\end{align*}
+Here brackets denote rational span. For a check, the columns eliminated in the two calculations have ranks $343$ and $344$. The nine indicated products all reduce to zero against the original pivots and are independent within their respective groups. This also proves the displayed equalities. The second span contains $\{p(g+p)(g+2p)\}^3$, by taking the cubic $(g+p)(g+2p)^2$. Only the two inclusions of the required powers in $L$ are needed. All operations use cross multiplication and division by integer content.
+
+\subsection{Differentiating a variation along a moving curve}\lab{app:unitvar}
+Use $g\chi=a^2Ad^2$ to eliminate $\chi$ on $g\ne0$ in the residue field. In each row of the following table subtract the indicated centre from the indicated triple, calling the resulting differences $u_1,u_2,u_3$. Keep $A$ as a fourth variable.
+\[
+\begin{array}{c|c|c|c|c}
+ &x&\text{triple}&\text{centre}&\text{speed of }x\text{ on the curve}\\\hline
+ \mathrm I&g&(h,v,t)&(-1,2,1-g)&g(1+g)\\
+ \mathrm {II}&p&(g,v,t)&(-p,(p-1)(p-2),1)&p(1-p)\\
+ \mathrm {III}&p&(g,v,t)&(-2p,2-3p,1+p)&p(1-2p)
+\end{array}
+\]
+Set $u=(u_1,u_2,u_3,A)^t$. To degree one in $u$, write $Y=m_0 u$ and $u'=Lu$ by \eqref{eq:unitdrift}, after the three jet pivots. In the first three entries of $u'$ subtract the derivative of the centre with the \emph{actual} $x'$ at the displaced point. With $s(x)$ the last column of the table and $h_0$ the central value of $h$, set
+\[
+ m_{j+1}=\{s(x)\partial_x+(1-h_0)d\partial_d\}m_j+m_jL .
+\]
+Indeed $w'=0$ on the curve and the ideal of $u$ is preserved by differentiation. Thus $m_j$ is the linear part of $\partial^jY$. On III the first three entries of $m_0$ are
+\[
+ 3(p-1)(p^2+p+3),\qquad 2p^2-p+3,\qquad 6p^3+2p^2+9p-9 .
+\]
+The three by three minor in the first three columns of $m_0,m_1,m_2$ is $-8p^7(28p^2+15p-3)$. The four rows $m_0$ through $m_3$ give the determinant used in Lemma~\ref{lem:unitnull}. On I and II these same two determinants vanish. The first two rows together with $(1,0,1)$ in the first three columns instead have determinants
+\begin{equation}\lab{eq:unitminor}
+ 3g^3(2g-1)\quad\text{and}\quad p^3(p+3)
+\end{equation}
+respectively. Both are nonzero at the allowed nonzero centres, since the only stationary parameters there are $-1$ on I and $1$ on II. The last row records $B=u_1+u_3$, which therefore serves as the remaining transverse coordinate.
+
+\subsection{A fourth-order observation and two projections}\lab{app:unitforce}
+Here and in the next appendix $Y$ denotes the scalar observation, except in the transverse monomial $Y^3$. Write $F_2$ for the full coefficient of that monomial in the fourth curl discrepancy of Lemma~\ref{lem:rows}. There is a useful reduction in size if the order of operations is respected. Compute all of the tangential correction at degree four. It suffices to keep the normal correction through $X^3$ and the binormal correction through $X^2$, since the volume equation differentiates the normal correction once and the last curl uses two label differentiations. In particular the angular derivative $-aY\partial_X$ can bring a power of $X$ back into range. In the arclength jets of $k,S$, this gives $4091$ terms after collecting, with no use of the lower zero rows.
+
+Put $A=g\chi/(ad)^2$. Work temporarily with $g,\chi$ independent and $a,d$ inverted. For the scaled fourth row
+\[
+ R_4=A^2\sigma^8 F_2
+\]
+use the following jet recurrence. Write $\kappa_j=\sigma^jD^jk/k$ for $j\ge0$ and $\nu_j=\sigma^j D^j S/A$ for $j\ge1$. Use $\kappa_0=1$, $S=w/a$. Then
+\begin{align*}
+ \kappa_{j+1}&=(\partial+jh+C/2)\kappa_j &&(j\ge0),\\
+ \nu_1&=-i(1-\chi)+2d(a^2A^2-ab-w^2),\\
+ \nu_{j+1}&=(\partial+jh-C)\nu_j &&(j\ge1).
+\end{align*}
+These formulas use $\sigma X=C/2$ and the solved derivative in \eqref{eq:unitdrift}. For a monomial with inert coefficient $c$, make the replacement
+\[
+ k^{2m}\prod_{j\ge1}(D^jk/k)^{r_j}(D^j S)^{s_j}
+ \ \longmapsto\
+ A^{10-m-u+\sum s_j}(2ad)^{8-u}
+ \prod_{j\ge1}\kappa_j^{r_j}\nu_j^{s_j},
+ \qquad u=\sum j(r_j+s_j).
+\]
+Here $c$ may contain $S$ and the disc constants. The indicated exponent of $A$ is nonnegative and $u\le8$. These bounds can be checked during the fourth step before using any vanishing equations. In particular $R_4$ is a polynomial over the indicated coefficient ring.
+
+\paragraph{Which terms are needed.}
+Collect once modulo $g^6$ and once modulo $\chi^7$. Both truncations are preserved by $\partial$, since $g'$ and $\chi'$ are multiples of their respective variables. In each list every surviving term is divisible by $g^3\chi^4$. Together the lists prove divisibility of the whole polynomial, since every term omitted from both is a multiple of $g^6\chi^7$. We use the observation
+\begin{equation}\lab{eq:fourthunit}
+ Z^\circ=\frac{(ad)^5}{g^3\chi^4}R_4=0 .
+\end{equation}
+The actual factors $g,\chi$ are nonzero by \eqref{eq:unitnull} and $Z_+Z_-\ne0$. For reproduction, after this division the two lists have $500$ and $673$ terms, of which $339$ coincide. Their union gives $Z^\circ$ modulo $g^3\chi^3$. The number of terms of $\chi$-degrees $0,1,2$ is $57,123,493$, respectively. Only these three coefficients are needed at the nonzero centres. At the common point the other list retains, in particular, the \emph{entire} restriction to $g=0$.
+
+\paragraph{Taking a projection.}
+Use the coordinates of Appendix~\ref{app:unitvar}. Set $y_0=Y,\ y_1=\partial Y$ and let $b(f)$ be the row of the three partial derivatives of $f$ in $u_1,u_2,u_3$, evaluated at $u=0$. Put
+\[
+ M=\begin{pmatrix} b(y_0)\\ b(y_1)\\1\quad0\quad1\end{pmatrix},\qquad \Delta=\det M.
+\]
+For any scalar $f$ write $D_i(f)$ for the determinant obtained by replacing row $i+1$ of $M$ by $b(f)$ for $i=0,1$. Define
+\[
+ \Pi f=\Delta f-D_0(f)y_0-D_1(f)y_1,\qquad
+ Q=\Pi(\partial^2Y),\qquad Z_4=\Pi Z^\circ .
+\]
+The two projected expressions have no constant or linear part in $u$, including in the $A$ direction. To verify this and the coefficients below, substitute the centre plus $(u_1,u_2,u_3)$ and replace $1/g$ in $\chi=a^2Ad^2/g$ by its geometric expansion around the central $g$. Form $Y,\partial Y,\partial^2Y,Z^\circ$, retaining total degree at most two. A derivative of a discarded term cannot lower that degree. For $Q$ only, also retain total degree three on I. For the pure cubic in $Z_4$ set $A=0$ first.
+
+For clarity, here is the substitution for the remaining unknowns at each degree. For a polynomial $P$ in $A,B$ let $\langle P\rangle_m$ denote its homogeneous part of degree $m$. Start with the zero triple $r$. At steps $m=1,2$ add to $r$ the column
+\begin{equation}\lab{eq:twopivots}
+ M^{-1}
+ \begin{pmatrix}
+ -\langle y_0(r,A)\rangle_m\\
+ -\langle y_1(r,A)\rangle_m\\
+ \mathbf1_{m=1}B
+ \end{pmatrix}.
+\end{equation}
+The third entry uses $u_1+u_3=B$ on both curves. Invertibility gives the claimed error bound at each step by subtracting the two Taylor expansions. The projected expressions start in degree two, so only the first step affects their quadratic parts.
+
+On II, with $s=Aad$ and $q=(B/s+ad-w)/p$, the quadratic coefficient of $B^2$ in $Q$ is $-8p^5(p^3+3p^2-9p+4)$. Substitute $B=s(w-ad+pq)$ in the two quadratic parts. Their sum with multipliers
+\[
+ \frac{1}{8s^2p^7},\qquad \frac{3}{16s^2p^6(p+3)}
+\]
+is precisely the right side of \eqref{eq:unitII}. In this sum the three coefficients $P_0,P_1,P_2$ all cancel. On I the same algorithm gives the quadratic parts in \eqref{eq:unitI}, with respective coefficients of $B^3$ equal to $-459g^3,-816g^2$.
+
+\paragraph{A single coefficient at the stationary centre.}
+For this last check on I first form the projections with variable $g$, \emph{then} set $g=-1$. Put $B=-A(ad)^2$ in \eqref{eq:twopivots}. The components of the first correction divided by $s$ are
+\[
+ 2i(4\lambda-K_0)-2ad+2w,\qquad
+ -6i(4\lambda-K_0)+2ad-6w,\qquad
+ -2i(4\lambda-K_0)+ad-2w .
+\]
+After the second correction the coefficient of $A^3$ in $Q$ has only $d$-degrees $3,4,5$. The coefficient of $A^3d^5$ is $3888a^5 w$. An economical way to check just the top term is to set $ad=1/z$, $A=z^2 u$, $B=-u$ after the projection. The coefficient of $u^3$ has degrees $1$ through $3$ in $z$, and its linear term is $3888wz$. This computation requires the two products of the linear and quadratic corrections in the quadratic part and the cube of the linear approximation in the cubic part.
+
+For the actual point $[g]=-1$ the quadratic part in \eqref{eq:unitI} contributes $54s^2(ad)w(g+1)$ modulo $o(s^3)$ since $g+1=O(s)$. In the cubic part the replacements $g=-1$, $B=-s(ad)$ are legitimate modulo the same error. Division by $54s^3w$ and reduction give the claimed quadratic with leading coefficient $72$.

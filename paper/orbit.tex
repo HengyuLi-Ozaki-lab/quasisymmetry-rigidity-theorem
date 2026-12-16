@@ -1,0 +1,216 @@
+\subsection{From all poles to one common pole}\lab{case:0}
+Suppose that $k,W$ have no common pole. Every pole of $k$ is then either \emph{strong} ($X$ has a pole) or \emph{tangent} ($X$ is integral). At a tangent pole distinguish \emph{slow} and \emph{fast} according as $\tau$ is integral or has a pole. These names refer solely to orders in the function field. At a fast pole we shall use $N=[X]/[W]$. To separate the profile parameters from the local data write
+\[
+ d=P_0-bP_2/a,\qquad B_p=2bP_2/a-b\lambda,\qquad L=b\lambda .
+\]
+The symbols $P_j$ are still coefficients of the disc data in Section~\ref{sec:rows}.
+
+\begin{claim}[Local input in the absence of a common pole]\lab{red:rates}
+Strong and tangent poles cannot coexist. The all-strong and all-slow alternatives are excluded. In the remaining case every pole of $k$ is fast, $P_1=0$ and there is one ratio $N\in\{1,2/3,7/16\}$ at all poles. At finite $k$ the functions $P,Y,DU,DY$ are integral. If $DP$ has a pole at finite $k$, then $k$ and $X-W$ have zero residue and $Y$ is a unit. At every pole of $k$,
+\begin{equation}\lab{eq:leadingfast}
+ \begin{gathered}
+ W=w+S_*/k+O(k^{-2}),\quad X=Nw+V_*/k+O(k^{-2}),\quad
+ \tau=t_* k+t_1+O(k^{-1}),\\
+ w^2=-c,\qquad t_*^2=E\ne0,\qquad
+ (N-2)wS_*=2at_*,\qquad d=2N+(8N-2)E .
+ \end{gathered}
+\end{equation}
+The extra conditions for $N=1$ are given below. The other two rates are treated in Appendix~\ref{app:orbit}.
+\end{claim}
+Here $O(k^{-j})$ denotes membership in $k^{-j}\val$. Finite places matter because $(Y^2+a^2)/U$ could have a pole at $k=0$. At a tangent pole the logarithmic derivative of $1/k$ is integral. In a uniformizer $t$ with $1/k=t^m$ one has $Dt=-Xt/m$. Thus $D$ preserves the orders of remainders in the sense $D(t^j\val)\subseteq t^j\val$. This only asserts a bound. The order of a differentiated term can increase.
+
+\paragraph{What must be proved when $N=1$.}
+Put $\kappa=16E$, $\alpha=\kappa a^2$. We need two global relations
+\begin{equation}\lab{eq:energies}
+ P^2-\alpha U-\beta P=\gamma,\qquad DY=-2cU+\eta P+\theta .
+\end{equation}
+The local input in this case includes $(2E-1)(6E+3+B_p)=1$ and a shared real $H_*$ with $wV_*=at_*H_*$. The signs of $w,t_*$ can depend on the place. At each pole we obtain
+\[
+ P=p k+O(1),\qquad p=2wS_*=-4at_*,\qquad p^2=\alpha .
+\]
+The coefficient of $k$ in $DY+2cU$ in \eqref{eq:curve} is $2wV_*-2at_*=\eta p$, where $\eta=(1-H_*)/2$. Thus $DY+2cU-\eta P$ is integral everywhere and equals a real constant $\theta$.
+
+Write $V=DP$ and $D_*=DU-2Y$. At infinity $D_*=2(V_*-S_*)k+O(1)$. If $2+H_*=0$, the leading coefficient vanishes, so $D_*$ is constant and $\eta=3/2$. We treat this case separately. Otherwise put $s=2c/(2+H_*)$, $\ell=-\alpha H_*/2$. We claim that there are real constants $\mu,C$ such that
+\begin{equation}\lab{eq:oneenergy}
+ V-sD_*=\mu,\qquad V^2+c\alpha U-\ell P=C .
+\end{equation}
+
+\begin{proof}[Proof of \eqref{eq:oneenergy}]
+First examine a pole of $k$. Write $W=w+S_*/k+R_2/k^2$, with $R_2$ integral. In the shear equation $DW=-c-W^2+a(\lambda-2\tau)/k^2-a^2/k^4$, multiplication by $k^2$ and cancellation of the term in $k$ give
+\[
+ DR_2=S_*V_*-S_*^2+a(\lambda-2t_1)+O(1/k)
+\]
+where $\tau=t_*k+t_1+O(1/k)$. The coefficient of $R_2$ cancels since $[X]=w$. The derivative of an integral element has zero residue at a tangent pole, so $DR_2=O(1/k)$. From $P=p k+2wR_2+S_*^2+O(1/k)$ it follows that
+\[
+ V=p(wk+V_*)+O(1/k).
+\]
+Now $2s(V_*-S_*)=pw$ and $2p^2wV_*=\ell p$. Thus both expressions in \eqref{eq:oneenergy} are integral at these poles.
+
+The difficulty at finite $k$ is a possible pole of $V$. First form the difference of the second expression and the square of the first,
+\[
+ 2sD_*V-s^2D_*^2+c\alpha U-\ell P.
+\]
+It is integral even at such a pole. Indeed the finite-place input gives $U$ small, $Y$ a unit and $X-W$ small, hence $D_*=2U(X-W)=o(U)$. Here and below $o(f)$ denotes $f\mathfrak m$. Since $DU=2Y+D_*$ is a unit, $D$ on the curve equals $(DU)\partial_U$ in the local Puiseux expansion. With $r=[P]$, write $P-r$ of order $q$ in $U$. A pole of $V$ requires $0<q<1$ and $UV/(P-r)$ has residue $2q[Y]$. In particular $D_*V=o(P-r)$.
+
+The difference is therefore constant. At a proposed pole of $V$ its value is $-\ell r$. Subtract this value, divide by $P-r$ and take residues. This forces $\ell=0$, hence $\eta=1/2$. But the differentiated conic gives
+\[
+ UV=2Y\big((\eta-1)P+\theta\big)-(P-2cU)D_* .
+\]
+Its constant term implies $(\eta-1)r+\theta=0$ and the coefficient at order $q$ then gives $q=\eta-1$, impossible. This proves integrality of $V$ at every finite place. Both expressions in \eqref{eq:oneenergy} are now constant.
+\end{proof}
+
+\begin{lemma}[Completing the energy relation]\lab{lem:completeenergy}
+Under \eqref{eq:oneenergy} the first equation in \eqref{eq:energies} holds with real $\beta,\gamma$.
+\end{lemma}
+\begin{proof}
+Set $G=s-2c=2s(\eta-1)$. Differentiating $Y^2=UP-cU^2-a^2$ and eliminating $DU,DY$ gives
+\begin{equation}\lab{eq:joined}
+ GV+\frac P U(V-\mu)+2c\mu=W(GP+2s\theta).
+\end{equation}
+The energy implies $V$ is integral at finite $k$. At the poles, $V=O(k)$ and $V^2/U=-c\alpha+O(1/k)$. Suppose $G\ne0$. Square \eqref{eq:joined} and retain only terms modulo $\val$. Using $W^2=-c+P/U-a^2/U^2$ and $P^2/U=\alpha+O(1/k)$, the two sides become
+\[
+ G^2V^2-2Gc\alpha P+4Gc\mu V,\qquad
+ -cG^2P^2+G^2\alpha P-4cGs\theta P .
+\]
+It follows that $G(V^2+cP^2)-s(\alpha-4c\theta)P+4c\mu V$ is integral everywhere, hence constant. On the real orbit differentiate to obtain
+\[
+ (2GV+4c\mu)DV=\bigl(s(\alpha-4c\theta)-2GcP\bigr)V .
+\]
+At an extremum of the periodic function $P$ we have $V=0$. If $\mu\ne0$, this equation and $DP=V$ are a regular system there. Uniqueness forces the constant solution locally and analyticity extends it, contrary to the pole of $P$. Therefore $\mu=0$. Divide the constant expression by $G$ and subtract the energy in \eqref{eq:oneenergy}. Division by $c$ gives the required quadratic.
+
+If $G=0$, put $v=[V/k]$ at a pole. Equation~\eqref{eq:joined} gives $pv+2c\mu=2s\theta w$. Both $pv$ and $w$ are purely imaginary since $(pv)^2=-c\alpha^2$ and $w^2=-c$. Hence $\mu=0$. Now $PV=2s\theta Y$, so $D(P^2-2s\theta U+2\theta P)=0$. Dividing this constant expression by $U$ at a pole gives $2s\theta=\alpha$.
+\end{proof}
+
+\paragraph{The constant defect.}
+Suppose $D_*=h$ is constant and $\eta=3/2$. Set $S_h=2U(P+2\theta)+h(2Y+h)$. Using $DU=2Y+h$ and $U\,DP=2Y\,DY-(P-2cU)DU$ gives
+\[
+ D(S_h/k^3)=-6h(Dk)^2/k^3.
+\]
+Integration over a real period gives $h=0$ since $k$ is positive and nonconstant. Thus $X=W$ and $P=r+e k$ with $r=-2\theta$, $e^2=\alpha$ by the leading term. These data violate the original row $R$. Indeed, put $f(k)=(r+e k)k^2-ck^4-a^2$. In the degree-two recurrence use
+\[
+ Y^2=f(k),\qquad Dk=Y/k,\qquad DY=f'(k)/(2k),\qquad S=Y/(ak^2).
+\]
+Upon replacing $Y^2$ by $f(k)$ the result is a Laurent polynomial with
+\begin{equation}\lab{eq:defectlow}
+ [k^j]R=0\quad(j<-2),\qquad [k^{-2}]R=e^2/(4a)\ne0 .
+\end{equation}
+Appendix~\ref{app:orbit} gives the coefficient calculation. This is impossible because $k$ is nonconstant.
+
+\begin{example}[What the energy equations leave open]\lab{ex:trace}
+Let $q=\cos s$ where $s$ now denotes arclength. Set
+\[
+ c=\alpha=1,\quad a^2=27/64,\qquad
+ P=q+5/2,\quad U=(q+3/4)^2+5/16,\quad Y=(q+1)Dq .
+\]
+Then $Y^2=UP-U^2-a^2$, $DY=-2U+2P-9/4$ and $DP=-2(DU-2Y)$. Both $(DP)^2+U-3P/2$ and $(DP)^2+P^2-5P$ are constant. These are genuine periodic scalar data with $U>0$. To exclude such a motion we still need the physical row.
+\end{example}
+
+\paragraph{A real oscillator forced by the two global relations.}
+We give the argument for all three ratios together. The letter $T$ in this calculation denotes an orbit parameter, replacing the scale used in Section~\ref{sec:sectors}.
+\begin{lemma}[Real orbit]\lab{lem:realorbit}
+Suppose $N\kappa\ne0$, $k$ is nonconstant, $DP$ is integral wherever $k$ is integral and
+\begin{equation}\lab{eq:pairN}
+ P^2-\kappa a^2 U-\beta P=\gamma,\qquad DY=-2NcU+\eta P+\theta
+\end{equation}
+with real constants. There are real $T,J$ and a nonconstant real observable $x$ with
+\begin{equation}\lab{eq:orbit}
+ \begin{gathered}
+ v=x^2+2T(x-J),\qquad h=1+2J-(x+2T-1)^2,\\
+ \frac{4b^2}{\kappa}U=v,\qquad \frac{4b^2}{\kappa}Y=x\sigma,\qquad
+ Dx=N\sigma,\quad \sigma^2=ch,\quad D\sigma=Nc(1-2T-x),\\
+ 4ab^3=\kappa^2T(T-1)J^2,\qquad
+ \eta=N(3/2-T),\qquad \beta b/a=\kappa((1-2T)J-T).
+ \end{gathered}
+\end{equation}
+In particular $T(T-1)>0$, $J\ne0$, $1+2J>0$ and $\kappa T<0$.
+\end{lemma}
+\begin{proof}
+Regard $U$ as a quadratic in $P$. The conic then makes $Y^2$ a quartic in $P$. Translate to remove its cubic term by setting
+\[
+ d_0=\frac{\beta b}{\kappa a}+\frac12,\qquad z=\frac{2bP}{\kappa a}-d_0,\qquad
+ y=\frac{4b^2Y}{\kappa},\qquad C_0=d_0-d_0^2-\frac{4b^2\gamma}{\kappa^2a^2}.
+\]
+Thus $4b^2U/\kappa=z^2+z+C_0$, and $y^2=-cF(z)$, $Dy=-2NcG(z)$ with
+\[
+\begin{aligned}
+ F(z)&=(z^2+z+C_0)(z^2-z+C_0-2d_0)+16ab^3/\kappa^2,\\
+ G(z)&=z^2+mz+n,\qquad m=1-\eta/N,\qquad
+ n=C_0-\eta d_0/N-2b\theta/(\kappa aN).
+\end{aligned}
+\]
+Differentiation gives $(F'/4)Dz=NyG$. Hence
+\[
+ -\frac{(Dz)^2}{cN^2}=\frac{FG^2}{(F'/4)^2}.
+\]
+The right side has no pole at any finite $z$. Indeed a finite pole on the $z$-line would lift to a place of the curve with $U$ finite, where $Dz$ is integral by hypothesis. Consequently the fraction equals its polynomial part, which by division is $S(z)=(z+m)^2+2n$.
+
+On a real arc where $Dz\ne0$ we have $S<0$, so $n<0$. The two roots of $S$ are simple. In $FG^2=S(F'/4)^2$ their multiplicities in $F$ must be odd, and all other multiplicities even. Thus $F$ is $S$ times the square of a monic linear polynomial. Its vanishing cubic term forces
+\[
+ F=(z-m)^2 S,\qquad F'/4=(z-m)G.
+\]
+Comparison of linear, quadratic and constant coefficients gives successively
+\[
+ d_0=2mn,\quad C_0=d_0+1/2+n-m^2,\quad
+ 16ab^3/\kappa^2=4(m+1/2)(m-1/2)(n+1/2)^2.
+\]
+Set $x=z-m$, $T=m+1/2$, $J=-n-1/2$ and $\sigma=Dx/N$. Cancelling $G$ in the differentiated identity gives $y=x\sigma$. These substitutions give \eqref{eq:orbit}, including $D\sigma$ by differentiating its square in the field. Since $ab^3>0$, the first two sign conditions follow. The third follows from $n<0$. Finally
+\[
+ v+Th=(1-T)(x+2T)^2.
+\]
+Here $h\ge0$ and $v$ has the sign of $\kappa$ on the real orbit. If $T>1$ then $v<0$, and if $T<0$ then $v>0$.
+\end{proof}
+
+\paragraph{Return to the physical equation.}
+For $N=1$ the finite-place hypothesis on $DP$ in Lemma~\ref{lem:realorbit} follows from \eqref{eq:oneenergy}. Substitute the orbit in $R$ and let $c_j$ denote the coefficient of $x^j$ in $2b\kappa^4 vR$. The small number of independent coefficients is crucial here. Appendix~\ref{app:orbit} gives the recurrence and the two combinations used below. The expression is cubic at most, with
+\[
+ c_3=-2^{20} E^5(B_p+4ET+5E+2T+3).
+\]
+It vanishes identically since $x$ is nonconstant. Inserting the resulting $B_p$ into the centre condition gives
+\[
+ (2E+1)\big((4T-1)E-(2T-1)\big)=0.
+\]
+The coefficient of $bK_0$ is proportional to $v$. Passing to the remainder modulo $v$ removes it. Up to nonzero constant factors the coefficients of that remainder are
+\begin{equation}\lab{eq:quadraticpair}
+\begin{aligned}
+ A={}&64E^2(T-1)(4T-1)J^2-2(T-1)(32ET^2+L^2)\\
+    &+8EJ\{4ET(4T^2-T-2)-4T(2T+1)(T-1)+(4T-3)L\},\\
+ B={}&32ET\{2T(T-1)-E(4T^2-7T+2)\}J\\
+    &+64ET^2(E+T-1)+16ETL+(2T-1)L^2 .
+\end{aligned}
+\end{equation}
+
+\begin{lemma}[Two real quadratics]\lab{lem:tworows}
+Under these signs and the centre condition, $A$ and $B$ cannot both vanish.
+\end{lemma}
+\begin{proof}
+If $(4T-1)E=2T-1$, then $T>1$ would give $E>0$, contrary to $\kappa T<0$. Put $t=-T>0$. The two coefficients of $L^2$ have opposite signs. Subtract the rows and absorb the factors in $E=(2t+1)/(4t+1)$ by putting
+\[
+ y=\frac{4(2t+1)J}{t},\qquad z=\frac{(4t+1)L}{4t}.
+\]
+Collecting powers of $t$ gives
+\[
+ \frac{(4t+1)^2}{4t^2}(A-B)=Q_0+tQ_1+t^2Q_2+256t^3,
+\]
+where
+\[
+\begin{aligned}
+ Q_0&=(y-3z-1)^2+3z^2+10z+15,\\
+ Q_1&=(4z-y+4)^2+4y^2-10y+144,\\
+ Q_2&=4(y-2)^2+368.
+\end{aligned}
+\]
+Both remaining univariate quadratics have positive leading coefficients and negative discriminants. Thus $A-B>0$.
+
+If $E=-1/2$, the sign conditions give $T>1$. Both rows vanish at $(J,L)=(0,4T)$ and their sum is
+\[
+ A+B=(L-4T-(8T-6)J)^2+4(4T-5)J^2.
+\]
+Take the slope $r=(L-4T)/J$ from this point, using $J\ne0$. Write $r=8T-6+2u$. A zero of the sum requires $4T=5-u^2$, hence $|u|<1$. Restricting the second row to this conic gives
+\[
+ 2B/J=(2T-1)(1+2J)r^2+(u-1)^4>0 .
+\]
+This again excludes a common zero.
+\end{proof}
+
+Together with the two other rates in Appendix~\ref{app:orbit}, this forces a common pole, subject to the local inputs.
+\scope{This argument uses the pole classification in Local input~\ref{red:rates}, the finite-place restrictions, the exclusion of mixed, all-strong and all-slow poles, the fast expansions and the additional local conditions preceding \eqref{eq:oneenergy}. It supplies the global obstruction once those restrictions hold. The formal proof of the common-pole conclusion is described in Section~\ref{sec:formal}.}

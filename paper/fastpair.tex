@@ -1,0 +1,114 @@
+\subsection{The seven alternatives}\lab{sec:cover}
+It is useful to make the decisions in their mathematical order. The transcendence degree gives three choices. Only the largest one requires a further division by relative speed. We include the radial possibility in the table to show where Proposition~\ref{prop:radial} has already been used. In dimension three Proposition~\ref{prop:scale} leaves $\eta/T$ either a unit or small, where $T=k^{-2}$. When it is small we shall obtain a planar position and its successive derivatives. The radial bound makes the position finite. The quadratic form is $x^2+s^2$. Its zero set over a complex residue field contains the entire line $(x,s)=(is,s)$, so positivity of a real square cannot be used here.
+
+\begin{center}\small
+\begin{tabularx}{.98\linewidth}{@{}clXc@{}}
+\toprule
+$\mathfrak d$ & Relative speed & Further decision & Case\\\midrule
+1 & & Compare places of the same curve. & \hyperref[case:0]{0}\\
+2 & & Retain one independent residue. & \hyperref[case:1]{1}\\
+3 & $\eta/T$ a unit & Compare the leading motion with its first correction. & \hyperref[case:2]{2}\\
+3 & $\eta/T$ small & A pole of the first coordinate is excluded by the radial bound. & \hyperref[case:3]{3}\\
+ & & The position is finite and $x^2+s^2=0$. & \hyperref[case:4]{4}\\
+ & & The position is non-null and the acceleration vanishes. & \hyperref[case:5]{5}\\
+ & & The position is non-null and the acceleration is nonzero. & \hyperref[case:6]{6}\\\bottomrule
+\end{tabularx}
+\end{center}
+The table classifies a choice of place. Uniqueness of that choice is unnecessary.
+
+\paragraph{From three scalar rows to two vectors.}
+Work at the faster scale $[\eta/T]=0$. Since $[\eta X]=0$ and $\eta DU_*=1$, we have $[\eta DZ]=-2$. Replace $\eta$ by $\mu=-2/DZ$. The ratio $\mu/\eta$ is a unit of residue one. Define
+\[
+ u=\frac{\mu}{aT},\quad x=2aT(X-W),\quad s=Z-a^2T^2,\qquad
+ (x_j,s_j)=(2aT\mu^jD^j X,\ \mu^jD^j Z)\quad(j\ge1).
+\]
+The two small shifts in $x,s$ remove terms that would otherwise contaminate a later linearization. All these symbols are local to this calculation. Write
+\[
+ \begin{array}{c|ccccc}
+ \text{Pair}&R&V&A&J&M\\\hline
+ \text{Index}&0&1&2&3&4\\
+ \text{Coordinates}&(x,s)&(d,p)&(f,q)&(z,r)&(m,n)
+ \end{array}
+\]
+Here $p=-2$ exactly. Write $L=R\cdot V$, $C=V\times R$, $N=R\cdot R$, $B=V\cdot V$, and $H=A\times R$, using the planar determinant. Throughout the fast case $\delta=\mu D$ preserves the valuation ring and its maximal ideal. Assign degree $j$ to entries of the $j$th pair and degree one to $u$. The derivative on an expression of degree $j$ will be $\nabla=\delta-jD\mu$. With this convention the product rule holds across degrees.
+
+The three zero rows in \eqref{eq:poleforms} are now multiplied by $T^2\mu^2/4,T^2\mu^3/(4a),T\mu^4/(8a^2)$ and called $P_*,H_*,G_*$. Their terms independent of $u$ are
+\begin{equation}\lab{eq:planeparts}
+ P^{(0)}=R\cdot A+B,\qquad
+ H^{(0)}=J\times R+A\times V,\qquad
+ G^{(0)}=V\cdot J+A\cdot A .
+\end{equation}
+Appendix~\ref{app:plane} derives these parts and their first two corrections.
+
+\paragraph{When the first coordinate has a pole.}
+In this case divide the position by $2aTX$ and choose a new scale for derivatives. This is case 3, treated in Section~\ref{case:3}. The advantage of treating it separately is that we only need a bound on polynomial degrees at infinity. We shall never differentiate a residue at the new scale.
+
+\paragraph{When the position is finite.}
+All pairs are integral by Lemma~\ref{lem:log}, and $x$ is a unit since $TX$ is a unit. Temporarily use the same letters for residues and write $\ell=[D\mu]$. For example
+\[
+ \dot R=V,\qquad \dot V=A+\ell V,\qquad
+ \dot A=J+2\ell A,\qquad \dot J=M+3\ell J,\qquad q=-\ell p .
+\]
+In addition to \eqref{eq:planeparts} we have $R\cdot J+3V\cdot A=0$ from $\nabla P_*$. If $N=0$, $x=is$ for a complex constant $i$ with $i^2=-1$. Differentiation gives $d=ip,f=iq,z=ir$. This is case 4.
+
+\begin{lemma}[Motion at a non-null position]\lab{lem:motions}
+For $N\ne0$ the acceleration is parallel to $R$. The two possibilities are
+\[
+ \begin{array}{ll}
+ A=J=M=0,\quad d=ip,\quad \ell=0,\quad i^2=-1,&\text{or}\\[2pt]
+ L=0,\quad A=\alpha R,\quad J=\alpha V,\quad M=\alpha^2R,\quad
+ \alpha=-p^2/x^2.&
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+Put $U=V\cdot A$. Resolve $V,A,J$ along $R$ and its perpendicular. The four equations give
+\[
+ NB=L^2+C^2,\quad NU=CH-LB,\quad 4LU=H^2,\quad
+ (NH-2LC)^2=-4L^4 .
+\]
+Indeed $N(A\times V)=HL+BC$ gives $C(A\times V)=LU+B^2$. In $NG^{(0)}$ the terms are therefore $-3LU-(LU+B^2)+H^2+B^2$, giving the third identity, and the fourth follows from the first three.
+
+If $H\ne0$, then $L\ne0$ and $i=(NH-2LC)/(2L^2)$ is a complex square root of $-1$. With $Z_1=x+is$, $T_1=-iC/(2L)$ we have
+\[
+ Z_1\ne0,\qquad \dot Z_1/Z_1=\dot T_1=-iH/(2L)\ne0 .
+\]
+Indeed $\dot L=\ell L$, $\dot C=H+\ell C$, and $(d+ip)(x-is)=L-iC$. Since $\dot w=0$, $T_1$ is transcendental over $\C(w)$. The residue field is finite over $\C(w,T_1)$. Dividing the derivation by $\dot T_1$ and taking the norm of $Z_1$ would give a rational function of $T_1$ with nonzero constant logarithmic derivative. A rational logarithmic derivative tends to zero at infinity. Thus $H=0$.
+
+Write $A=\alpha R$. Now $\alpha L^2=0$. If $\alpha=0$, then $B=0$ and $q=0$, and differentiation gives the first alternative. Otherwise $d=-sp/x$ and $\alpha=-B/N=-p^2/x^2$. Also $\ell=-q/p=-d/x$ and $\dot\alpha=2\ell\alpha$. Differentiating $A=\alpha R$ and then $J=\alpha V$ proves the second alternative.
+\end{proof}
+
+\subsection{One identity excludes both non-null motions}
+For the full, unreduced rows form
+\begin{align}
+ \mathcal B={}&N\nabla G_*-L\nabla^2P_*-C\nabla H_*
+    -3(R\cdot J+V\cdot A)P_* \nonumber\\
+ &{}-3H H_*+6L G_*+B\nabla P_* .\lab{eq:planarB}
+\end{align}
+Its term of degree zero in $u$ vanishes identically. One can find this combination by first cancelling the terms in $M$ using the two directions through $R$, and then collecting coefficients of $J,A$. Appendix~\ref{app:plane} gives the product calculation. The quotient $\mathcal B/u$ is therefore a regular expression at this place. It is zero on the motion because $u$ is nonzero in the field.
+
+\paragraph{Case 6. Nonzero acceleration.}\lab{case:6}
+In the second alternative of Lemma~\ref{lem:motions} the coefficient of $u$ in \eqref{eq:planarB}, evaluated at $T=0$, is
+\[
+ [\mathcal B/u]=\frac{p^4(x^2+s^2)^2}{2x^3}.
+\]
+This is nonzero. The formula is obtained by the seven products in Appendix~\ref{app:plane}, using only the first correction of the three rows. Thus the leading motion cannot be lifted.
+
+\paragraph{Case 5. Zero acceleration.}\lab{case:5}
+We need one more order here. Return to field elements and fix the root $i$ from the first alternative of Lemma~\ref{lem:motions}. Let $\mathfrak d$ be the ideal of $\val$ generated by
+\[
+ v=d-ip,\quad f,q,z,r,m,n,\quad u .
+\]
+It is nonzero since $u\ne0$ and is contained in the maximal ideal $\mathfrak m$. We compute modulo $\mathfrak m\mathfrak d$. Products of two deviations disappear. Both ideals and their product are preserved by $\delta$ since every nonzero generator has integral logarithmic derivative. This is why a linearized equation here can itself be differentiated.
+
+The six rows $P_*,\nabla P_*,H_*,\nabla H_*,G_*,\nabla G_*$ have a minor $8p^4(x-is)^2$ in columns $f,m,n,r,v,z$. It is a unit. The resulting solution modulo $\mathfrak m\mathfrak d$ is
+\begin{align*}
+ f&\equiv iq+up(5ix-s)/2,&m&\equiv n\equiv0,\\
+ r&\equiv-7iup^2/2,&z&\equiv up^2/2,\\
+ v&\equiv u(-3x^2+5ixs-2s^2)/4+q(-x+is)/(2p).
+\end{align*}
+The additional equation $\mathcal B/u=0$ gives
+\[
+ 16q\equiv-up(27x+26is).
+\]
+The underlying coefficient identity at zero deviation is exact in $T$ (Appendix~\ref{app:plane}). This matters because $T/u$ need not be integral. Since $\ell=0$, $\delta u\equiv0$, $\delta q\equiv r$ and the reductions of $\delta x,\delta s$ are $ip,p$. Differentiating the last equation gives $16r\equiv-53iup^2$, whereas the first system gives $16r\equiv-56iup^2$. Hence $u\equiv0$, then $q\equiv0$, and every generator belongs to $\mathfrak m\mathfrak d$. A nonzero generator of smallest order cannot do so. This contradiction excludes the first alternative.

@@ -1,0 +1,123 @@
+LEAN_PATH [PROJECT]/lean/integration/ReviewFinal/clean/build:[PROJECT]/lean/.lake/packages/aesop/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/batteries/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/importGraph/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/mathlib/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/plausible/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/Qq/.lake/build/lib/lean
+$ [TOOLCHAIN]/lean-4.19.0-darwin_aarch64/bin/lean --version
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+ exit 0
+sha256 e59a9390ae7c0ab33f5d3025f7eb7378eb9cb372b0413048a766a8af6b4e1267
+$ [TOOLCHAIN]/lean-4.19.0-darwin_aarch64/bin/lean -j1 -s 262144 [REPOSITORY]/companion/lean/Published.lean
+@QSR.Target.killing_output_axis_is_circle : ∀ {Ω : Set QSR.LocalJet.V} {B u U : QSR.Target.Field}
+  {p ψ χ : QSR.Target.Scalar},
+  QSR.Target.Domain Ω →
+    QSR.Target.Equilibrium Ω B p →
+      QSR.Target.StrongQS Ω B p ψ u →
+        QSR.Target.StrongQS Ω B p χ U →
+          QSR.Target.Killing Ω U →
+            ∃ a c r,
+              a ≠ 0 ∧
+                0 < r ∧
+                  ∀ (y : QSR.LocalJet.V),
+                    y ∈ closure Ω ∧ QSR.LocalJet.grad ψ y = 0 ↔ a ⬝ᵥ (y - c) = 0 ∧ (y - c) ⬝ᵥ (y - c) = r
+'QSR.Target.killing_output_axis_is_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.DC.Rate.circular_output : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {p ψ : QSR.Target.Scalar}
+  {a o : QSR.LocalJet.V},
+  QSR.Target.Domain Ω →
+    QSR.Target.Equilibrium Ω B p →
+      QSR.Target.StrongQS Ω B p ψ u → QSR.Integration.Centered Ω ψ a o → QSR.Target.ClosedRotationOutput Ω B p ψ a o
+'QSR.DC.Rate.circular_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.output_iff_round : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {p ψ : QSR.Target.Scalar},
+  QSR.Target.Domain Ω →
+    QSR.Target.Equilibrium Ω B p →
+      QSR.Target.StrongQS Ω B p ψ u →
+        ((∃ χ U, QSR.Target.StrongQS Ω B p χ U ∧ QSR.Target.Killing Ω U) ↔ QSR.AxisData.Round Ω ψ)
+'QSR.Integration.output_iff_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.nonround_six : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {p Ψ : QSR.Target.Scalar},
+  QSR.Target.Domain Ω →
+    QSR.Target.Equilibrium Ω B p →
+      QSR.Target.StrongQS Ω B p Ψ u →
+        ¬QSR.AxisData.Round Ω Ψ →
+          ∃ m r,
+            QSR.Integration.Ready u m ∧
+              m.Sections u p r ∧
+                m.CorrectRows r ∧
+                  (((∃ s, QSR.Integration.Pivot.Ordinary m s) ∧
+                      ∀ (K : Set ℝ), IsCompact K → {s | s ∈ K ∧ ¬QSR.Integration.Pivot.Ordinary m s}.Finite) ∨
+                    QSR.Integration.Pivot.PinneyCase m)
+'QSR.Integration.nonround_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.Ord.Lead.nonround_free : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {p Ψ : QSR.Target.Scalar},
+  QSR.Target.Domain Ω →
+    QSR.Target.Equilibrium Ω B p →
+      QSR.Target.StrongQS Ω B p Ψ u →
+        ¬QSR.AxisData.Round Ω Ψ →
+          ∃ m r,
+            QSR.Integration.Ready u m ∧
+              m.Sections u p r ∧
+                m.CorrectRows r ∧
+                  let A := QSR.Integration.Ord.Lead.system m.a m.b m.lam r;
+                  QSR.Integration.Ord.Identification m r A ∧
+                    (∀ (s : ℝ),
+                        A.rowR (QSR.Integration.Ord.jet m s) = 0 ∧
+                          A.rowH (QSR.Integration.Ord.jet m s) (QSR.Integration.Ord.top m s) = 0) ∧
+                      QSR.Integration.Ord.Orbit m A ∧
+                        (QSR.Integration.Ord.FreeArc (QSR.Integration.Pivot.k m) ∨
+                          QSR.Integration.Ord.FreeArc (QSR.Integration.Ord.S m))
+'QSR.Integration.Ord.Lead.nonround_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.Ord.nonround_seven : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {p Ψ : QSR.Target.Scalar},
+  QSR.Target.Domain Ω →
+    QSR.Target.Equilibrium Ω B p →
+      QSR.Target.StrongQS Ω B p Ψ u →
+        ¬QSR.AxisData.Round Ω Ψ →
+          ∃ m r,
+            ∃ (h : QSR.Integration.Ready u m),
+              m.Sections u p r ∧
+                m.CorrectRows r ∧
+                  let A := QSR.Integration.Ord.Lead.system m.a m.b m.lam r;
+                  QSR.Integration.Ord.Identification m r A ∧
+                    (∀ (s : ℝ),
+                        A.rowR (QSR.Integration.Ord.jet m s) = 0 ∧
+                          A.rowH (QSR.Integration.Ord.jet m s) (QSR.Integration.Ord.top m s) = 0) ∧
+                      ∃! P, QSR.Integration.Ord.Seven h A P
+'QSR.Integration.Ord.nonround_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.nonround_iff_measured : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {p Ψ : QSR.Target.Scalar},
+  QSR.Target.Domain Ω →
+    QSR.Target.Equilibrium Ω B p →
+      QSR.Target.StrongQS Ω B p Ψ u → (¬QSR.AxisData.Round Ω Ψ ↔ QSR.Integration.MarkedFailure Ω B p Ψ u)
+'QSR.Integration.nonround_iff_measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.counterexample_iff_field : ¬QSR.Target.ConjectureA ↔
+  ∃ Ω B p ψ u,
+    QSR.Target.Domain Ω ∧
+      QSR.Target.Equilibrium Ω B p ∧ QSR.Target.StrongQS Ω B p ψ u ∧ QSR.Integration.FieldFailure Ω B p ψ u
+'QSR.Integration.counterexample_iff_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.field_iff_general66 : ∀ {Ω : Set QSR.LocalJet.V} {B u : QSR.Target.Field} {p Ψ : QSR.Target.Scalar},
+  QSR.Integration.FieldFailure Ω B p Ψ u ↔ QSR.Integration.CenterFailure66 Ω B p Ψ u
+'QSR.Integration.field_iff_general66' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.conjectureA_iff_exclusions80 : QSR.Target.ConjectureA ↔ QSR.Integration.Exclusions80
+'QSR.Integration.conjectureA_iff_exclusions80' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.not_rotating81 : ¬QSR.Integration.Witness80 6
+'QSR.Integration.not_rotating81' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.not_line82 : ¬QSR.Integration.Witness80 5
+'QSR.Integration.not_line82' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.not_radial93 : ¬QSR.Integration.Witness80 3
+'QSR.Integration.not_radial93' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.no_four158 : ¬QSR.Integration.Witness80 4
+'QSR.Integration.no_four158' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.witness170 : ¬QSR.Integration.Witness80 2
+'QSR.Integration.witness170' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.witness172 : ¬QSR.Integration.Witness80 1
+'QSR.Integration.witness172' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.witness192 : QSR.Integration.Witness80 0 →
+  ∃ Ω B p ψ u m r,
+    ∃ (h : QSR.Integration.Ready u m), QSR.Integration.Data179 h p r ∧ r.p₂ 1 = 0 ∧ QSR.Integration.Bundle191 h r
+'QSR.Integration.witness192' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.witness196 : QSR.Integration.Witness80 0 →
+  ∃ Ω B p ψ u m r,
+    ∃ (h : QSR.Integration.Ready u m), QSR.Integration.Data179 h p r ∧ r.p₂ 1 = 0 ∧ QSR.Integration.Local196 m r
+'QSR.Integration.witness196' depends on axioms: [propext, Classical.choice, Quot.sound]
+@QSR.Integration.reject196 : ∀ {Ω : Set QSR.LocalJet.V} {B : QSR.Target.Field} {ψ : QSR.Target.Scalar}
+  {m : QSR.Integration.Mark Ω B ψ} {r : QSR.Integration.Remaining}, QSR.Integration.Local196 m r → False
+'QSR.Integration.reject196' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.witness197 : ¬QSR.Integration.Witness80 0
+'QSR.Integration.witness197' depends on axioms: [propext, Classical.choice, Quot.sound]
+QSR.Integration.conjectureA : QSR.Target.ConjectureA
+'QSR.Integration.conjectureA' depends on axioms: [propext, Classical.choice, Quot.sound]
+ exit 0
+PASS all 21 printed types match the reference text
+PASS published 21 axiom reports

@@ -1,0 +1,46 @@
+\section{Three continuation estimates}\lab{sec:estimates}
+
+\begin{lemma}[A point of infinite order vanishing]\lab{lem:point}
+Suppose a smooth vector $U$ satisfies \eqref{eq:product} near $0$, with $A$ smooth symmetric, $A(0)=\mathrm{Id}$, and all derivatives of $U$ zero at $0$. Then $U$ vanishes in a neighbourhood of $0$.
+\end{lemma}
+\begin{proof}
+We use the scalar \emph{estimate} of Colombini and Koch \cite[Prop.~5.3, (19)]{CK} so as to treat the coupling explicitly. With $P=(A:D^2)\Delta$, $r=|x|$ and $H$ evaluated at $-\log r$, it gives, after a fixed dilation and for compactly supported punctured tests,
+\[
+ \sum_{j=0}^4 t^{2-j}\norm{(1+H'')r^{j-4}e^H D^j f}_2
+ \le C\norm{e^H P f}_2 .
+\]
+The two real elliptic factors agree at the centre. The dilation $x=\ell z$ makes their deviations and first scaled derivatives on dyadic annuli $O(\ell 2^{-k})$ for $|z|\asymp2^{-k}$. Use one weight for all components and sum. The term $j=3$ has a factor $t^{-1}$. To absorb it, the weight construction in \cite[\S5]{CK} allows $1+H''$ to dominate a prescribed large multiple of $t\ell K_3 2^{-k}$ on these annuli, where $K_3$ bounds all original cubic derivative coefficients. Indeed these numbers divided by $t$ have arbitrarily small sum on a sufficiently far tail. Fix the principal estimate first and then restrict to that tail, keeping $c t\le H'\le C t$. At order two the required smallness follows from $\ell^2 K_2 r^2$, in scaled radius, and the lower orders gain powers of $t$.
+
+Apply the estimate to an outer cutoff of $U$ times a cutoff removing $r<\rho$. For each fixed $t$, derivatives of the inner cutoff cost at most $O(\rho^{-4})$ and the weight at most $O_t(\rho^{-Ct})$. Flatness makes every such error tend to zero as $\rho\downarrow0$. If the outer cutoff starts changing at $r_2$, the logarithmic weight gain at $r_1<r_2$ is at least $ct\log(r_2/r_1)$. Now let $t$ increase to conclude. This order of the two limits is essential.
+\end{proof}
+
+\subsection{A regular hypersurface}
+For smooth positive definite $A$ and noncritical $S$ take $\phi=e^{-L S}$ locally with $L$ large and fixed. Use $\norm f_t=\norm{e^{t\phi}f}_2$. We show for compactly supported tests
+\begin{equation}\lab{eq:e2}
+ E_2(f):=\sum_{j=0}^2 t^{3/2-j}\norm{D^jf}_t
+ \lesssim\norm{A:D^2 f}_t .
+\end{equation}
+Write $D_A=\Div(A\nabla)$, $w=e^{t\phi}f$, $V=A\nabla\phi$, $b=\nabla\phi\cdot V$, $c=\Div V$. The conjugate of $D_A$ gives $P=D_Aw+t^2bw$ and $Q=-t(2V\cdot\nabla w+cw)$. Integration by parts gives
+\begin{align*}
+ 2\pair{P}{Q}&=t\int \bigl[4(A\nabla w)\cdot (DV)^t\nabla w
+ -2(V\cdot\nabla A)(\nabla w,\nabla w)\bigr]\\
+ &\quad +2t^3\int (V\cdot\nabla b)w^2-t\int D_A(c)w^2 .
+\end{align*}
+Here the superscript on $DV$ means transpose. With $W=A\nabla S$ and $d=\nabla S\cdot W$,
+$V\cdot\nabla b=\phi^3(2L^4d^2-L^3 W\cdot\nabla d)$.
+Subtract the value of $S$ at the centre and work where $\phi$ lies between $1/2$ and $2$. The gradient term of order $L^2$ is nonnegative and the remaining negative part bounded by $c_1 L|\nabla w|^2$. Use
+$\norm P_2^2\ge-2tM\pair{P}{w}-t^2M^2\norm w_2^2$ with $M=c_2L$. First choose $c_2$ large enough to dominate this negative part, then $L$ to absorb $2Mb$ into the fourth power term, then $t$ large. The resulting estimate controls $t^{3/2}w$ and $t^{1/2}\nabla w$ in norm. The difference between divergence and nondivergence form costs only first derivatives. For the last term of \eqref{eq:e2}, freeze $A$ at the centre. Fourier transformation bounds $\norm{D^2w}_2$ by a constant times $\norm{A(0):D^2w}_2$. Shrink the patch to absorb the difference, then commute the weight back, using the two bounds already obtained. A finite partition gives the same estimate on compact patches of a level, since first-order commutators are absorbed.
+
+For a product apply \eqref{eq:e2} with $A$ to $\Delta f$, and with the identity to $f$ and each first derivative of $f$. This yields
+\[
+ \sum_{j=0}^3 t^{3-j}\norm{D^j f}_t\lesssim\norm{(A:D^2)\Delta f}_t .
+\]
+To absorb coupled third derivatives first dilate the neighbourhood by $\ell$ using $S_\ell(z)=(S(x_0+\ell z)-S(x_0))/\ell$. The estimates are uniform for small $\ell$ by the bounds just proved, while the scaled third-order coefficients are $O(\ell)$. Choose $S$ to be the signed defining function plus a small positive multiple of squared distance. The cutoff argument in Section~\ref{sec:front} gives two-sided vanishing from one-sided vanishing.
+
+\subsection{A first-order estimate without differentiating the data}
+For compactly supported vector fields on the band, with $\phi=e^{-Lr}$,
+\begin{equation}\lab{eq:dc}
+ \sqrt t\norm f_t+t^{-1/2}\norm{Df}_t
+ \lesssim\norm{(\Div f,\curl f)}_t .
+\end{equation}
+Put $w=e^{t\phi}f$, $F=e^{t\phi}(\Div f,\curl f)$. The unweighted div--curl identity gives $\norm{Dw}_2\le\norm F_2+ct\norm w_2$. Smooth $w$ by convolution $J$ at radius $\eps/t$ with a fixed rescaled smooth compact probability kernel. Thus $\norm{w-Jw}_2\le(\eps/t)\norm{Dw}_2$. For smooth coefficients $a$, the kernel difference $a(x)-a(y)$ gives $\norm{[a,J]w}_2\lesssim(\eps/t)\norm w_2$ and $\norm{[a,J]\partial_j w}_2\lesssim\norm w_2$ by integration by parts. Commuting the conjugated Laplacian through $J$ therefore costs $O_\eps(t)\norm w_2$. The conjugated Laplacian applied to $w$ consists of first derivatives of $F$ and $O(t)F$ by the div--curl formula. After convolution its norm is at most $c_\eps t\norm F_2$. Apply the scalar estimate to $e^{-t\phi}Jw$ to obtain $\sqrt t\norm{Jw}_2\lesssim_\eps\norm F_2+\norm w_2$. Choose $\eps$ small to recover $w$ and take $t$ large. The unweighted identity then gives the derivative term of \eqref{eq:dc}.

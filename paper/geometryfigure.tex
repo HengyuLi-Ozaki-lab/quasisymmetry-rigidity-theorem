@@ -1,0 +1,40 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,line cap=round,line join=round]
+\definecolor{axisred}{RGB}{154,58,17}
+\begin{scope}[scale=1.7]
+ \node[font=\small\bfseries,text=ink] at (0,1.51) {Equatorial plane \(\boldsymbol{Z=0}\)};
+ \fill[sea!7,even odd rule] (0,0) circle[radius=1.224745] (0,0) circle[radius=.707107];
+ \foreach \r in {0.707107,1.224745} \draw[ink,thick] (0,0) circle[radius=\r];
+ \foreach \r in {0.866025,1.118034} \draw[sea,semithick,dashed] (0,0) circle[radius=\r];
+ \draw[axisred,very thick] (0,0) circle[radius=1];
+ \draw[ink!60,densely dotted] (0,0)--(1.36,0);
+ \fill[ink] (0,0) circle[radius=.036];
+ \node[align=center,text=ink] at (0,-.27) {rotation line\\[-1pt]$\ell$};
+ \node[axisred] (ga) at (-1.43,.55) {$\Gamma$};
+ \draw[axisred] (ga.east)--(151:1);
+ \fill[axisred] (1,0) circle[radius=.04];
+ \draw[axisred,-{Stealth[length=2.2mm]},very thick] (1,0)--(1,.57) node[right=4pt,fill=white,inner sep=1pt] {$K$};
+ \node[ink] at (1.49,0) {$R$};
+\end{scope}
+\draw[ink!18] (3.12,-2.18)--(3.12,2.38);
+\begin{scope}[shift={(6.7cm,0)},scale=7.75]
+ \node[font=\small\bfseries,text=ink] at (0,.3312) {Meridional half-plane \(\boldsymbol{\varphi=0}\)};
+ \path[draw=ink,fill=sea!7,thick] plot[smooth cycle, samples=101,domain=0:360]
+     ({sqrt(1+0.5*cos(\x))-1},{0.25*sin(\x)});
+ \draw[sea,semithick,dashed] plot[smooth cycle, samples=101,domain=0:360]
+     ({sqrt(1+0.25*cos(\x))-1},{0.125*sin(\x)});
+ \draw[ink!60,densely dotted] (-.328,0)--(.278,0);
+ \draw[ink!60,densely dotted] (0,-.27)--(0,.274);
+ \fill[axisred] (0,0) circle[radius=.009];
+ \node[text=axisred,below=1pt] at (0,0) {$\Gamma$};
+ \draw[ink] ({sqrt(1+.5*cos(55))-1},{.25*sin(55)})--(.205,.255) node[right] {wall};
+ \draw[sea] ({sqrt(1+.25*cos(-36))-1},{.125*sin(-36)})--(.185,-.15) node[below right=-1pt] {$\psi=\tfrac1{64}$};
+ \node[ink] at (.307,0) {$R$};
+ \node[ink] at (-.317,.264) {$Z$};
+ \draw[ink,->] (-.317,.155)--(-.317,.23);
+\end{scope}
+\end{tikzpicture}
+\caption{Two sections of the equilibrium in Example~\ref{ex:control}. The magnetic axis $\Gamma$ is a circle of radius one. The line $\ell$ about which it rotates meets the left plane at the centre of the hole. A single magnetic surface cuts that plane in two dashed circles and the right half-plane in one dashed oval. A change of flux label leaves these curves fixed.}
+\lab{fig:levels}
+\end{figure}

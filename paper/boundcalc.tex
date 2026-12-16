@@ -1,0 +1,126 @@
+\section{The observation for bounded torsion}\lab{app:bounded}
+
+We prove Lemma~\ref{lem:bounded} from \eqref{eq:smallhead}. All computations use the position recurrence in Appendix~\ref{app:weights}. In particular the parameters in this appendix are constant around the axis. We keep $W,\tau,f$ as variables until the leading equations have been solved.
+
+\subsection{Determining the profile and the leading torsion}
+Use $m_i$ for the coefficient of $X^{2-i}Y^i$ in $M_2$ on the disc and $p_i$ for the coefficient of $X^{3-i}Y^i$ in $I_3-M_3$. Put $n_2=P''(0)+C'(0)^2+C''(0)$. Below, $X$ again denotes $Dk/k$. To reproduce the calculation, use
+\[
+ Dk=kX,\quad D\xi=-2X\xi,\quad DW=Z-c-W^2,\quad
+ Z=a\xi(\lambda-2\tau-a\xi),\quad D\tau=f .
+\]
+Treat further derivatives of $X,\tau$ as independent symbols. In \eqref{eq:poleforms}, replace $k^{2i}$ by $\xi^{-i}$. Each factor $D^j Z$ contributes at least one power of $\xi$, so a monomial with more than $i+1$ such factors can be discarded for all the calculations below. The lowest possible power after collection is $-1$. Here are the numbers of terms before inserting any profile relations.
+\[
+ \begin{array}{c|rrr}
+    &\xi^{-1}&1&\xi\\\hline
+ \mathcal P&11&37&20\\
+ \mathcal H&50&81&58\\
+ \mathcal G&62&231&286
+ \end{array}
+\]
+All jets used in these coefficients are integral by Lemma~\ref{lem:log}. Evaluate the $\xi^{-1}$ terms at $X=w$, $DX=-c-w^2$. The coefficients of $1,w,w^2$ in the first row determine
+\[
+ P_0=c\lambda/(2a),\quad P_1=0,\quad P_2=a\lambda/2-2a^2/c.
+\]
+For instance the matrix is the negative of the matrix in Appendix~\ref{app:two}, with determinant $72a^3c^3$. Put $d=a(m_0-2)+cm_2/a$. The coefficients of $1,w^2,w^3$ in the last row determine
+\[
+ K_0=\lambda+2d/c,\quad p_1=3m_1+cp_3/a^2,\quad
+ p_0=-c\lambda/(2a)+19/3+2m_0+c(p_2-4m_2)/a^2 .
+\]
+Here the columns for $K_0,p_0,p_1$ are given by the matrix
+$12a^3\left(\begin{smallmatrix}c^2&ac&0\\-c&-3a&0\\0&0&1\end{smallmatrix}\right)$.
+Both solutions can be checked by inserting them in the full leading coefficients. Collecting the middle row divided by $4a^3$ gives, for $\phi=[f]$,
+\[
+ D\phi=w\phi+\sigma(w^2+c),\qquad
+ \sigma=\frac{4cp_2-ac\lambda-16cm_2-ad+28a^2}{2ac}.
+\]
+
+\paragraph{An algebraic primitive test.}
+Take $s^2=w^2+c$. Since $Dw=-s^2$, the last equation gives
+\[
+ \frac{d}{dw}(s\phi)=-\sigma s .
+\]
+The residue field is finite over $\C(w)$. If $\sigma\ne0$, an algebraic primitive of $s$ would therefore exist. Taking the trace divided by the extension degree down to $\C(w,s)$ gives a primitive in that field, since the extended derivation commutes with conjugation by separability. At the point at infinity with $s/w\to1$, we have $s=w+c/(2w)+O(w^{-3})$. The derivative of a Laurent series in $1/w$ cannot have a $w^{-1}$ term. This proves $\sigma=0$, and so $s\phi$ is a constant. Constants in an algebraic extension of $\C(w)$ are in $\C$, by differentiating the monic minimal polynomial of a constant.
+
+\subsection{The product identity and matching}
+Normalize the three vanishing rows by
+\[
+ \mathcal R=\mathcal P/(4a^2),\qquad \mathcal S=\mathcal H/(4a^3),\qquad
+ \mathcal J=\frac{\mathcal G/(4a^3)-(6a-(c-2W^2)\lambda)\mathcal R}{2a}.
+\]
+Write the subscripts $-1,0,1$ for coefficients in $\xi$. The leading two outer rows are
+\[
+ \mathcal R_{-1}=DX+3WX+c-2W^2,\qquad
+ \mathcal J_{-1}=(X-W)(3(X-W)-W).
+\]
+The second factor in $\mathcal J_{-1}$ is a unit, so $y=(X-W)/\xi$ is integral. Let
+\[
+ x_0=W,\qquad x_{j+1}=-(c+W^2)\frac{dx_j}{dW}.
+\]
+Every $D^jX-x_j$ is $O(\xi)$, by differentiating and using $DW+c+W^2=\xi W_1$. Here and below $O(\xi)$ means divisibility by $\xi$ in the valuation ring. On setting $D^jX=x_j$ we have $\mathcal S_{-1}=Df-Wf$, so $h=(Df-Wf)/\xi$ is integral too.
+
+It is convenient to absorb one constant by setting
+\[
+ 2cn=c^2 n_2+2c^2\lambda^2-5cd\lambda-2ca\lambda+6da .
+\]
+With $D^j X=x_j$ and $Df=Wf$, the two constant coefficients $\mathcal R_0,\mathcal J_0$ become
+\begin{align*}
+ R&=c\tau^2+6Wf\tau-c\lambda\tau+4f^2-3\lambda Wf+a\lambda-ad/c,\\
+ J&=(2c-W^2)\tau^2-8Wf\tau+(2d-4c\lambda)\tau+(12c\lambda-7d)Wf/c+n .
+\end{align*}
+Thus the following errors are integral,
+\begin{equation}\lab{eq:readings}
+ E_R=-(\mathcal R_{-1}/\xi+R)/\xi,\qquad
+ E_J=-(\mathcal J_{-1}/\xi+J)/\xi .
+\end{equation}
+Indeed the differences $\mathcal R_0-R,\mathcal J_0-J$ are $O(\xi)$, and the remaining powers start at $\xi$. The two identities can now be written exactly as
+\begin{align*}
+ Dy&=-Wy-a(\lambda-2\tau)-R+\xi(2y^2+a^2-E_R),\\
+ Wy-J&=\xi g,\qquad g=3y^2+E_J .
+\end{align*}
+
+\paragraph{Where the observation comes from.}
+Let $D_0$ act on $(W,\tau,f)$ at rates $(-c-W^2,f,Wf)$. Eliminating $y$ by differentiating $Wy-J$ suggests the combination
+\begin{equation}\lab{eq:bobs}
+ c\{WD_0J+(2z+c)J+z(a(\lambda-2\tau)+R)\}=b_0 A .
+\end{equation}
+For a direct verification insert $\tau=(U-v)/c$ and $f=v/W$ after differentiation. The coefficients of $v^2,v,1$ are $18z-6c,zL(U),zB_0(U)+C_0(U)$. In particular this calculation requires no limiting assumptions on $U$. Differentiate $Wy-J=\xi g$ with $D$, use the formula for $Dy$, and substitute $D J=D_0J+\xi(W_1J_W+hJ_f)$. This gives
+\begin{equation}\lab{eq:eobs}
+ \frac{b_0A}{c\xi}=-cg-WDg+WW_1(y-J_W)+z(2y^2+a^2-E_R)
+                      -WhJ_f+2W(X-W)g .
+\end{equation}
+All terms are integral. In particular $[b_0 A]=0$.
+
+Now $D[U]=0$ since $D\phi=w\phi$, so $[U]\in\C$. If $s\phi$ were a nonzero constant, $[v]=w\phi$ would have a pole at $s=0$ on $s^2=w^2+c$. The quadratic term $(18z-6c)[v]^2$ would have strictly larger pole order than either remaining term, because $18(-c)-6c\ne0$. This contradicts $[b_0A]=0$. Hence $\phi=0$, $[\tau]=[U]/c=\theta\in\C$ and $zB_0(c\theta)+C_0(c\theta)=0$. Transcendence gives both coefficients zero. These are precisely \eqref{eq:match} after substitution. In particular $A$ is small, and $[Wy]=[J]$ gives $[y]=-\theta^2 w$.
+
+\subsection{Extracting just the necessary coefficients}
+To justify \eqref{eq:initialobs} we need one more order. Write $\ell_j=[(D^j X-x_j)/\xi]$. Differentiating gives
+\[
+ \ell_0=-\theta^2w,\qquad
+ \ell_{j+1}=-(c+w^2)\ell_j'-2w\ell_j+a(\lambda-2\theta)x_j'(w),
+\]
+where primes denote ordinary derivatives with respect to $w$. For a polynomial $Q$ in the jets, let $\langle Q\rangle$ evaluate $W=w,D^jX=x_j(w),\tau=\theta$ and all positive derivatives of $\tau$ at zero. For a scalar $b$ set
+\[
+ \mathcal T_b Q=\sum_{j=0}^3 \ell_j\left\langle
+       \frac{\partial Q}{\partial(D^jX)}\right\rangle
+       +b\left\langle\frac{\partial Q}{\partial(Df)}\right\rangle.
+\]
+The first differences are
+\begin{align*}
+ H&=-\mathcal T_0\mathcal S_{-1}-\langle\mathcal S_0\rangle,\\
+ [E_R]&=\mathcal T_H\mathcal R_0+\langle\mathcal R_1\rangle,\qquad
+ [E_J]=\mathcal T_H\mathcal J_0+\langle\mathcal J_1\rangle .
+\end{align*}
+These formulas follow by subtracting at the \emph{same} $W,\tau,f$ before dividing by $\xi$. Only $D^j X$ and $Df$ vary in this subtraction. The three differentiated polynomials contain no higher torsion derivatives. Consequently there is no implicit bound on $(\tau-\theta)/\xi$.
+
+For ease of checking, the table gives the degrees after collection in $z=w^2$ and all coefficients used. The row calculation is truncated after the powers listed at the beginning of this appendix. For example insert $\ell_1=\theta^2(c+3w^2)+a(\lambda-2\theta)$ in the first line, then use that line in the other two.
+\begin{center}\small
+\begin{tabular}{@{}lcll@{}}
+\toprule
+Expression & Degree at most & General coefficient & Specialization\\\midrule
+$H$ & 1 & $H_1=-8(a+\theta^3)$ & $H_0=-3ca$ at $\theta=\lambda=0$\\
+$[E_R]$ & 1 & & $[z][E_R]=6a\lambda$ at $\theta=0$\\
+$[E_J]$ & 2 & $[z^2][E_J]=-33\theta^2$ & $[z][E_J]=7a\lambda$ at $\theta=0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $[z^j]$ denotes coefficient extraction. Finally $[g]=3\theta^4z+[E_J]$. In \eqref{eq:eobs} only $-WDg$ contributes to degree three, giving $e_3=4c(-33\theta^2)$. At $\theta=0$ we have $d=2c\lambda$ and $[J_f]=-2\lambda w$. The coefficient of $z^2$ in the right side is $2(7a\lambda)-6a\lambda-16a\lambda=-8a\lambda$. This proves \eqref{eq:initialobs} and the lemma.

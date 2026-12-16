@@ -1,0 +1,10 @@
+LEAN_PATH [PROJECT]/lean/integration/ReviewFinal/clean/build:[PROJECT]/lean/.lake/packages/aesop/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/batteries/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/importGraph/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/mathlib/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/plausible/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/Qq/.lake/build/lib/lean
+$ [TOOLCHAIN]/lean-4.19.0-darwin_aarch64/bin/lean --version
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+ exit 0
+sha256 68f27980e1f4d8eb29ae8fd90c65578da7cd5b37a8c97b108166abe50cef82a7
+$ [TOOLCHAIN]/lean-4.19.0-darwin_aarch64/bin/lean -j1 -s 262144 [REPOSITORY]/companion/lean/SlowCheck.lean
+'QSRPaper.Slow.cert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSRPaper.Slow.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+ exit 0
+PASS slow_check 2 axiom reports

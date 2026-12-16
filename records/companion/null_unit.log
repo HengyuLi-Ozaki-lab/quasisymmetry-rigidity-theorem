@@ -1,0 +1,11 @@
+order 2 terms before and after substitution 107 54
+order 3 terms before and after substitution 476 341
+order 4 terms before and after substitution 1365 1306
+pivots (1 + 0*I) (1 + 0*I) (1 + 0*I) (1 + 0*I) (-1 + 0*I)
+PASS three unit pivots and residual scalar. Seven speeds and observation: 246 56 274 2 3 4 5 1558
+PASS exact clock and scalar by both orders of rescaling and elimination
+PASS direct change of clock, two integrality pivots and scalar observation 1558
+PASS principal equations and every integer coefficient of the unit rank input
+PASS III, fourth determinant, moving point and p=1/2
+PASS rank two and augmented minor on curve 2
+PASS rank two and augmented minor on curve 1

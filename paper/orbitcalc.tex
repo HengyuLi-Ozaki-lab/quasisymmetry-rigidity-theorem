@@ -1,0 +1,130 @@
+\section{Restricting a physical equation to the real orbit}\lab{app:orbit}
+
+\subsection{Two coefficient calculations}
+All the calculations here use only the degree-two part of Lemma~\ref{lem:rows}. In particular they are independent of the unused higher transverse coefficients. We detail how to evaluate that row without factoring a large polynomial.
+
+For \eqref{eq:defectlow}, compute in pairs $A(k)+YB(k)$ with Laurent polynomial entries, multiplying with $Y^2=f(k)$. The derivative on a pair is
+\[
+ (A,B)\longmapsto \big((f B'+f'B/2)/k,\, A'/k\big).
+\]
+Start with $(k,0)$ and $(0,1/(ak^2))$. Apply this rule three times to each for the jets of curvature and shear. Insert the pairs in the three corrections of Appendix~\ref{app:weights} with $j=2$, set $P_1=0$ and take the coefficient of $X$ in the corrected curl discrepancy. The second entry vanishes. For a check, the first entry multiplied by $k^2$ is a polynomial of degree at most four. Its coefficients in ascending order are
+\[
+\begin{aligned}
+ &\frac{e^2}{4a},\qquad -\frac{e\lambda^2}{4a},\\
+ &-\frac{b\lambda^2}{2}+3\lambda-K_0+\frac{b\lambda r}{2a}
+   -\frac{2(P_0-1)r}{a}+\frac{bP_2 r}{a^2}
+   -\frac{e^2\lambda}{4a^2}+\frac{3e^2r}{4a^3},\\
+ &\frac e a\left(b\lambda-4P_0+5+\frac{2bP_2}a+\frac{19e^2}{16a^2}\right),
+ \qquad 3b\left(d-2-\frac{3e^2}{8a^2}\right).
+\end{aligned}
+\]
+The first entry alone excludes the constant defect.
+
+For \eqref{eq:orbit}, take $x$ as variable and write $Z=b\sigma$, $M_*=ab^3$, $C_*=bK_0$. Use $Z^2=M_*h$ and
+\[
+ bD x=NZ,\qquad bD Z=NM_*h'/2,\qquad
+ bX=N(x+T)Z/v,\qquad bW=xZ/v .
+\]
+For a numerator $p$ over $v^i$ put $\epsilon=i\bmod 2$. The two numerator updates are
+\begin{equation}\lab{eq:orbitupdate}
+ \mathcal D_i^\delta(p)
+ =N\left((vp'-iv'p+\delta(x+T)p)h^\epsilon
+          +\epsilon vh'p/2\right),\qquad \delta=0,1 .
+\end{equation}
+Indeed, write
+\[
+ \frac{b^iD^ik}{k}=M_*^{\lfloor i/2\rfloor} Z^\epsilon F_i/v^i,\qquad
+ b^i D^{i-1}W=M_*^{\lfloor i/2\rfloor} Z^\epsilon G_i/v^i\quad(i\ge1).
+\]
+Start $F_0=1,G_1=x$. The next numerators are $\mathcal D_i^1(F_i)$ and $\mathcal D_i^0(G_i)$, respectively. The extra term for $F_i$ comes from differentiating the factor $k$. Use $i\le3$ for curvature and $i\le4$ for $W$, and put
+\[
+ k^2=\kappa v/(4b^2),\quad S=W/a,\quad
+ P_0=d+(B_p+L)/2,\quad P_1=0,\quad P_2=a(B_p+L)/(2b).
+\]
+To check the multiplication, the row $R$ has 103 monomials after $P_1=0$. Every total power of $Z$ is even. Substitute $M_*=\kappa^2T(T-1)J^2/4$ after pairing these factors. The expression $2b\kappa^4 v^4R$ has degree at most ten in $x$. Long division by the monic $v$ three times gives zero remainder each time. Thus
+\[
+ 2b\kappa^4 vR=\sum_{j=0}^4 c_j x^j .
+\]
+These cancellations are polynomial identities. The scaling is legitimate on the motion since $v=4b^2k^2/\kappa\ne0$. For $N=1$, $\kappa=16E$ and $d=2+6E$, the fourth coefficient vanishes and $c_3$ is as in Section~\ref{case:0}. After replacing $B_p$ by $-4ET-5E-2T-3$, the two coefficients of the remainder upon division by $v$ are
+\[
+ c_0+2TJc_2=-2^{17}E^4 T A,\qquad c_1-2Tc_2=2^{16}E^4 B
+\]
+with $A,B$ as in \eqref{eq:quadraticpair}. This gives a way of finding the two quadratics using only differentiation, multiplication and division by a monic quadratic.
+
+\subsection{The other fast ratios}\lab{app:other}
+We state precisely the additional input at the poles. In \eqref{eq:leadingfast} put $A_*=t_*wV_*/a$ and $B_*=-bt_1$. At every pole of $k$ assume the following local relations, for the same $B_p,L$ as before.
+\begin{equation}\lab{eq:otherrates}
+\begin{array}{c|c|rr}
+ N&E&A_*&B_*\\\hline
+ \tfrac23&-1&-\dfrac{91B_p+28L-356}{504}
+        &-\dfrac{35B_p+28L-76}{112}\\[6pt]
+ \tfrac7{16}&\tfrac1{32}&-\dfrac{1027091B_p-147600L+1737884}{58791950}
+        &\dfrac{2606288B_p-8141575L-3386464}{58791950}
+\end{array}
+\end{equation}
+We give the global argument from this input. Put $\kappa=16E/(N-2)^2$, equal to $-9$ or $128/625$. At infinity write $W=w+S_*/k+R_2/k^2$ as before. The shear equation gives
+\[
+ DR_2-2(N-1)wR_2=S_*V_*-S_*^2+a\lambda-2at_1+O(1/k).
+\]
+Let $r_2=[R_2]$. In the expansion in $1/k$, a term in $R_2-r_2$ of first order $q$ with $0<q<1$ would give $-qN=2(N-1)$. Neither ratio allows this. Thus $R_2=r_2+O(1/k)$. Consequently $P=2wS_*k+S_*^2+2wr_2+O(1/k)$ and the following choices make both left sides of \eqref{eq:pairN}, after moving the variable terms to the left, integral at every pole of $k$.
+\begin{equation}\lab{eq:otherbeta}
+ \eta=\frac N2+\frac{(N-2)A_*}{2E},\qquad
+ \frac{\beta b}a=\frac{2}{1-N}
+ \left(-\frac{2A_*}{N-2}+L+\frac{4NE}{(N-2)^2}+2B_*\right).
+\end{equation}
+Indeed $\beta=2(S_*^2+2wr_2)$ and the coefficient of $k$ in $DY+2NcU$ equals $2wV_*+NwS_*$. Integrality at finite $k$ follows from Local input~\ref{red:rates}. This proves \eqref{eq:pairN}.
+
+If $DP$ had a pole, the finite-place input would give $U$ small, $Y$ a unit and $D_*=o(U)$. Differentiating the quadratic gives $2[P]=\beta$ and hence $z=P-\beta/2$ satisfies $z^2=\kappa a^2U$. Therefore $U\,DP=z\,DU/2$. Insert this into the differentiated conic and use $DY=-2NcU+\eta P+\theta$. The constant term gives $\theta=(1-\eta)\beta/2$, and what remains is
+\[
+ 2Y\big((\eta-3/2)z+2(1-N)cU\big)
+   = D_*(\beta/2+3z/2-2cU).
+\]
+Division first by $z$ and then by $U$ forces $\eta=3/2$ and $N=1$, a contradiction. Lemma~\ref{lem:realorbit} applies.
+
+\paragraph{A sign check in one variable.}
+Equate \eqref{eq:otherbeta} to the expressions for $\eta,\beta b/a$ in \eqref{eq:orbit}. With \eqref{eq:otherrates} this is a linear system for $B_p,L$. For reproducibility use as its two rows
+\[
+ A_*=\frac{2NE(1-T)}{N-2},\qquad
+ B_*=\frac{2NE(1-T)}{(N-2)^2}-\frac L2-\frac{2NE}{(N-2)^2}
+       +\frac{\kappa(1-N)}4((1-2T)J-T).
+\]
+The determinants are $-1/16$ and $-4608/716975$, respectively. Substitute into the preceding recurrence for $c_j$. Now $c_4=c_3=0$. Both
+\[
+ p=c_0+2TJc_2,\qquad q=c_1-2Tc_2
+\]
+are independent of $C_*$ and must vanish. They have degrees three and two in $J$. The same substitution that produced the orbit suggests a useful factor. The numerator of $b(X-W)$ has the factor $N(x+T)-x$. Its zero is $x_*=NT/(1-N)$. At this value the equation $v=0$ would read
+\begin{equation}\lab{eq:marked}
+ y=y_*,\qquad y=1+2J,\qquad y_*=1+\frac{N(2-N)}{(1-N)^2}T .
+\end{equation}
+We use this point only to evaluate polynomials. It need not occur on the motion.
+
+Put $T=1+t$ for $N=2/3$ and $T=-t$ for $N=7/16$. Thus $t,y>0$. Direct substitution in the remainder gives $(p+x_*q)|_{y=y_*}=0$. Form two polynomials in $y,t$,
+\[
+ Q=\operatorname{prim}(q),\qquad
+ F=\pm\operatorname{prim}\left(\frac{p+x_*q}{y-y_*}\right),
+\]
+where $\operatorname{prim}$ clears denominators and divides out the positive content. Choose the sign of $F$ to make the $y^2t^3$ coefficient positive. Both have bidegree $(2,3)$. We must first check that $Q(y_*,t)\ne0$ before cancelling the linear factor.
+\begin{itemize}
+\item For $N=2/3$, $y_*=9+8t$ and all six coefficients of $Q(y_*,t)$ are positive.
+\item For $N=7/16$, $y_*=1-175t/81$. The condition $y_*>0$ gives $t=81u/(175(1+u))$ for some $u>0$. All six coefficients of $(1+u)^5Q(y_*,t)$ after substitution are positive.
+\end{itemize}
+Hence $F=Q=0$. We choose the variable of elimination separately to keep the determinants small.
+
+For $N=2/3$ the coefficients of $F(1+y,t)$ are nonnegative with positive constant term. Thus $0<y<1$. The cubic terms in $t$ cancel in $F-2Q$. Put $r=(1-y)/y$ and form
+\[
+ \Phi(r)=-(1+r)^{10}\left.\operatorname{Res}_t(F,F-2Q)\right|_{y=1/(1+r)} .
+\]
+For $N=7/16$ put $r=t$ and $\Phi(r)=\operatorname{Res}_y(F,Q)$. These are Sylvester determinants of sizes five and four before the substitution. In either case a common zero makes $\Phi(r)=0$ at some $r>0$. Indeed for degrees $m,n$ the rows are the descending coefficients of the first polynomial multiplied by successive powers from $n-1$ down to zero and of the second from $m-1$ down to zero. The column of descending powers of the common root, ending in $1$, lies in the kernel even if a leading coefficient vanishes.
+
+Here is a short coefficient check for both determinants. Each $\Phi$ has degree ten. To bound its sign on the positive axis split at $1/\nu$, using the two polynomials
+\[
+ \nu^{10}(1+u)^{10}\Phi\left(\frac{u}{\nu(1+u)}\right),\qquad
+ \nu^{10}\Phi\left(\frac{1+u}{\nu}\right).
+\]
+The first positive integer $\nu$ for which \emph{all} coefficients in both are positive is $17$ for $N=2/3$ and $1$ for $N=7/16$. To reproduce the check let $b_i=\nu^{10-i}[r^i]\Phi$. For $j=0,\ldots,10$ the coefficients to check are
+\[
+ \sum_{i=0}^{j}\binom{10-i}{j-i}b_i,\qquad
+ \sum_{i=j}^{10}\binom{i}{j}b_i .
+\]
+The two maps with $u\ge0$ cover the positive axis, so $\Phi(r)>0$ in both cases. This is the required contradiction.
+\scope{Both rows of \eqref{eq:otherrates} are local inputs to this calculation. Their use requires the exclusion of fractional powers below order one. No exclusion of such powers follows from the polynomial elimination itself.}

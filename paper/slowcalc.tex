@@ -1,0 +1,126 @@
+\section{The slow pole and a finite linear system}\lab{app:slow}
+Here are recurrences for the calculation in Proposition~\ref{prop:stationary}. They start with three equations at the common pole and the position map at the slow pole. In particular the terminal polynomials need not be guessed.
+
+\subsection{Data transported to the slow pole}
+Let $\rho=(\Xi-4+L)/2$, $\mu=(5-3\Xi/2+H-2L)/2$, $\nu=bm_2/a$. The static input of Local input~\ref{red:two} in the notation of Section~\ref{sec:labels} is
+\begin{equation}\lab{eq:slowstatic}
+\begin{aligned}
+ P_0&=1+\rho,& P_1&=0,& P_2&=a\rho/b,& m_0&=\mu-\nu,\\
+ p_0&=(7-3H)/6+D_0-2\nu+3\mu,&
+ p_1&=3m_1+bp_3/a,& bp_2/a&=D_0+4\nu .
+\end{aligned}
+\end{equation}
+For compactness put $v=L-2\rho$. In the normalization $J=b\beta$, where $\beta$ is the real parameter at the common pole, the three remaining common conditions are
+\begin{equation}\lab{eq:profiles}
+\begin{aligned}
+ 0={}&h_0(-2H+v^2+16D_0)+h_1J+h_2L+h_3\rho,\\
+ 0={}&M(e_0-e_1v)+e_2J^2+e_3JL,\\
+ 0={}&M\{g_0(H-2\mu)+g_1v^2+g_2L+g_3+g_4\rho\}\\
+     &+g_5HJ+g_6HL+g_7J^2+g_8JL+g_9L^2+g_{10}N_0 .
+\end{aligned}
+\end{equation}
+The two rows of the supplement \texttt{transport.csv} give the integer coefficients $h_0$ through $h_3$, $e_0$ through $e_3$ and $g_0$ through $g_{10}$ in this order. The three pivots $16h_0,e_0-e_1v,g_{10}$ are nonzero for both labels. For instance label zero gives
+\[
+ D_0=H/8-28J/9+202/81,\qquad M=262J^2/3069-640J/2673.
+\]
+The coefficients in \eqref{eq:profiles} are local inputs. No part of the slow expansion below is used to determine them.
+
+\subsection{A two-function recurrence}\lab{app:slowjet}
+For any of $R,Y_3,X_3$ apply the recurrence of Lemma~\ref{lem:rows} with torsion eliminated by \eqref{eq:riccati}. To check cancellations, treat the arclength jets as independent, and write a subscript after a comma for partial differentiation with respect to a disc coefficient. For each resulting row $T$ one finds
+\[
+ T_{,m_1}+3T_{,p_1}=0,\qquad aT_{,p_3}+bT_{,p_1}=0,\qquad
+ b(T_{,m_0}+2T_{,p_0})=a(T_{,m_2}+4T_{,p_2}).
+\]
+These tests can be made by differentiating the three polynomial rows before substitution. By \eqref{eq:slowstatic} the identities are exactly the vanishing derivatives with respect to the three remaining free coefficients $m_1,p_3,m_2$. Hence we can set all three to zero for the calculation.
+
+Put $\Omega=b\omega$, so $\Omega^2=-M$. For the independent jets use
+\begin{equation}\lab{eq:slowjet}
+ \begin{gathered}
+ K_0^*=1,\quad K_{j+1}^*=(\partial+u)K_j^*,\qquad
+ Z_0=z,\quad Z_{j+1}=\partial Z_j,\\
+ D^jk=k(\Omega/b)^j K_j^*,\quad
+ D^jS=b^{2-j}\Omega^{j+1} Z_j/M,\quad k^2=1/(b^2s),\\
+ a=M/b^3,\quad K_0=H/b,\quad\lambda=L/b,\quad n_2=N_0/b^2 .
+ \end{gathered}
+\end{equation}
+The first line follows by differentiating $Dk=k\omega u$ and $W=aS$. After the multipliers in \eqref{eq:slowrows}, the powers of $b$ cancel and only even powers of $k,\Omega$ occur. The following counts specify a useful intermediate check. At $s^{-1}$ count the contributing monomials of the original row, before collecting jets.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+&$\mathcal R$&$\mathcal Q$&$\mathcal G$\\\midrule
+Terms before specializing the disc data&107&614&1743\\
+Smallest explicit power of $s$&$-1$&$-1$&$-1$\\
+Contributions at that power&38&154&353\\
+Least degree in $(Z_0-1,Z_1,\ldots,Z_6)$ there&2&2&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last check, replace $Z_0$ by $1+\zeta$ just in that coefficient and collect terms of degrees zero and one in the indicated variables with $\zeta$ replacing $Z_0-1$. Both parts vanish identically, with the $K_j^*$ still independent. Thus the apparent pole loses at least two orders, since $Z_0-1$ and all positive shear jets are $O(s)$.
+
+\paragraph{The first nonintegral order.}
+It suffices to use $u=1/2+\epsilon Us^q$, $z=1+z_1s+\epsilon Vs^q$, with $\epsilon^2=0$, in the two explicit powers $s^{-1}$ and $s^0$. Indeed a variation of $K_j^*$ in the pole part retains both small shear factors. A variation in a shear factor leaves at least one more, whose term of order one depends only on $z_1$. For $q>1$ two variations there contribute at order at least $2q-1>q$. For $q<1$ the shear variation at $q$ vanishes by \eqref{eq:slowshear}, and variation of the operator acting on $z-1$ starts at $q+1$. Earlier integer powers cannot produce $q$ on their own.
+
+For an explicit calculation keep the coefficients of $1,s,\epsilon s^q,\epsilon s^{q+1}$ in that order. In applying $\partial+\ell u$, first multiply these four entries by
+\[
+ \ell,\quad \ell-2,\quad \ell-2q,\quad \ell-2q-2
+\]
+respectively, then multiply the series by $u$. Take $\ell=1$ for $K_j^*$ and $\ell=0$ for $Z_j$. In each row add the fourth entry at $s^{-1}$ to the third entry at $s^0$. Collecting the $U,V$ coefficients gives \eqref{eq:slowind} and $\delta\mathcal G=(q-4)\delta\mathcal Q$. This also explains why just two rows suffice to locate the singular orders.
+
+\paragraph{The integer orders.}
+For an ordinary series $f$, the same update reads
+\[
+ [s^i](\partial+\ell u)f=\sum_{j=0}^i(\ell-2j)u_{i-j} f_j.
+\]
+Keep indices $0$ through $6$ before applying the explicit powers of $s$. The pole check proves that the sixth coefficients cannot affect order five. The three constant terms and $Q_1,G_1$ vanish. In the following table solve the equations in each row from left to right for the indicated variables, substituting into earlier expressions whenever a delayed variable is determined. The last column lists unused conditions.
+\begin{center}\small
+\begin{tabular}{@{}clllc@{}}
+\toprule
+Order&Equations used&Variables&Pivots&Retained\\\midrule
+1&$R_1$&$u_1$&$-4$&\\
+2&$R_2$&$u_2$&$-2$&$G_2+2Q_2,\ Q_2$\\
+3&$R_3,\ Q_3+G_3$&$z_3,\ z_2$&$5,\ \alpha$&$Q_3$\\
+4&$R_4,\ G_4,\ Q_4$&$u_4,\ u_3,\ z_4$&$2,\ \gamma,\ -9$&\\
+5&$R_5,\ Q_5$&$u_5,\ z_5$&$4,\ -24$&$G_5$\\\bottomrule
+\end{tabular}
+\end{center}
+The two pairs $(\alpha,\gamma)$ are $(235/9,32/3)$ and $(33355715/339889,-10528/583)$. The retained rows \eqref{eq:residualfour} have respectively $8,11,55,210$ nonzero terms. All their variables belong to the same triple $(H,Y,J)$.
+
+\subsection{Reduction to twenty-three monomials}\lab{app:slowrank}
+Here is a finite row calculation for the last step. It uses no assumption about simple roots or generic parameters. Order the monomials $H^hY^yJ^j$ by increasing lexicographic order of $(h+y+j,-j,-y)$ and take the largest term as leader. Clear denominators, divide by the gcd of the coefficients and choose positive leading coefficient when normalizing a polynomial.
+
+\paragraph{Construct the division rules.}
+Start with the indicated rows and their rational span in total degree at most seven. At each round adjoin all $H,Y,J$ multiples of elements of degree at most six in the current span. This takes only row operations. In echelon form the rows of degree at most six span exactly that part of the space, since the leading monomials are distinct. Stop at an unchanged span. Each row vanishes at a common zero. Use the rows whose leading monomials are minimal under divisibility as division rules.
+
+For reproducibility insert the normalized input rows in order. Cancel an occupied leading position with its stored row until a new position is found or the row is zero. Store a new row in primitive integer form, leaving earlier rows unchanged. At each round process newly stored rows in decreasing order of leader and multiply in the order $H,Y,J$. In division cancel the largest term first with the first applicable rule in increasing order of leader, setting aside a term if no rule applies. Each replacement decreases the monomial, so the process stops. No uniqueness of a remainder is needed.
+
+Starting with $A,B$ the successive distinct dimensions are $2,8,20,39,66,81$. The minimal leaders are
+\[
+ HY,\quad Y^3,\quad Y^2J^2,\quad H^2J^3 .
+\]
+Reduce $C^\circ$ and normalize the result to obtain $\bar C$. Starting afresh with $A,B,\bar C$, the dimensions are $3,12,30,49,76,90,95,96,97$. The minimal leaders are now
+\begin{equation}\lab{eq:slowheads}
+ HY,\quad Y^3,\quad Y^2J^2,\quad HJ^4,\quad H^2J^3,\quad
+ H^3J^2,\quad H^4J,\quad H^5,\quad J^6,\quad YJ^5 .
+\end{equation}
+Reduce $D^\circ$ and normalize to obtain $\bar D$. The four normalized rows are recorded in \texttt{compact0.csv} and \texttt{compact1.csv}. Starting with the four rows of Appendix~\ref{sec:cert} gives the same normalized rows by these operations. Indeed the first two rows agree after normalization, and division of the two versions of the third and then the fourth gives proportional nonzero remainders. Because each discarded term is a consequence of earlier equations, the corresponding systems have the same common zeros.
+
+\paragraph{Why one small prime suffices.}
+The monomials indivisible by \eqref{eq:slowheads} have counts $1,3,5,6,6,2$ in degrees zero through five and none above. List them in increasing order as $m_i$. Divide $m_i\bar D$ by the ten rules and use the remaining coefficients as row $i$ of a matrix $T$. At any common zero, $T(m_i)_i=0$. For this last calculation the leading coefficients of the ten stored primitive rules, up to row signs, reduce modulo $43$ to
+\[
+ \begin{array}{c|rrrrrrrrrr|r}
+ &\multicolumn{10}{c|}{\text{leading coefficients in the order of \eqref{eq:slowheads}}}
+ &\det T\\\hline
+ 0&29&8&29&24&32&39&17&31&2&24&2\\
+ 1&25&28&12&13&5&34&7&29&42&34&12
+ \end{array}
+\]
+For example an entry $a$ at a divisible term is cancelled by subtracting $a$ times the corresponding monomial multiple of the rule divided by its leading coefficient. Thus every entry of $T$ belongs to $\mathbb Z_{(43)}$, the rationals with denominator prime to $43$. The last column follows by ordinary elimination modulo $43$ with row swaps. It proves $\det T\ne0$ over $\mathbb Q$. We reduce the \emph{matrix} modulo $43$ only after constructing the rules over the rationals. This argument does not require a reduction of the hypothetical solution modulo any prime.
+
+\paragraph{A direct integer identity.}
+For a check using only multiplication and addition one can also produce
+\begin{equation}\lab{eq:slowbez}
+ a_1 A+a_2 B+a_3\bar C+a_4\bar D=n,\qquad
+ a_i\in\mathbb Z[H,Y,J],\qquad 0\ne n\in\mathbb Z .
+\end{equation}
+Process the four polynomials $f_i$ in this order. For each, insert all pairs
+$(m f_i,m e_i)$ with $\deg m\le 11-\deg f_i$ in increasing monomial order, where $e_i$ is the $i$th coordinate vector. Use the same echelon procedure on the first entries, carrying the second entries along. For incoming and stored leading coefficients $r,s$ use the combination $(s,-r)/\gcd(r,s)$, then divide both entries by their joint content if nonzero. The first entry always equals the dot product of the second with $(f_i)_i$. In each label a constant pivot occurs at rank $357$. Its second entry has $187,75,31,23$ terms in the four components, respectively. Expanding this single dot product and checking that all nonconstant coefficients vanish gives an alternative verification of the last contradiction in characteristic zero.

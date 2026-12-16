@@ -1,0 +1,10 @@
+R, P1=0: 103 terms. 2 b kappa^4 v^4 R gives 873 terms, degree 10
+After three exact divisions by v: 208 terms, degree 4
+N 2/3 det -1/16 kappa -9 d -2
+B = -2*(14*J*T - 7*J - 28*T + 6)/21 L = (182*J*T - 91*J + 392*T - 144)/42
+PASS marked point, exact linear factor and its exclusion, bidegrees (2,3)
+PASS Sylvester size 5 degree 10, first split 17 all 22 coefficients strictly positive
+N 7/16 det -4608/716975 kappa 128/625 d 59/64
+B = -(1476*J*T - 738*J + 65600*T + 43025)/65600 L = -(36975276*J*T - 18487638*J - 2829000*T - 56620525)/236160000
+PASS marked point, exact linear factor and its exclusion, bidegrees (2,3)
+PASS Sylvester size 4 degree 10, first split 1 all 22 coefficients strictly positive

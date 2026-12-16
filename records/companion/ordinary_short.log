@@ -1,0 +1,10 @@
+LEAN_PATH [PROJECT]/lean/integration/ReviewFinal/clean/build:[PROJECT]/lean/.lake/packages/aesop/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/batteries/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/importGraph/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/mathlib/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/plausible/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/Qq/.lake/build/lib/lean
+$ [TOOLCHAIN]/lean-4.19.0-darwin_aarch64/bin/lean --version
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+ exit 0
+sha256 2454d2e9c60dca05103764960071f05075815043adedcca189e73412f7e876ee
+$ [TOOLCHAIN]/lean-4.19.0-darwin_aarch64/bin/lean -j1 -s 262144 [REPOSITORY]/companion/lean/OrdinaryShort.lean
+'QSR.Paper.Shortcuts.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSR.Paper.Shortcuts.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ exit 0
+PASS ordinary_short 2 axiom reports

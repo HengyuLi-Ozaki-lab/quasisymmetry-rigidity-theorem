@@ -1,0 +1,121 @@
+\subsection{Case 3. A pole of the first coordinate}\lab{case:3}
+
+We prove Proposition~\ref{prop:radial}. Suppose $T$ is small, $W$ is a unit, $TX$ has a pole and $Z/(TX)$ is small. The failure of the finite chart is informative. We know which coordinate is large, so we can use its reciprocal as a length scale. A second choice is needed for time. If the motion is very fast on the new length scale, the first correction to the planar equations still detects it. At the remaining speed the equations admit a whole family of leading solutions. In that case we must measure displacement from the family, including its dependence on the small position coordinate.
+
+\paragraph{Two scales at one point.}
+Put $\beta=(2aTX)^{-1}$. Both $\beta$ and $\beta Z$ are small by hypothesis. No bound on $Z$ separately is needed. Take the reciprocal $\sigma$ of a largest member of the list
+\[
+ (a\beta T)^{-1},\qquad DX/X,\qquad \beta DZ .
+\]
+Here largest means that division by it makes the whole list integral. Denote the resulting triple by $(E,d,p)$. Thus $E=\sigma/(a\beta T)\ne0$ and at least one entry equals one. Replace the pairs of the finite chart by
+\begin{equation}\lab{eq:radcoords}
+ x_j=2a\beta T\sigma^j D^j X,\qquad s_j=\beta\sigma^jD^jZ
+ \qquad(0\le j\le6).
+\end{equation}
+Use the names $(x,s),(d,p),(f,q),(z,r),(m,n)$ as before, followed by $(l,h),(j_6,k_6)$. At the chosen point $x=1$ and $s$ is small. Form the three rows $P,H,G$ by multiplying \eqref{eq:poleforms} by
+\[
+ \frac{\beta^2T^2\sigma^2}{4},\qquad
+ \frac{\beta^2 T^2\sigma^3}{4a},\qquad
+ \frac{\beta^2 T\sigma^4}{8a^2},
+\]
+respectively. For differentiation only, freeze $\sigma,\beta$ as auxiliary constants. The product rule for $\partial=\sigma D$ is
+\begin{align}
+ \partial x_i&=x_{i+1}-Exx_i,&\partial s_i&=s_{i+1},\nonumber\\
+ \partial E&=E^2x,&\partial T&=-ExT,&
+ \partial W&=aET\big(s-\beta(c+W^2)\big).\lab{eq:radder}
+\end{align}
+The rule for $x_0$ is used before setting $x=1$. Indeed the identities for the measured motion hold with arbitrary constant scale factors, which can be evaluated after taking the indicated derivatives. There is no need for $\sigma D$ to preserve the valuation ring.
+
+\begin{lemma}[A bound from one quadratic]\lab{lem:radbound}
+All seven pairs in \eqref{eq:radcoords} are integral.
+\end{lemma}
+\begin{proof}
+By the monomial calculation in Appendix~\ref{app:rad}, the rows are polynomials in the normalized variables over the valuation ring. Give each pair its index as weight, and all other variables weight zero. The weights in $P,H,G$ are bounded by $2,3,4$, respectively. The rule \eqref{eq:radder} increases a bound by at most one.
+
+In $P$ the coefficients of $f,q$ reduce to $1,0$. In $\partial P,H$ those of $z,r$ form the matrix
+$\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$ after reduction. These entries involve only integral lower coordinates. Thus $f=f_0+f_1q$ with $f_0,f_1$ integral and $f_1$ small. Both $z,r$ are also affine in $q$ with integral coefficients. In $G$ they enter linearly with coefficients independent of $f,q$. The part quadratic in $f,q$ reduces to $f^2+q^2$. Consequently the remaining equation is $Aq^2+Bq+C=0$ with $A$ a unit and $B,C$ integral. If $q$ were a pole, $q=-A^{-1}(B+C/q)$ would be integral, a contradiction. This proves the assertion through the third pair. In $\partial^iP,\partial^{i-1}H$ for $i=2,3,4$ the new pair has the same invertible matrix. Induction finishes the proof.
+\end{proof}
+
+\paragraph{The very fast limit.}
+Suppose $[E]=0$. We will use the cancellation \eqref{eq:planarB} again. Take for its position
+\[
+ \widetilde R=(x-2a\beta TW,\ s-a^2\beta T^2).
+\]
+Use the higher pairs without further change and replace $\nabla$ by $\partial$ in the formula. Denote the result by $\widehat{\mathcal B}$. Its constant term in $E$ vanishes identically, since the shifted rows have precisely the three planar parts. Hence
+$F=\widehat{\mathcal B}/E$ and $\partial F$ are polynomial identities on the motion. This step uses $E\ne0$ before reduction.
+
+Use the nine rows $\partial^iP$ for $0\le i\le4$ and $\partial^iH$ for $0\le i\le3$ to remove all but $d,p,q$ in residue. Appendix~\ref{app:rad} gives the elimination. The three conditions $G,F,\partial F$ become
+\begin{align*}
+ (q-2dp)^2+4d^4&=0,\\
+ 13d^4+14d^2p^2+20dpq+p^4-9q^2&=0,\\
+ 39d^5+50d^3p^2-40d^2pq+11dp^4-11dq^2-12p^3q&=0 .
+\end{align*}
+These symbols denote residues in this display. If $d=0$, the first two equations force $q=p=0$, contrary to the normalization. Otherwise rescale $\sigma$ by a unit to make $d=1$. The equations are homogeneous for weights $1,1,2$ on $d,p,q$. Write $q=2p+2i$, $i^2=-1$, and $p=it$. The last two equations become
+\begin{equation}\lab{eq:direction}
+ (t+1)(t^3-t^2-17t+49)=0,\qquad
+ (t+1)^2(13t^2-2t-83)=0 .
+\end{equation}
+Their monic greatest common divisor is $t+1$ by Euclidean division. Thus $q=0$, $d=ip$, and back substitution makes all pairs from index two on vanish in residue.
+
+Now choose the unit multiple of $\sigma$ for which $p=1$ exactly. Set $v=d-i$. Take the ideal generated by
+\[
+ v,f,q,z,r,m,n,l,h,E
+\]
+in $\val$. All entries are small. Reduce the equations modulo the product of this ideal with $\mathfrak m$. At zero deviations the equations vanish identically for all $\beta,T$, as proved in Appendix~\ref{app:rad}. Thus we can evaluate their linear coefficients at $\beta=T=s=0$. The six polynomial equations computed for the straight motion in Appendix~\ref{app:plane} apply, now at $x=p=1$. Two further rows give $l=h=0$ to this order. The result is
+\[
+ f\equiv iq+5iE/2,\quad r\equiv-7iE/2,\quad z\equiv E/2,\quad
+ v\equiv-3E/4-q/2,\quad m\equiv n\equiv l\equiv h\equiv0 .
+\]
+After substitution $F,\partial F$ give, respectively,
+\begin{equation}\lab{eq:rdiff}
+ i(16q+27E)\equiv0,\qquad 3E\equiv0 .
+\end{equation}
+Here the derivative was taken in the original polynomial identities. These two congruences make every generator zero to first order. Since $E\ne0$, a generator of smallest order gives the required contradiction.
+
+\paragraph{A family of centres at finite speed.}
+We may now take $\sigma=a\beta T$, so $E=1$ at the mark. The same nine rows eliminate nine unknowns. The last four equations $G,\partial G,\partial^2G,\partial^3G$ force
+\begin{equation}\lab{eq:radpoint}
+ [d]=0,\qquad 2[p]^2=1,\qquad [q]=-3[p].
+\end{equation}
+For clarity, the calculation in Appendix~\ref{app:rad} reduces these equations to two univariate resultants of degree 23. They have just the common factor $d$. In particular no root with a vanishing pivot has been discarded.
+
+Knowing the point \eqref{eq:radpoint} alone is insufficient. The terms proportional to $s=\beta Z$ may be much larger than the first term proportional to $\beta T$. A centre depending on $s$ removes these larger terms all at once. Put $\nu=p+2s$ in the field and introduce the auxiliary derivation
+\[
+ \mathcal D\xi=\upsilon(\upsilon-\nu),\qquad
+ \mathcal D\upsilon=\xi(\nu-\upsilon),\qquad \mathcal D\nu=0 .
+\]
+It preserves $\xi^2+\upsilon^2$. Define the centre pairs by evaluating
+\begin{equation}\lab{eq:radcenter}
+ (\mathcal D^i\xi,(\mathcal D-\xi)^i\upsilon)
+ \quad\text{at}\quad (\xi,\upsilon)=(1,s).
+\end{equation}
+In particular the vertical velocity is $\nu-2s=p$. To see how the circle enters, use only the parts of $P,H,G$ independent of $\beta,T$. On the family \eqref{eq:radcenter}, before evaluation at $(1,s)$, the first two vanish identically and the third is
+\[
+ \left(\nu^2-\frac{\xi^2+\upsilon^2}{2}\right)
+ \frac{(\xi^2+\upsilon^2)(2\xi^2+\nu\upsilon-\upsilon^2)}2 .
+\]
+The invariance of the first factor makes every differentiated row divisible by it as well. This is a circle in an auxiliary plane of coefficients. No circularity of the magnetic axis has been used.
+
+\begin{lemma}[The displaced family cannot satisfy the first correction]\lab{lem:radial}
+The finite speed alternative is impossible.
+\end{lemma}
+\begin{proof}
+Use the eleven differences from \eqref{eq:radcenter} at indices $1$ through $6$ horizontally and $2$ through $6$ vertically. Include the two entries
+\[
+ C_*=\nu^2-(1+s^2)/2,\qquad \eps=\beta T.
+\]
+All have zero residue by \eqref{eq:radpoint} and the nine uniquely solved equations. Divide them by a common dominant member and take residues. The column so obtained is nonzero since $\eps\ne0$. The neglected terms of the rows belong to $\eps\mathfrak m$ after removing the principal part and the coefficient of $\beta T$. Products of two differences vanish after division and reduction.
+
+Write $n_*=[\nu]$. In the normalized column write each vertical difference as $n_*$ times a new unknown. Replace the last two coordinates $(C_0,\eps_0)$ by
+$(C_1,E_1)=(C_0-a\lambda n_*\eps_0,aw\eps_0)$, where $w=[W]$. These changes are invertible since $2n_*^2=1$ and $aw\ne0$. The same nine pivots leave just the horizontal velocity difference $d_1$, the new vertical acceleration difference $q_1$, and $C_1,E_1$. As calculated in Appendix~\ref{app:rad}, their equations are
+\begin{equation}\lab{eq:radmatrix}
+ \begin{pmatrix}
+ 44&-10&8&48\\
+ -120&22&-14&-84\\
+ 286&-33&10&50\\
+ -384&-47&89&608
+ \end{pmatrix}
+ \begin{pmatrix}d_1\\q_1\\C_1\\E_1\end{pmatrix}=0 .
+\end{equation}
+The determinant is $-96$. Back substitution now makes the entire column zero, a contradiction.
+\end{proof}

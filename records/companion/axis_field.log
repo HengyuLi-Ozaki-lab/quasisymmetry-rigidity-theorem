@@ -1,0 +1,33 @@
+SymPy 1.14.0
+R 107 weights 4 2 sha256 908bce119c4db391697c6197556b701d0d5552ae4a38e511cd65b6d67de37572
+H 522 weights 5 3 sha256 3177c92883ef5ac21f0a386df68cf3e68b48474e1a0198060d7493e743e2ae3b
+G 1619 weights 7 4 sha256 170ae5fb4aec3d6ab6d95c07917e70a8a4af51b068ec31645733e6b51fc82ed7
+PASS longitudinal, radial, volume and curl pivots. All weights checked.
+R terms 107 leading 4 weights (4, 2)
+DR terms 183 leading 6 weights (5, 3)
+V terms 1696 leading 46 weights (6, 4)
+DR multiplier (7*E*S**2*a*k**4 + 11*E*a + 6*E*b*k**4 + 6*E*k**4*u + 6*E*k**4*v + 3*E*k**2*lam + 3*a*r)/(3*a)
+R multiplier -(2*E**2*S**2*a*k**4 - 3*E**2*a + 2*E**2*b*k**4 + 2*E**2*k**4*u - 2*E**2*k**4*v - 2*E*S**2*a*k**4*r + 3*E*a*r - 2*E*b*k**4*r - 2*E*k**4*r*u - E*k**4*w - a*i + 4*a*r**2)/a
+reduced leading expression -25*E**4 + 3*E**3*r + 27*E**2*r**2 - 17*E*r**3 + 4*r**4
+PASS E=0 gives 4. For E=1 the two allowed stationary values give -8 and 580/81.
+P top terms 4 weight bounds 4 2
+DP top terms 6 weight bounds 5 3
+G top terms 9 weight bounds 6 4
+PASS the same quartic at a velocity pole and at the fast curvature pole
+PASS stationary case, both weights and the two possible orders of F
+P 107 to 74 maximal orders by k exponent {4: 2, 2: 2, 0: 4, -2: 2, -4: 2, -6: 0, -8: 0}
+H 316 to 223 maximal orders by k exponent {6: 1, 4: 2, 2: 4, 0: 3, -2: 4, -4: 2, -6: 2, -8: 0, -10: 0}
+G 1154 to 782 maximal orders by k exponent {6: 2, 4: 2, 2: 4, 0: 4, -2: 6, -4: 4, -6: 4, -8: 2, -10: 2, -12: 0, -14: 0}
+PASS top k layers and the mixed layers H42, H24 and G24
+PASS bounds at tX=0 in residue
+PASS residual regular value 3407/338; slow H24 480; G24 12
+P coefficient of u, full T dependence -4*T**4*a**4*d + 8*T**3*a**3*p*w + T**2*(4*a**2*c*d - 5*a**2*d*s/2 + 4*a**2*d*w**2 + 5*a**2*p*x/2) + T*(a**2*d/2 + a*d*w*x/2 + 17*a*p*s*w/2) + d*s**2 - d*x**2 + 3*p*s*x
+H coefficient of u, full T dependence 2*T**4*a**4*q + 4*T**3*a**3*f*w + T**2*(-2*a**2*c*q - 47*a**2*d**2/6 - 41*a**2*f*x/6 - 47*a**2*p**2/6 - 41*a**2*q*s/6 - 2*a**2*q*w**2) + T*(-a**2*q/2 - 4*a*d*p*w - a*f*s*w/2 - 7*a*q*w*x/2) - 6*d*p*x + f*s*x - 4*q*x**2
+G coefficient of u, full T dependence -2*T**4*a**4*z + 4*T**3*a**3*r*w + T**2*(2*a**2*c*z + 4*a**2*d*q - 4*a**2*f*p + 7*a**2*r*x/2 - 7*a**2*s*z/2 + 2*a**2*w**2*z) + T*(8*a*d*f*w - a*d*lam*q/2 + a*f*lam*p/2 - a*lam*r*x/2 + a*lam*s*z/2 + 22*a*p*q*w + 31*a*r*s*w/6 + 19*a*w*x*z/6) - 5*d**3/2 + d*f*x + d*p**2/2 - d*q*s - 5*f*p*s/2 + 29*p*q*x/2 + 10*r*s*x/3 + 7*x**2*z/3
+PASS exponents incl. x at a pole, all constant and linear orders and the second order at T=0
+PASS principal identity. Rotating correction p^4 (x^2+s^2)^2/(2 x^3)
+PASS B/u at null velocity vanishes for every T, before first variation
+PASS omitting the second derivative of P gives determinant 8 p^4 (x-is)^2
+PASS first-order relation. 16 q = -up (27x+26is)
+PASS derivative conflict 56 versus 53, gap 3
+PASS all ordinary-axis and two fast-case calculations

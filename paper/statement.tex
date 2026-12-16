@@ -1,0 +1,114 @@
+\section{Introduction and statement of the theorem}\lab{sec:intro}
+
+In an axisymmetric tokamak with nested flux surfaces, rotational invariance has two familiar consequences. The magnetic surfaces are surfaces of revolution, and the guiding-centre dynamics admits a conserved toroidal momentum \cite{Littlejohn}. Quasisymmetry was introduced to retain the second property in a three-dimensional device. This raises a geometric question. If the symmetry holds exactly throughout a plasma in force balance, how much freedom remains in the shape of the magnetic surfaces?
+
+\subsection{Quasisymmetry and equilibrium constraints}
+Garren and Boozer \cite{GB} studied the compatibility of quasihelical symmetry with toroidal geometry. A difficulty in perturbative constructions is already visible at second order in the distance to the magnetic axis. In the expansion of Landreman and Sengupta \cite[arXiv version, p.~5]{LS}, nine new shape functions enter ten new equations that depend on toroidal angle. Such a count identifies a possible obstruction. To deduce rigidity one must also exclude dependencies among the equations for exceptional axes and profiles.
+
+The assumptions on the field equations matter for this question. Rodr\'iguez, Sengupta and Bhattacharjee \cite{RSB} solve the weak quasisymmetry equations to arbitrary order about the axis, with suitable profile choices and without imposing force balance. Formal solvability to each order does not by itself yield a smooth equilibrium in a finite volume. Constantin, Drivas and Ginsberg \cite{CDG} construct nearly quasisymmetric equilibria with an additional small force. In a different direction, Landreman and Paul \cite{LP} obtain very small symmetry errors throughout a volume by numerical optimization. These results motivate a precise distinction between the zero set of the symmetry equations and the infimum of a design objective.
+
+We consider the exact strong equations of \cite{BKM} together with unforced isotropic equilibrium and a regular family of magnetic surfaces terminating at a single axis. The conclusion concerns the geometry of the given equilibrium. The input generator is allowed to change. The distinction between fixing an equilibrium and fixing a generator is essential both to the statement and to the proof.
+
+\subsection{The equilibrium and its flux surfaces}
+Let $\Omega$ be a bounded connected open subset of Euclidean three-space with smooth boundary. Its closure is diffeomorphic to a closed solid torus. Smoothness on $\om$ means smooth extension to a neighbourhood. We write $Xf=X\cdot\nabla f$ and $[X,Y]=D_XY-D_YX$. Set $\mu_0=1$, $J=\curl B$ and $S[X]_{ij}=(\partial_i X_j+\partial_j X_i)/2$. The scalar pressure $p$ is isotropic.
+
+\begin{definition}[Equilibrium and strong pair]\lab{def:strong}
+The fixed smooth fields $B,p$ satisfy
+\begin{equation}\lab{eq:equilibrium}
+ \Div B=0,\quad J\times B=\nabla p\quad\text{in }\Omega,\qquad
+ B\cdot n=0\quad\text{on }\partial\Omega,\qquad |B|>0\quad\text{on }\om .
+\end{equation}
+Here $n$ denotes the outward unit normal. A flux label $\psi$ is smooth, $B\psi=0$ in $\Omega$, and $\psi$ has one value on the whole boundary. Its critical set in $\om$ is a single smoothly embedded closed curve $\Gamma\subset\Omega$. The Hessian restricted to each normal plane of $\Gamma$ is definite, with either sign allowed. We require $p=P\circ\psi$ on $\om$ for some function $P$ with no prescribed regularity.
+
+A strong pair $(\psi,u)$ consists of such a label and a smooth field $u$ nonzero somewhere on $\om$. In $\Omega$ they satisfy
+\begin{equation}\lab{eq:strong}
+ \Div u=0,\qquad B\times u=\nabla\psi,\qquad
+ J\times u+\nabla(B\cdot u)=0.
+\end{equation}
+Write $\mathcal Q(\psi,u)$ for all the conditions on the pair.
+\end{definition}
+
+We call $\Gamma$ the \emph{magnetic axis}. It is a field line of $B$. Each other nonempty level of $\psi$ is a torus, called a \emph{magnetic surface} or \emph{flux surface}. We prove these facts in Section~\ref{sec:axis}. The definite normal Hessian means that the label varies quadratically to leading order as one leaves the axis. In particular a constant label is inadmissible. We allow flat pressure profiles, closed magnetic field lines and surfaces with no dense field line. There is no analyticity assumption on the spatial data.
+
+\subsection{The strong and weak symmetry equations}
+Write $\beta=B^\flat=B\cdot dx$, the one-form that assigns the scalar $B\cdot v$ to a displacement $v$. The generator $u$ moves points along magnetic surfaces since $u\psi=0$. Taking the curl of the cross-product equation and using both divergence equations gives $[u,B]=0$. The last equation of \eqref{eq:strong} is $\Lie_u\beta=0$, by Cartan's formula. Evaluating on $B$ gives $u|B|^2=0$.
+
+The \emph{weak} equations replace the last equation of \eqref{eq:strong} by $u|B|=0$, keeping the other two \cite[eqs.~(15a)--(15c)]{RHB}. Thus a strong pair is weak. The strong equations control the action on \emph{every} displacement through $\beta$. We will use this additional information, for example to show that the return time on a small transverse disc is constant. The theorem below assumes the strong equations and a single global flux label.
+
+\paragraph{Guiding-centre momentum.}
+In first-order guiding-centre dynamics let $v_\parallel$ be parallel velocity, $\mu$ magnetic moment, $m$ mass and $q$ charge. With a local vector potential $\curl\mathcal A=B$, the guiding-centre Lagrangian at fixed $\mu$ is \cite{Littlejohn,BKM}
+\[
+ \left(q\mathcal A+mv_\parallel B/|B|\right)\cdot\dot x
+       -mv_\parallel^2/2-\mu|B|.
+\]
+The lifted flow of $u$ keeps $v_\parallel$ fixed. It preserves $\beta/|B|$ and the energy, and $\Lie_u\mathcal A^\flat=d(\psi+\mathcal A\cdot u)$. Thus the variation is the total time derivative of $q(\psi+\mathcal A\cdot u)$. Subtracting this boundary term from the canonical momentum paired with $u$ gives the conserved quantity
+\[
+ \mathcal P_u=mv_\parallel B\cdot u/|B|-q\psi .
+\]
+The potential has cancelled, so this expression is global. This is the symmetry mechanism of Burby, Kallinikos and MacKay \cite[Secs.~4--6]{BKM}, with our convention for $B\times u$. Allowing approximate phase-space symmetries changes the determining equations \cite{BKMApprox}. Here $u$ is spatial and the conservation law refers to the displayed particle model.
+
+\subsection{The rigidity conjecture and its resolution}\lab{sec:conjecture}
+A Euclidean \emph{Killing field} $K$ has $S[K]=0$, so its flow preserves lengths and angles. On a connected domain $K(x)=b+a\times x$ for constant vectors $a,b$. A nonstationary closed orbit excludes translation and axial drift, leaving a pure rotation. We call an equilibrium \emph{axisymmetric} if some line $\ell$ has the following property. Every rotation $R$ about $\ell$ satisfies $R\Omega=\Omega$, $B(Rx)=DR\,B(x)$ and $p(Rx)=p(x)$. The straight rotation line $\ell$ and the closed field line $\Gamma$ have different roles, illustrated in Figure~\ref{fig:levels}.
+
+The relation between the symmetry of particle dynamics and the Euclidean metric is discussed in \cite[Sec.~7]{BKM}. Our formulation fixes both the global geometry of the magnetic surfaces and the order of the quantifiers. For the given equilibrium define
+\[
+ \mathcal S=\{(\psi,u):\mathcal Q(\psi,u)\},\qquad
+ \mathcal S_{\rm K}=\{(\chi,K)\in\mathcal S:S[K]|_{\om}=0\}.
+\]
+\noindent\textbf{Conjecture A (quasisymmetry rigidity).}
+For every equilibrium of Definition~\ref{def:strong}, if $\mathcal S$ is nonempty then $\mathcal S_{\rm K}$ is nonempty.
+
+This asks whether one can choose a generator that is an infinitesimal rigid motion. Finding a particular pair with nonzero strain would leave open the possibility that another pair works. A counterexample would have to exclude \emph{all} such choices on the same $(\Omega,B,p)$. The first assertion of the following theorem is exactly Conjecture A. Its geometric refinement also identifies the flux surfaces of the output.
+
+\begin{theorem}[Quasisymmetry Rigidity Theorem, QSR]\lab{thm:QSR}
+For each fixed $(\Omega,B,p)$ as above,
+\[
+  (\exists\,\psi,u\ \mathcal Q(\psi,u))
+  \ \Longrightarrow\
+  \exists\,\chi,K\quad \bigl(\mathcal Q(\chi,K)\ \text{and}\ S[K]|_{\om}=0\bigr).
+\]
+More precisely, given any input pair, its critical curve is an entire circle with centre $o$ and plane normal $a\ne0$. One can take
+\begin{equation}\lab{eq:output}
+ K(x)=a\times(x-o),\qquad \chi=F(\psi),\qquad
+ F\in C^\infty(\R),\quad F'(t)\ne0\quad(t\in\R).
+\end{equation}
+The rotations generated by $K$ preserve the domain, the magnetic field and the pressure. The original and output labels have exactly the same leaves.
+\end{theorem}
+
+The output generator can be normalized to unit angular speed by scaling the output flux with it. The assertion is existential in the generator. Indeed, the replacement $(\psi,u)\mapsto(f(\psi),f'(\psi)u)$ adds
+$(B\cdot u)f''(\psi)d\psi$ to the covector equation after its original zero term is multiplied by $f'$. A nonlinear relabelling generally requires a separate construction of the generator.
+
+\begin{example}[An axisymmetric equilibrium]\lab{ex:control}
+In cylindrical coordinates $(R,\varphi,Z)$ set $q=R^2$,
+\[
+ \psi=(q-1)^2/4+Z^2,\quad I=\sqrt{1-4\psi},\quad
+ B=(2Z/R,I/R,1-q),\qquad p=-2\psi,\quad K=R e_\varphi .
+\]
+Take $\psi<1/16$ and use unit vector components. The coordinates $((q-1)/2,Z)$ identify the section with a disc away from $R=0$. The normal Hessian at its centre is $2\,\mathrm{Id}$. The field is nonzero since $I^2\ge3/4$. Direct differentiation gives $\Div B=0$, $B\times K=\nabla\psi$ and $J=2B/I+2K$. Thus $J\times B=-2\nabla\psi$ and $J\times K=-\nabla I$. This also fixes the sign of the flux in \eqref{eq:strong}.
+\end{example}
+
+\input{geometryfigure}
+
+\subsection{Structure of the proof}\lab{sec:road}
+Fix a strong input pair. A useful intermediate theorem, proved in Corollary~\ref{cor:iff}, is
+\[
+ \boxed{\quad\text{a Killing output exists}\quad\Longleftrightarrow\quad
+       \text{the input magnetic axis is a circle}.\quad}
+\]
+This criterion separates two problems that require quite different methods. The first is to propagate the geometry of a single field line to the entire equilibrium. The second is to show that a noncircular closed line cannot support all the local data of the equilibrium. Figure~\ref{fig:route} gives the order of the argument.
+
+\paragraph{Status of the proof.}
+The proof is computer-assisted. Sections~\ref{sec:axis}--\ref{sec:ends} develop its mathematical argument and give shorter derivations of several eliminations. In step~V we state certain local inputs explicitly and prove the consequences used in the shorter derivations. For these inputs the written argument is not self-contained. Section~\ref{sec:end} specifies the formal results used to complete the proof and distinguishes them from the alternative calculations. The formal proof of the theorem is independent of the latter calculations.
+
+\paragraph{Intrinsic characterization of the axis.}
+Changing a label might seem to change the axis. In step I, derivatives of $|B|^2$ along $B$ and a rank test identify $\Gamma$ without a label. Hence a Killing output would force the input axis to be a closed orbit of a rotation. Step II uses two of the same invariants as coordinates on a disc. Transport by $u$ returns that disc pointwise with a common period. The profiles in these coordinates are shared by every transverse section.
+
+\paragraph{Propagation of the rotation.}
+In step III a circle specifies a candidate rotation. The transverse equations force agreement with its action to every order on the axis. Smooth functions can vanish to every order on a curve without vanishing nearby. Two continuation arguments are therefore needed, first to obtain an open tube and then to cross each successive regular torus up to the wall.
+
+\newpage
+\input{proofmap}
+\paragraph{The obstruction to a noncircular axis.}
+In step IV the embedding of the transported disc can still vary around a hypothetical noncircular axis. At each transverse order some equations determine the new position coefficients. The others constrain the curvature and the shear. A singular coefficient matrix leads to a separate fifth-order test. Otherwise one obtains a differential field generated by finitely many functions of arclength.
+
+Step V asks how many of these functions can be algebraically independent. The answer, denoted by $\mathfrak d$, is at most three. An algebraic place is a way to compare orders of growth in identities valid along the motion. At a curvature pole we can keep two observables independent if $\mathfrak d=3$, and one if $\mathfrak d=2$. When $\mathfrak d=1$ we compare different places of one curve, with the \emph{same} profile constants at both. Section~\ref{sec:cover} locates the seven cases. Step VI uses the exclusions to supply precisely the circularity hypothesis of step III.

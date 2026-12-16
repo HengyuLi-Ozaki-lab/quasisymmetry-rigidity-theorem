@@ -1,0 +1,15 @@
+terms at powers -1,0,1 of xi before profile substitution: [11, 37, 20]
+terms at powers -1,0,1 of xi before profile substitution: [50, 81, 58]
+terms at powers -1,0,1 of xi before profile substitution: [62, 231, 286]
+PASS coefficient columns [P0, P1, P2] at powers [0, 1, 2] determinant 72*a**3*c**3
+PASS coefficient columns [K, f0, f1] at powers [0, 2, 3] determinant -3456*a**10*c**2
+PASS scalar differential equation for the leading derivative of torsion
+PASS leading rows, constant R and J at the moving centre
+PASS h even, degree at most 2 leading term -8*(T**3 + a)
+PASS r even, degree at most 2 leading term -2*(17*T**4 - 9*T**3*lam + 6*T*a - 3*a*lam)
+PASS j even, degree at most 4 leading term -33*T**2
+PASS product identity, differentiated identity and the two leading coefficients of e.
+PASS pivot at column 3 2*z*(c + z)
+PASS pivot at column 2 3*c**2*z
+PASS pivot at column 1 192*c**3*z
+PASS scalar contradiction, conditional on integral torsion and [X]=w.

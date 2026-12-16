@@ -1,0 +1,13 @@
+SymPy 1.14.0
+order 2 terms before and after substitution 107 54
+order 3 terms before and after substitution 476 341
+order 4 terms before and after substitution 1365 1306
+pivots (1 + 0*I) (1 + 0*I) (1 + 0*I) (1 + 0*I) (-1 + 0*I)
+PASS three unit pivots and residual scalar. Seven speeds and observation: 246 56 274 2 3 4 5 1558
+PASS exact clock and scalar by both orders of rescaling and elimination
+PASS initial system, first drift, regular tests and the corner correction
+PASS origin. Leading degrees 3,2,3 and unique slope -1/2
+PASS shared direction, constant residue -2 and exact reference orbit
+PASS first variation at E=A=0. Coefficient 28 and incompatible d^2 term -6
+PASS unscaled determinant has no linear term at any E and starts at 4u(3x+z)
+PASS fast null case from position rows through the unscaled bound

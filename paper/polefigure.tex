@@ -1,0 +1,32 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,line cap=round,line join=round]
+\definecolor{pointred}{RGB}{154,58,17}
+\begin{scope}[scale=1.47]
+ \draw[->,ink!60] (-1.78,0)--(1.78,0) node[below left] {$\Re$};
+ \draw[->,ink!60] (0,-1.36)--(0,1.38) node[left] {$\Im$};
+ \node[ink,below left] at (0,0) {$0$};
+ \foreach \y/\labv in {1/i,-1/-i}{
+  \draw[sea,very thick,fill=white] (0,\y) circle[radius=2.3pt] node[right=4pt] {$\labv$};
+ }
+ \foreach \x/\labv in {-.866025/-,.866025/+}{
+  \fill[pointred] (\x-.05,-.05) rectangle (\x+.05,.05);
+  \node[pointred,below=3pt] at (\x,0) {$\labv\sqrt{3}/2$};
+ }
+\end{scope}
+\draw[ink!18] (2.92,-1.82)--(2.92,1.82);
+\begin{scope}[shift={(3.42cm,0)}]
+ \draw[sea,very thick,fill=white] (0,1.31) circle[radius=2.3pt];
+ \node[anchor=west,text width=7.05cm] at (.21,1.31)
+ {At $\pm i$ the differential equation degenerates.\\The observation matrix $Q(-1)$ is invertible.};
+ \node[ink] at (0,.05) {$\infty$};
+ \node[anchor=west,text width=7.05cm] at (.21,.05)
+ {At infinity $Q(0)$ controls growth.\\Only affine functions and constants remain.};
+ \fill[pointred] (-.07,-1.28) rectangle (.07,-1.14);
+ \node[anchor=west,text width=7.05cm] at (.21,-1.21)
+ {At $\pm\sqrt3/2$ the adjustable even term vanishes.\\The two predicted sums disagree.};
+\end{scope}
+\end{tikzpicture}
+\caption{The complex plane of $w/\sqrt c$ in Lemma~\ref{lem:rank}. The matrix argument is $t=c/w^2$, so $t=0$ tests infinity. At the origin one uses the unweighted system \eqref{eq:unweighted}. These are points of a rational function identity.}
+\lab{fig:poles}
+\end{figure}

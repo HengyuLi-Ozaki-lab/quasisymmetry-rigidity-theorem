@@ -1,0 +1,12 @@
+SymPy 1.14.0 input TerminalUa.lean
+sha256 095d5348d61015b861f4164b143a6bdaa26715e6973f69dfe2c27c0366f7146d
+label 0 degrees in Y 4 8 15
+degree in J 29 digits at largest coefficient 275
+degree in J 46 digits at largest coefficient 486
+PASS integer elimination, gcd over Q is 1
+PASS 208 source terms and all 77 modular coefficients agree
+label 1 degrees in Y 4 8 15
+degree in J 29 digits at largest coefficient 905
+degree in J 46 digits at largest coefficient 1552
+PASS integer elimination, gcd over Q is 1
+PASS 208 source terms and all 77 modular coefficients agree

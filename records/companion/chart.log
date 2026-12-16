@@ -1,0 +1,14 @@
+LEAN_PATH [PROJECT]/lean/integration/ReviewFinal/clean/build:[PROJECT]/lean/.lake/packages/aesop/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/batteries/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/importGraph/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/mathlib/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/plausible/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/Qq/.lake/build/lib/lean
+$ [TOOLCHAIN]/lean-4.19.0-darwin_aarch64/bin/lean --version
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+ exit 0
+sha256 f9f5135305f26ab8fec20c3232fbc1505e0e448f5b837deb9230642d0510aceb
+$ [TOOLCHAIN]/lean-4.19.0-darwin_aarch64/bin/lean -j1 -s 262144 [REPOSITORY]/companion/lean/Chart.lean
+'QSRPaper.quadraticBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSRPaper.radialDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSRPaper.radialDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSRPaper.chartFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSRPaper.radialPole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSRPaper.fibreDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+ exit 0
+PASS chart 6 axiom reports

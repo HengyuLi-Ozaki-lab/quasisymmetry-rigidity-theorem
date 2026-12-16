@@ -1,0 +1,11 @@
+F numbers of terms by degree in e 0 10 48
+J numbers of terms by degree in e 1 14 65
+A numbers of terms by degree in e 2 25 191
+dA numbers of terms by degree in e 0 31 252
+ddA numbers of terms by degree in e 0 40 360
+boundary columns Matrix([[2*t**2 + 14*t + 8, 3*t**2 - 24*t + 29], [2*t**2 + 18*t + 22, -3*t**2 + 30*t - 53], [2*t**2 + 22*t + 40, 3*t**2 - 36*t + 83]])
+minors 2 2
+PASS boundary slopes, degree-four minor is squarefree modulo 5
+L 3*a*s/(8*k**2*z) M 45*N*a/(128*k**2*z) + 23*S*a/32 + 25*a*z/(128*k**2) - 51*I*a/(32*k**2) + 3*I*lam/16 - 11*k**4/(32*a*z)
+defect 3*N**2*a**2*s**4/(32*k**4*z**2)
+PASS both routes to nonzero defect at the last direction

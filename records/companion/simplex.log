@@ -1,0 +1,6 @@
+integer simplex verification, Python 3.15.0
+0 source af4d510185fb3feaa5c006be2e747bb04009fde28f6c3f28f9425aee27ed9f36
+0 degree bound 13 simplex 560 positive RHS digits 904 sha256 205480c5d75aca2b82fc5b654ed9b2ef02e3f167debf3554090ca7e864880e89
+1 source 7aa6e773c39b657fa46bca653f57937af69d7fc97d384e0387d8e658cf542c38
+1 degree bound 13 simplex 560 positive RHS digits 2572 sha256 28323472ac7743bf56b9db6e890f4d1b35e7fdc1ab1d2261a9ef345e26b792ce
+PASS both term-tree identities in Z[H,Y,J]

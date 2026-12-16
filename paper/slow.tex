@@ -1,0 +1,74 @@
+\subsection{Transport of the common constants}\lab{sec:labels}
+A change of section along the axis leaves the polynomials on the transported disc unchanged. This is the restriction that couples the two ends of the argument. The common pole determines several of their coefficients. A slow pole still has a free torsion value, but it has to accommodate those \emph{same} coefficients.
+
+Put $\Xi=4P_0-2bP_2/a-L$, where $L=b\lambda$. Write $m_j,p_j$ for the coefficients of the monomials with $Y$-exponent $j$ in the homogeneous disc polynomials $M_2,I_3-M_3$, respectively, and put $n_2=P''(0)+C'(0)^2+C''(0)$ using the pressure profile. In this subsection use the following scalar parameters, where $H$ now denotes a constant.
+\[
+ H=bK_0,\quad M=ab^3,\quad D_0=b(p_2-4m_2)/a,\quad N_0=b^2n_2 .
+\]
+
+\begin{claim}[Two places]\lab{red:two}
+A surviving measured motion has a common pole of $k,W$ and a slow pole of $k$. Its disc coefficients satisfy the static relations \eqref{eq:slowstatic}. The common pole supplies a real parameter $J$ and one of the two pairs
+\[
+ (\Xi,L)=(52/9,-80/27),\qquad
+ (\Xi,L)=(-7796/583,-16761040/339889)
+\]
+in that order, called labels zero and one. The three equations \eqref{eq:profiles} determine $D_0,M,N_0$ from $H,J$ at this label. At the slow pole $W,X,\tau$ are integral and
+\[
+ \omega=[W],\qquad \omega^2=-ab,\qquad [X]=\omega/2 .
+\]
+\end{claim}
+
+The need for a second pole is substantive. An intermediate test at the common pole also admits $\Xi=-169/2$. Removing that value requires higher coefficients. Finding a slow pole for either surviving label also requires ruling out the other possible types at the remaining poles. We separate those local questions from the following implication.
+
+\begin{proposition}[Incompatibility of the two places]\lab{prop:stationary}
+The local data in Local input~\ref{red:two} are incompatible with the shear equation and the first three equations of Lemma~\ref{lem:rows}.
+\end{proposition}
+\begin{proof}
+Write $Y=b[\tau]$ at the slow pole, reserving $Y$ for this scalar throughout the calculation. The two real constants $H,J$ map into its residue field as constants. Only $Y$ is evaluated locally. The entire comparison will take place in this one field.
+
+\smallskip\noindent\emph{Choose the independent variable.}
+Use $s=(bk)^{-2}$ as a local variable in place of arclength and put
+\[
+ u=X/\omega,\quad z=W/\omega,\quad y=b\tau,\qquad
+ \partial=D/\omega=-2u\,s\,d/ds .
+\]
+On the normalized curve we may write $s=t^m$ in a formal local parameter $t$, by taking an $m$th root of a unit. Thus the series in $s$ may initially have fractional exponents. The formula for $\partial$ follows by the chain rule on the algebraic extension, and it preserves each order bound. By \eqref{eq:riccati},
+\begin{equation}\lab{eq:slowshear}
+ \partial z+z^2-1=(2y-L)s+Ms^2,\qquad u(0)=1/2,\quad z(0)=1.
+\end{equation}
+A first term of $z-1$ at order $0<q<1$ would have nonzero multiplier $2-q$ on the left. Hence $z-1=O(s)$ and $z_1=2Y-L$, where subscripts denote coefficients of powers of $s$. We can now eliminate $y$ entirely.
+
+\smallskip\noindent\emph{Locate the freedom in the series.}
+Use the three vanishing expressions
+\begin{equation}\lab{eq:slowrows}
+ \mathcal R=bsR,\qquad \mathcal Q=b^5s^2Y_3/M,\qquad \mathcal G=bs^2 X_3.
+\end{equation}
+At a first positive nonintegral order $q$ of $u,z$, write $U,V$ for the two coefficients, allowing one of them to vanish. The coefficients at this order, denoted by $\delta$, satisfy
+\begin{align}
+ \delta\mathcal R&=2(q-3)U+
+ \big((3-q)\Xi+4q-7+(2q^3-11q^2+17q-6)z_1\big)V,\nonumber\\
+ \delta\mathcal Q+\tfrac{q(q-1)}6\delta\mathcal R
+ &=-\tfrac12(q-2)(q-1)^2V .\lab{eq:slowind}
+\end{align}
+Appendix~\ref{app:slow} derives this two-row calculation, including the possible simple pole in the normalized expressions. Its determinant is
+\[
+ -(q-3)(q-2)(q-1)^2 .
+\]
+Thus no first nonintegral exponent exists. The singular \emph{integer} orders $1,2,3$ explain why one cannot solve for both new coefficients at every step.
+
+\smallskip\noindent\emph{Resolve the three singular orders.}
+Write $R_j,Q_j,G_j$ for the coefficients in \eqref{eq:slowrows}. At order one only one relation remains,
+\[
+ 4u_1=(2\Xi-3)z_1+z_1^2-L^2+3L-H-M .
+\]
+At order two $R_2$ determines $u_2$ in terms of $z_2$. The other two rows at that order constrain the parameters. At order three $R_3$ fixes $z_3$ and $Q_3+G_3$ fixes the delayed $z_2$. At order four $G_4$ after elimination of $u_4$ determines the delayed $u_3$. At order five there is no delayed coefficient to determine. The four equations left over are
+\begin{equation}\lab{eq:residualfour}
+ A=G_2+2Q_2,\qquad B=Q_2,\qquad C^\circ=Q_3,\qquad D^\circ=G_5,
+\end{equation}
+each set equal to zero after substitution. The order of elimination and all pivots are given in Appendix~\ref{app:slow}. In particular none of the divisions depends on $H,Y,J$.
+
+\smallskip\noindent\emph{Test the remaining freedom.}
+Use earlier equations to shorten the last two. After clearing rational factors, the four polynomials have $8,11,23,23$ terms and degrees $2,3,5,5$. The first three relations reduce every monomial in $H,Y,J$ to a linear combination of a list of $23$ monomials including $1$. Multiply the last relation by each monomial on this list and reduce again. A putative solution would make the vector of the $23$ monomial values a null vector of the resulting rational matrix. Its first coordinate is $1$. But the two determinants are respectively $2$ and $12$ modulo $43$, with all divisions in this last matrix calculation valid modulo $43$ by Appendix~\ref{app:slow}. Both matrices are therefore invertible in characteristic zero. This proves the proposition.
+\end{proof}
+
+\scope{This calculation proves incompatibility given Local input~\ref{red:two}. It does not derive the static constraints, classify the common pole, eliminate the third label or produce the slow pole. Section~\ref{sec:formal} describes how the formal argument supplies the simultaneous data needed for the final contradiction.}

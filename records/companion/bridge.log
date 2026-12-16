@@ -1,0 +1,14 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+ exit 0
+sha256 OrdinaryShort.lean 2454d2e9c60dca05103764960071f05075815043adedcca189e73412f7e876ee
+sha256 SpecialShort.lean be26d21f6ec2973bce783464c4125cebd86c72580ba2c2e4a44abcb8081f0ccf
+sha256 PairGw.lean 41b887142a0682323f6f0c1fda31526a0de291d7194a5357fa40ca519973c2c4
+sha256 PairGw.olean 31946fa285381a26a4b6c24156efd87bcb32632c4f46960f990f1f381da52b20
+sha256 bridge.py 655e8fd0b39b0b9c6cedab9589fdadf836db0e29ef418fe50f1056308d699acb
+sha256 FinalGw.lean 67eddf84fd659317d8098656061bda6d6b0f9d33ce2220b4e8e0f997ac27292d
+'QSR.Paper.Shortcuts.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSR.Paper.Shortcuts.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSR.Paper.Shortcuts.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSR.Integration.Ord.AxisField.Lower.HarmonicGw.excludeOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+ exit 0
+PASS both new proofs compose at QSR.Integration.Ord.AxisField.Lower.HarmonicGw.excludeOne

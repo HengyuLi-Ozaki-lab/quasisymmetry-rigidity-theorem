@@ -1,0 +1,14 @@
+PASS at t = -1 Matrix([[6, 2, 2], [4, 5, 4], [5, 2, 4]]) det mod 7 = 4
+PASS at t = 0 Matrix([[6, 2, 0], [6, 3, 2], [6, 2, 4]]) det mod 7 = 3
+PASS all affine solutions give 4V-U=(4w²-3c)(X1-Z0/9)+7wX0.
+weight 2 retained monomials 24
+weight 3 retained monomials 58
+weight 2 retained monomials 172
+PASS leading P, labels {P0: -4 + c*lam/(2*a), P1: 0, P2: -2*a**2/c + a*lam/2}
+PASS leading H vanishes, leading G has degree 3 and must vanish by transcendence.
+PASS three first variations. Coefficients of L after normalization
+R 6*a - c*lam/3 + 4*lam*w**2/9
+S 3*K*c/4 + 3*a*f0 - 8*a*m0 + 7*a - 5*c*lam/12 + w**2*(-K/4 - 2*a/c + 23*lam/36 + 2*f2/a - 8*m2/a) + w*(-3*f1 + 9*m1 + 3*c*f3/a**2) - c*f2/a + 2*c*m2/a
+P 47*K*c/4 + 27*a*f0 - 72*a*m0 - 9*a - 43*c*lam/4 + w**2*(-107*K/12 - 18*a/c + 133*lam/12 + 18*f2/a - 72*m2/a) + w*(-27*f1 + 81*m1 + 27*c*f3/a**2) - 9*c*f2/a + 18*c*m2/a
+PASS derivative system, 4V-U=R.
+PASS equal torsion calculation, conditional on the leading limits in the manuscript.

@@ -1,0 +1,71 @@
+\section{From a circle to a symmetric open tube}\lab{sec:circle}
+\route{III}{The next two sections prove the conditional implication from a circular axis to a rotation of the whole equilibrium.}
+
+Assume for now that $\Gamma$ is a circle of radius $R_0$ about the $Z$-axis. Orient the coordinates so that the normalized axial velocity is $e_\varphi$ and let $K=R e_\varphi$. Write $\mathcal R_\theta$ for rotation through angle $\theta$. The purpose of this section is to establish an actual open set of symmetry before any argument on the outer flux surfaces.
+
+\begin{lemma}[Infinite order contact]\lab{lem:flat}
+Every derivative of $[K,B]$ vanishes on $\Gamma$.
+\end{lemma}
+\begin{proof}
+Here $k$ is constant and $\tau=0$. The periodic solution of the autonomous scalar equation \eqref{eq:riccati} is constant by uniqueness at an extremum. Thus the axis and the two linear columns of $F$ in Lemma~\ref{lem:mark} rotate rigidly. Average the position in the rotating frame,
+\[
+ A(\varphi,z)=\mathcal R_\varphi\frac1{2\pi}
+ \int_0^{2\pi}\mathcal R_{-\theta}F(R_0\theta,z)\dd\theta .
+\]
+This map has the same first jet along the axis and is an embedding on a smaller tube. Indeed, local injectivity follows from the first jet and pairs outside any neighbourhood of the diagonal on the axis are separated by compactness. Put $H=F\circ A^{-1}=\mathrm{id}+\xi$, using $s=R_0\varphi$ in this formula. Let $\bar B$ be the push-forward by $A$ of the components in \eqref{eq:chart}. Then $H_*\bar B=B$. Both $H^*dV$ and $(H^*g_{\rm Eucl})(\bar B,\cdot)$ are rotation invariant. The cylindrical components of $\xi$ have zero angular mean at fixed $(R,Z)$, since the actual angle of $A$ differs from its label angle by a function of $z$ alone.
+
+Use $X=R-R_0$, $Y=Z-Z_0$ temporarily, and $\rho^2=X^2+Y^2$. Denote the linear normal components of $\bar B$ by $P_1=L_{11}X+L_{12}Y$, $Q_1=L_{21}X+L_{22}Y$. Their matrix is similar to the matrix of $\mathcal J$ since $A_\varphi$ is purely azimuthal. Thus $\operatorname{tr}L=0$, $\det L=ab>0$ and $L_{12}\ne0$.
+
+Suppose $\xi=O(\rho^j)$, initially $j=2$. The nonlinear Jacobian remainder is $O(\rho^{2j-2})$. In the metric the nonlinear term contracted with $\bar B$ is $(D\xi)^tD_{\bar B}\xi=O(\rho^{2j-1})$ because the normal velocity vanishes on the axis. Remove the angular averages. The degree $j-1$ divergence and the degree $j-1,j$ parts of $(D\xi+D\xi^t)\bar B$ vanish. This uses equivariance of the linear operators and the zero mean of $\xi$.
+
+Write $(r_j,f_j,z_j)$ for the homogeneous degree $j$ components of the displacement in the radial, azimuthal and vertical directions. The mixed entries of twice the strain are $f_X+(r_\varphi-f)/R$ and $f_Y+z_\varphi/R$ and the azimuthal entry is $2(r+f_\varphi)/R$. The lower normal equations give $\partial_Xf_j=\partial_Yf_j=0$, hence $f_j=0$. The degree $j$ azimuthal equation then gives $r_j=0$, and the divergence gives $z_j=c(\varphi)X^j$. The remaining normal equations, with axial speed one, are
+\[
+ \partial_X f_{j+1}=-jc X^{j-1}Q_1,\qquad
+ \partial_Y f_{j+1}=-R_0^{-1}c_\varphi X^j-jc X^{j-1}P_1 .
+\]
+Equality of mixed derivatives in the coefficient of $X^{j-2}Y$ implies $j(j-1)cL_{12}=0$. This advances the induction without discarding the unknown next angular coefficient. Differentiating the resulting identities along the axis proves full flatness. The push-forward relation and $[K,\bar B]=0$ give the assertion.
+\end{proof}
+
+\subsection{A common elliptic operator}
+For any rotation $K$ define
+\begin{equation}\lab{eq:correction}
+ W_K=[K,B],\quad y=Kp,\quad z=K\Lambda,\quad
+ U=W_K+(y/h)B,\qquad S_0=KT=2B\cdot U .
+\end{equation}
+The variable $U$ is chosen to cancel a derivative of the pressure error. Indeed $By=-W_Kp=-Up$, $Kh=S_0-2y$ and $J=\Lambda B+B\times\nabla p/h$. Differentiate the last identity by rotations, which preserve the Euclidean operations. The term $B\times\nabla y/h$ cancels with the corresponding part of $\curl(yB/h)$. This gives
+\begin{align}
+ \curl U&=\Lambda U+zB+U\times\nabla p/h
+       -S_0 B\times\nabla p/h^2+yB\times\nabla T/h^2,\lab{eq:curl}\\
+ \Div U&=-Up/h-yg/h^2,\qquad
+ Kg=Uh-yg/h+B S_0+2Up . \lab{eq:div}
+\end{align}
+
+\begin{lemma}[Factorization]\lab{lem:factor}
+Suppose $y=\alpha B S_0+M_0U$ and $z=\eta B S_0+N_0U$ with smooth scalar coefficients and order-zero linear maps. Then, in Cartesian components,
+\begin{equation}\lab{eq:product}
+ (A:D^2)\Delta U_i=\sum_{|\mu|\le3}L_{i\mu}\partial^\mu U,\qquad
+ A=\mathrm{Id}+\frac{\alpha}{h}(\nabla T\otimes B+B\otimes\nabla T)
+\end{equation}
+with smooth rows $L_{i\mu}$.
+\end{lemma}
+\begin{proof}
+Let $v=\nabla(B S_0)$. By $\Delta U=\nabla\Div U-\curl\curl U$, the second order terms form the vector operator
+\[
+ Q S_0=-\alpha g v/h^2
+      -v\times(\eta B+\alpha B\times\nabla T/h^2).
+\]
+The rest is $M_1 U$ of order at most one. Taking the dot product gives $B\cdot Q S_0=-\alpha\nabla T\cdot v/h$ by $BT=g$. Therefore
+$L S_0=N_1U$ for $L=\Delta+(2\alpha/h)\nabla T\cdot\nabla B(\,\cdot\,)$, where the last operation means $\nabla T\cdot\nabla(B S_0)$ on $S_0$. Each $Q_i$ is scalar, so $[L,Q_i]$ has order at most three. Applying $L$ to $\Delta U_i$ gives $Q_i N_1U+[L,Q_i]S_0+L(M_1U)_i$. Moving the first-order part of $L$ to the right proves \eqref{eq:product}.
+\end{proof}
+
+\begin{proposition}[Open tube]\lab{prop:tube}
+For a circular magnetic axis, $[K,B]=K\psi=0$ on an open neighbourhood of the entire axis.
+\end{proposition}
+\begin{proof}
+On the tube in Lemma~\ref{lem:mark}, $h,g$ are transverse coordinates. Both $p$ and $\Lambda$ are $u$-invariant by \eqref{eq:J}. On a smaller full tube they are smooth functions $\Pi(h,g)$ and $\mathcal B(h,g)$, obtained by restriction to the fixed disc. The chain rule and \eqref{eq:div} give
+\[
+ d_0y=\Pi_h S_0+\Pi_g(B S_0+Uh+2Up),\qquad
+ d_0=1+2\Pi_h+g\Pi_g/h .
+\]
+Since $dp=0$ on the axis and $dh,dg$ are independent there, $\Pi_h=\Pi_g=0$ there. Hence $d_0$ stays nonzero and $\alpha=\Pi_g/d_0$ vanishes on the axis. The same substitution into $K\mathcal B$ gives the required expression for $z$. The matrix in \eqref{eq:product} is the identity at each axial point and uniformly positive nearby. Lemma~\ref{lem:flat} makes $Kh,Kg,y,U$ flat. The common-weight estimate of Lemma~\ref{lem:point} gives $U=0$ in a neighbourhood of each such point. The formula for $y$ recovers $W_K=0$. By compactness these neighbourhoods contain a full tube. There $K$ annihilates $h,g$ and so is a multiple $f u$ of their common tangent. Now $0=\Lie_K\beta=C\,df$ and $C$ is nonzero near the axis. Thus $f$ is a nonzero constant on a connected smaller tube, giving $K\psi=0$ there.
+\end{proof}

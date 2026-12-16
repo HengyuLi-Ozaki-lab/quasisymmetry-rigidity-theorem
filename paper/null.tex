@@ -1,0 +1,87 @@
+\subsection{Null positions at the two speeds}
+A sum of two squares can vanish in the residue field even though each summand is a unit. We follow the same two complex factors at both speeds. Different choices of the time scale reveal a single surviving limit in the fast case and three candidate curves at unit speed.
+
+\begin{proposition}[Case 4. A null position at fast speed]\lab{case:4}
+At the fast place of Section~\ref{sec:cover} the finite position cannot be null.
+\end{proposition}
+
+\paragraph{Two factors and a clock.}
+Write $A=k^{-2}$ and $w=W$. With $i^2=-1$ chosen so that $[x]=i[s]$ in the planar coordinates, put
+\[
+ Z_\pm=2a(X-W)\ \pm\ i(k^2 Z-a^2 A).
+\]
+Their product is $4a^2(g_1^2+g_2^2)\ne0$ by the existence of an ordinary point. Now $AZ_+=x+is$ is a unit and $AZ_-=x-is$ is small. In the preceding clock $\mu D$, the derivative of $AZ_+$ has residue $-4i$, since $[p]=-2$ and $[d]=i[p]$ in that chart. Since $[\mu X]=0$, the scale $\rho=Z_+/DZ_+$ differs from $\mu$ by a unit factor. Denote $\rho D$ by a dot. It preserves all order bounds by Lemma~\ref{lem:log}. Put
+\begin{equation}\lab{eq:nullclock}
+ d=(AZ_+)^{-1},\quad E=\rho Z_+/(2a),\quad
+ g=a\rho/(2AZ_-),\quad \chi=Z_-/Z_+,\quad T_0=Ad .
+\end{equation}
+Here $d$ is a unit. The small quantities $A,E,\chi$ satisfy $g\chi=a^2Ad^2 E$. Also $\dot T_0=-T_0$ exactly. The two remaining variables are $t=\rho DZ_-/Z_-$ and $v=\rho^2D^2Z_+/Z_+$. They measure how the small factor moves and how the clock changes.
+
+\begin{lemma}[The surviving limit]\lab{lem:nullchart}
+The three position equations force $[g]=-1$, $[t]=0$, $[v]=1$. All three quantities
+\begin{equation}\lab{eq:nullcentre}
+ \xi=t+v+g+E,\qquad \zeta=t-E,\qquad \pi=v-1+E
+\end{equation}
+are $O(A)$.
+\end{lemma}
+The proof in Appendix~\ref{app:null} eliminates three higher derivatives to leave one scalar equation $F=0$. At the singular limit $g,t,v\to0$ in the valuation sense, solve $F$ for $v$ and differentiate this solution. The first mismatch at $E=0$ is $gt(g+2t)/4$. Its derivative is a multiple of itself. Subtracting that multiple makes the next equation divisible by $E$. The resulting quadratic and two cubics leave only $[t/g]=-1/2$. The same comparison excludes this direction and the other limit with $[v]=0$. The bound in the lemma is proved before dividing by $A$.
+
+\paragraph{A separation principle.}
+Set $x=\xi/T_0,\ z=\zeta/T_0,\ u=\pi/T_0$, which are integral by the lemma. Use the subring
+\[
+ S=\C[A,E,d,w,g,g^{-1},x,z,u]\subset\val,\qquad I=(A,E)S.
+\]
+We use the derivative $\mathcal D=(1+E)^2\rho D$ to clear the denominators in a finite expansion. The equations of Appendix~\ref{app:null} give $\mathcal DS\subset S$ and
+\begin{equation}\lab{eq:nullspeeds}
+ \mathcal DA\in AI,\quad(\mathcal D-1)E\in EI,\quad
+ (\mathcal D+1)d\in dI,\qquad
+ \mathcal Dw,\ \mathcal Dx,\ \mathcal Dz+x,\ \mathcal Du\in I .
+\end{equation}
+Also $g=-1-E+T_0(x-z-u)$, so $\mathcal Dg,\mathcal D(g^{-1})\in I$. Write $o(s)=s\mathfrak m$ for the elements strictly smaller than a nonzero scale $s$. We call $n$ the rate of a term $f$ at this scale if $(\mathcal D-n)f\in o(s)$. All differentiations of errors below are valid by the logarithmic derivative bound.
+
+\begin{lemma}[Separation by rates]\lab{lem:ratesep}
+Let $b_*=A$ or $Ad$ and put $n=0$ or $-1$ respectively. If $b_*E^\ell\in o(s)$ for $\ell\ge1$, every element of $b_*S$ is killed modulo $o(s)$ by a nonzero polynomial in $\mathcal D$ whose roots are integers at most $n+\ell-1$.
+\end{lemma}
+\begin{proof}
+Modulo $I$, each monomial of $S$ is killed by a power of $\mathcal D+j$, where $j$ is its exponent of $d$. Indeed the only remaining differentiation after this shift replaces a $z$ by $-x$. The exponent of $d$ is nonnegative even though $d$ is a unit of $\val$.
+
+Choose $K$ with $b_* A^K\in o(s)$ using discreteness at the chosen place. For a term $b_*A^iE^h f$, $f\in S$, the prefactor shifts rates by $n+h$ modulo terms of higher total degree in $A,E$. Only $i<K,\ h<\ell$ matter. Starting with the largest total degree, apply the shifted annihilator of $f$ modulo $I$ and then the already constructed annihilators of the higher terms. Products of the polynomials handle sums. This finite induction uses no uniqueness of the representation in $S$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{case:4}]
+We explain how three successive coefficients are read. Appendix~\ref{app:nullend} gives the finite calculation. Two linear equations eliminate $x,z$, leaving a quadratic $q$ and a linear polynomial $r$ in $u$ for which
+\[
+ E q(u),\ E r(u)\in (Ad,E^6)S .
+\]
+The factor $E$ must be retained. At $A=E=0$ the first polynomial is
+\[
+ q(u)=8u\{u-a(w+i(3\lambda-K_0))\}.
+\]
+Apply Lemma~\ref{lem:ratesep} to $AdS$ with $s=E,\ \ell=1$. The leading term has rate one and the annihilator has roots at most $-1$. Hence $[u]=\varphi[a(w+i(3\lambda-K_0))]$ with $\varphi=0$ or $1$.
+
+Next set $A=0$ in the polynomial $r$. Its first possible term has degree three in $E$. At the selected root its coefficient is $-384a^2 P_\varphi(w)$, where
+\begin{align*}
+ P_\varphi(w)={}&ab(b\lambda+2P_0-9-4bP_2/a)\\
+ &+\bigl(i(1+2\varphi)(3\lambda-K_0)-6bP_1\bigr)w\\
+ &+(b\lambda-4P_0+2bP_2/a+4+2\varphi)w^2 .
+\end{align*}
+Thus $E^4 P_\varphi(w)\in AS+o(E^4)$. The rate is four. Apply the lemma with $b_*=A,\ \ell=4$. The residue of $P_\varphi(w)$ vanishes. Since $[w]$ is transcendental over $\C$, all three coefficients vanish. Separate real and imaginary parts in the middle one and solve the other two to get
+\begin{equation}\lab{eq:nullprofile}
+ K_0=3\lambda,\quad P_1=0,\quad
+ P_0=b\lambda/2+(4\varphi-1)/6,\quad
+ P_2=a\lambda/2-a(7-\varphi)/(3b).
+\end{equation}
+
+Finally follow the chosen simple root of $q$ one order further at $A=0$. At centre one we also need its continuation at $d=0$ in the polynomial calculation. The divided difference in Appendix~\ref{app:nullend} places each term in the middle column in $AdS+o(s)$.
+\[
+ \begin{array}{c|l|l}
+ \varphi&\text{term}&s\\\hline
+ 1&-2880a^4 w^2 E^5d & E^5\\
+ 0&1584a^4 w^2 E^5d+64i a^4 w^2 AE^2&
+       \text{a dominant member of }E^5,AE^2 .
+ \end{array}
+\]
+At centre one take $\ell=5$. The roots of the annihilator are at most three, while the displayed term has rate four and nonzero leading coefficient. At centre zero take $\ell=3$, since $AdE^3=o(AE^2)$. All roots are at most one. Both rates four and two survive. Apply $\mathcal D-2$ and $\mathcal D-4$ separately to isolate each term. Both would have to be $o(s)$, although at least one has the size of $s$. This excludes both centres, even if $E^5$ and $AE^2$ have the same order.
+\end{proof}
+
+\input{fixednull}

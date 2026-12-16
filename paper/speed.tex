@@ -1,0 +1,94 @@
+\subsection{Comparing curvature with the speed of differentiation}\lab{sec:speeds}
+In dimension three take a place of $\field$ over $1/k=0$ with coefficient field $\C(W,U_*)$. This is possible by Proposition~\ref{prop:dim}. The three triangular combinations $\mathcal P,\mathcal H,\mathcal G$ in Appendix~\ref{app:polar} remove the highest derivatives and separate growth due to large curvature from growth due to rapid differentiation. For the following computation write
+\begin{equation}\lab{eq:speeds}
+ T=k^{-2},\quad c=ab,\quad Z=c+W^2+DW,\quad Y=DZ/Z+2X .
+\end{equation}
+By \eqref{eq:firstfield}, $Z=-2U_*+a\lambda T-a^2T^2$. Consequently $w=[W]$ and $s=[Z]=-2[U_*]$ are independent. In particular $Z$ is a unit. If $\mu,\mu X,\mu Y$ are integral then $\mu DU_*$ and $\mu DW$ are integral, so Lemma~\ref{lem:log} applies. Write a dot for the induced residue derivation of $\mu D$ when the scale $\mu$ is specified. In particular for $z_j=[\mu^j D^j z]$ and $\ell=[D\mu]$ we have
+\[
+ \dot z_j=z_{j+1}+j\ell z_j
+\]
+whenever the entries are defined. This accounts for the derivative of the chosen scale.
+
+\begin{proposition}[A single place and scale]\lab{prop:scale}
+At this place at least one of $X,DU_*$ has a pole. Choose $\eta$ as the reciprocal of the larger of the two in the valuation ordering, choosing $1/DU_*$ in a tie. Then
+\[
+ \eta/T\in\val,\qquad TX\in\val^\times,\qquad [\eta DU_*]\ne0 .
+\]
+If $[\eta/T]=0$, then $[\eta X]=0$ and $\eta DU_*=1$.
+\end{proposition}
+Proposition~\ref{prop:radial} already makes $TX$ integral since $Z$ is a unit. We prove the remaining assertions in four steps. A monomial of weights $(i,j)$ in Appendix~\ref{app:weights} becomes integral on multiplication by $k^{-i}\mu^j$ at any controlling scale. We will compare the surviving terms of the same three zero equations. The strict inequalities in the weight table are what permit taking residues.
+
+\paragraph{Step 1. The derivative cannot be regular.}
+If $X,Y$ are integral, use $\mu=1$. Divide the three rows by $k^4 Z^2,k^6 Z^3,k^6 Z^4$ respectively. Equations~\eqref{eq:largest} give their residues, with $X,Y,DX,DY$ read as $x,y,\dot x,\dot y$ and $Z,W$ as $s,w$. Here
+\[
+ \dot w=s-c-w^2,\qquad \dot s=s(y-2x).
+\]
+The second equation gives $y=(c-5s+5w^2)/(13w)$. Insert this and its derivative into the first, which is linear in $x$.
+
+Here is a short way to check that the coefficient of $x$ is nonzero and that the third equation is inconsistent. Evaluate the rational expressions at $s=0,w^2=-c$. At this point both displayed derivatives vanish, $y=4w/13$, and the coefficient of $x$ is $2w-8y=-6w/13\ne0$. Hence the first equation determines $x$ rationally and regularly at this point, giving $x=47w/26$ there. Its derivative is zero there as well. The third equation divided by $w^2$ would now give
+\[
+ 0=-\frac72-\frac{22\cdot47}{26}+\frac{37\cdot4}{13}
+      +4\left(4\left(\frac{47}{26}\right)^2
+       -6\frac{47}{26}\frac4{13}+8\left(\frac4{13}\right)^2\right)
+   =\frac{3407}{338}.
+\]
+This is a test of a rational identity in two independent variables. The factors of $s$ were cancelled in the function field before evaluation. No such point of the physical motion is assumed.
+
+\paragraph{Step 2. A speed slower than $k^2$ is impossible.}
+Take $\mu=\eta$. We have $[\mu]=0$. Put $x=[\mu X]$, $y=[\mu Y]$, $d=[\mu^2DX]$, $e=[\mu^2DY]$. At least one of $x,y$ is nonzero by the choice of $\eta$ and \eqref{eq:speeds}. Suppose $[T/\mu]=0$. Multiplying $\mathcal P,\mathcal G$ by $\mu^2T^2,\mu^2T^3$ respectively leaves only the terms of derivative weight two in \eqref{eq:largest}. For instance the contribution of $(i,j)=(0,4)$ to the first carries $(T/\mu)^2$. Thus
+\[
+ e=2xy-2y^2,\qquad d=4x^2-6xy+8y^2.
+\]
+If $x=0$, then $d=\dot x-\ell x=0$, forcing $y=0$. We may therefore multiply the scale by a unit and take $\mu=1/X$, so $x=1$, $\ell=-d$. The residue equations become
+\begin{equation}\lab{eq:slowflow}
+ \dot w=0,\qquad \dot s=s(y-2),\qquad
+ \dot y=-2y(1-2y+4y^2).
+\end{equation}
+
+We show first that $y=0$. The residue field is finite over $\C(w,s)$. Were $y$ transcendental over $\C(w)$ it would also be finite over $\C(w,y)$. Divide the derivation by $\dot y$. The logarithmic derivative of the norm of $s$ down to $\C(w,y)$ would be a positive integer multiple of
+\[
+ \frac{2-y}{2y(1-2y+4y^2)} .
+\]
+Indeed the logarithmic derivative of a norm is the trace of the logarithmic derivative, by differentiating the product over embeddings in characteristic zero. The displayed rational function has nonreal residues $-1/2\pm i/(4\sqrt3)$ at the two nonreal poles. A rational logarithmic derivative has integer residues by factorization. Hence $y$ is algebraic over $\C(w)$ and $\dot y=0$.
+
+If $1-2y+4y^2=0$, then $d=2-2y$. Write $m,h$ for the positive orders of $\mu,T$. The unit $\mu^h/T^m$ has a nonzero residue with logarithmic derivative $-hd+2m$. By the same norm argument with parameter $s$, its ratio to $y-2$ must be rational. Yet the ratio is $2h+2(h+m)/(y-2)$, which is nonreal. This proves $y=0$.
+
+It follows successively that $d=4$, $[\mu^3D^2X]=32$, $[\mu^4D^3 X]=384$, and all correspondingly scaled $Y$ derivatives have zero residue. Put $q=T/\mu^2$. In $T^3\mathcal H$ the only possible terms of size at least one or $q^2$ are displayed below, with an error in $(1,q^2)\mathfrak m$, where $\mathfrak m$ denotes the maximal ideal and $(1,q^2)$ the fractional ideal they generate.
+\begin{equation}\lab{eq:slowH}
+ 0=Z^3(-c+5Z-5W^2+13WY)+48a^2Zq+3840a^2Zq^2
+       \pmod{(1,q^2)\mathfrak m}.
+\end{equation}
+Indeed \eqref{eq:mixed} gives the values $24$ and $480$ after removal of its two prefactors. The remaining terms carry an extra $\mu$ or $T$, using $T/\mu\in\mathfrak m$. This proves $Y\in(1,q^2)\val$. Multiplying \eqref{eq:slowH} by $\mu$ and using $[\mu Y]=0$ gives $\mu q^2\in\mathfrak m$ (divide first by $q^2$ if $q$ is a pole). In $\mu T^2\mathcal P$ the term of weight $(0,4)$ is thus small. The first row of \eqref{eq:largest} gives
+\[
+ \mu DY=2Y-w/2\pmod{(1,q^2)\mathfrak m},
+\]
+where the constant term is read using its lift $W$. Here $\mu Y^2$ is small relative to $(1,q^2)$.
+
+If $q$ is a pole then $z=[Y/q^2]$ satisfies $13w s^2 z+3840a^2=0$. Since $[\mu Dq/q]=6$, we have $\dot z=-10z$, whereas $\dot s=-2s$. Differentiation gives a contradiction. If $q$ is integral, put $z=[Y]-w/4$, $q_0=[q]$. Then $\dot z=2z$, $\dot q_0=6q_0$. Dividing \eqref{eq:slowH} by $Z$ and reducing gives
+\[
+ s^2(-c-7w^2/4)+5s^3+13w s^2 z+48a^2q_0+3840a^2q_0^2=0 .
+\]
+The five terms have distinct derivative eigenvalues $-4,-6,-2,6,12$. Applying the product of the four operators $\partial-\lambda$ for the eigenvalues other than $-6$, with $\partial$ the dot derivation, isolates the nonzero term $5s^3$. This contradiction proves $\eta/T\in\val$.
+
+\paragraph{Step 3. The varying observable.}
+When $[\eta/T]=0$, the equality $\eta X=(\eta/T)(TX)$ gives $[\eta X]=0$. Thus the choice of scale gives $\eta DU_*=1$.
+
+It remains to exclude $[\eta DU_*]=0$ when $\eta/T$ is a unit. Here $\mu=\eta=1/X$. The induced derivation kills $w,s$ and hence the entire residue field by separability. Put $b_0=[\mu/T]$. Its derivative gives $\ell=-2$. The scaled residues of $X,DX,D^2X,D^3X$ are $1,2,8,48$, respectively. For $J=k^2 Z$ those of $J,DJ,D^2J,D^3J$ are the same list multiplied by $C=b_0s$. Substitution into $P_8$ in \eqref{eq:nullparts} gives $C^2=-4a^2$. Thus $C$ is a complex constant.
+
+Set $F=J-CX$. Then $[\mu F]=0$. If $F$ has a pole, $\rho=[\mu DF/F]$ is positive rational. Indeed writing $T$ and $F$ as powers of the uniformizer times units gives $\rho=-2\,\operatorname{ord}(F)/\operatorname{ord}(T)$ since all unit logarithmic derivatives reduce to zero. Thus $[\mu^2D^2 F/F]=\rho(\rho+2)$. In $P_8$ the substitution $J=CX$ gives zero for arbitrary jets of $X$. Substitute $J=CX+F$, multiply by $\mu^3/F$ and reduce. Quadratic terms in $F$ are small since $[\mu F]=0$. The remaining linear term is $4C(\rho+2)^2$, impossible.
+
+If $F$ is integral, set $z=[F]$. All its positive derivatives multiplied by the corresponding powers of $\mu$ reduce to zero. Substituting $J=CX+F$ in \eqref{eq:nullparts} and multiplying by $\mu^3,\mu^4$ gives
+\[
+ 16Cz+8b_0a^2-64a^2w=0,\qquad
+ 576a^2z+24Cb_0a^2+576Ca^2w=0 .
+\]
+Again $H_{10}$ vanishes identically at $J=CX$. Adding nine times $C$ times the first equation to the second gives $96Cb_0a^2=0$, a contradiction.
+
+\paragraph{Step 4. The curvature derivative cannot be too small.}
+Suppose $[TX]=0$. We have $[\eta X]=0$ and $[\eta Y]\ne0$. Take $\mu=1/Y$ and $b_0=[\mu/T]$. Then $T\mu^jD^jX$ is small for $j\ge0$. Use the first and third equations with factors $T^2\mu^2,T\mu^4$, respectively. To check the error, a monomial of weight $(i,j)$ with $n$ occurrences of $X$ or its derivatives costs at most $k^{i+2n}\mu^{-(j-n)}$, with strict improvement when $n>0$. Outside the retained entries $(4,2)$ in $\mathcal P$ and $(6,2),(2,4)$ in $\mathcal G$, the bounds are $j-n\le 2,4$ and $i+2j\le8,10$ respectively. Equality in the latter bound requires $n>0$ there. This follows termwise from the table and the pure curvature parts in \eqref{eq:top9}.
+
+The first row gives $[\mu^2 DY]=-2$, whence $\ell=2$ and $[\mu^3D^2 Y]=8$. The last equation in \eqref{eq:mixed} has value $12$ after removing its prefactor and substituting these values and zero for the scaled curvature jets. Thus the third row gives
+\[
+ 32b_0^2s^4+32a^2s^2=0 .
+\]
+In particular $b_0s$ is a nonzero complex constant. Yet $\dot b_0=2b_0$ and $\dot s=s$, impossible. This proves $X\ne0$ and $1/(TX)\in\val$, completing the proof of Proposition~\ref{prop:scale}.\hfill$\square$

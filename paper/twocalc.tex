@@ -1,0 +1,66 @@
+\section{First variation when torsion and curvature have the same order}\lab{app:two}
+
+We derive \eqref{eq:threeobs}--\eqref{eq:physicalforce} assuming \eqref{eq:equalhead}. The aim is to keep the one combination of the forcing that cannot be adjusted by higher profile data. We detail the extraction so that none of the long profile polynomials is a required input.
+
+\paragraph{Keeping two powers.}
+Put $\zeta=1/\tau$, $u=(\tau/k)^2$, $v=D\tau/\tau$. In the rows of Appendix~\ref{app:weights} substitute
+\begin{align*}
+ k^2&=1/(u\zeta^2),& Z&=au\zeta(-2+\lambda\zeta-au\zeta^3),\\
+ Y&=v+\lambda v\zeta/2+O(\zeta^2),&
+ DY&=Dv+\lambda(Dv-v^2)\zeta/2+O(\zeta^2).
+\end{align*}
+Indeed $k^2Z=-2a\tau+a\lambda-a^2/k^2$. Its logarithmic derivative gives the third formula, and differentiation gives the fourth, since $D\zeta=-v\zeta$ and $D$ preserves $(\zeta^2)$. All remaining jets in this chart are integral by Lemma~\ref{lem:log}. Form the rows
+\[
+ R_0=\zeta^2\mathcal P,\quad S_0=\zeta^3\mathcal H,\quad
+ J_0=-u\zeta^2\mathcal G .
+\]
+For a term $k^iZ^j$ with multiplier $\zeta^m$, discard it if $i-j<m-1$. The other entries follow by the substitution
+\[
+ k^iZ^j\zeta^m\longmapsto
+ u^{-i/2}(au)^j\zeta^{m+j-i}(-2+\lambda\zeta)^j
+ \pmod{\zeta^2}.
+\]
+The extra multiplier $-u$ in $J_0$ is retained. It cancels a common reciprocal of $u$ in part of the leading row. Direct collection by the monomial rule of Appendix~\ref{app:weights} gives
+\begin{center}\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Row & $m$ & $\max(i-j)$ & Terms retained & Derivatives needed\\\midrule
+$R_0$ & 2&2&24& $DX,Dv$\\
+$S_0$ & 3&3&58& $DX,Dv$\\
+$J_0$ & 2&2&172& $DX,Dv$\\\bottomrule
+\end{tabular}
+\end{center}
+The maximum in each row ensures integrality before truncation. In particular, terms discarded here cannot return on division by $\rho$, since $\zeta/\rho$ is integral.
+
+\paragraph{Subtracting the centre.}
+Set $u=-1$, $\zeta=0$, $X=v=2W/3$, $DX=Dv=-2(c+W^2)/3$. At this centre $R_0$ has coefficient column in powers $1,W,W^2$ equal to
+\[
+ \begin{pmatrix}
+ -2a^2c&0&4c^2\\0&6ac&0\\4a^2&0&-2c
+ \end{pmatrix}
+ \begin{pmatrix}P_0-c\lambda/(2a)+4\\P_1\\P_2-a\lambda/2+2a^2/c\end{pmatrix}.
+\]
+Since $w$ is transcendental this column vanishes, and the matrix has determinant $-72a^3c^3\ne0$. Insert the resulting three profile values. The central term of $S_0$ vanishes. That of $J_0$ is a polynomial in $W$ of degree at most three which vanishes at $w$, hence vanishes identically. This proves cancellation at the actual $W$, to every order in its deviation from a residue representative.
+
+\paragraph{The linear terms.}
+Write $D_A=\mathscr D A,D_B=\mathscr D B$. To calculate the limit after division by $\rho$, insert the following expressions, retain the coefficient of the formal variable $\epsilon$, and evaluate the coefficients at $W=w$,
+\[
+ \begin{array}{lll}
+ u=-1+\epsilon C,&\zeta=\epsilon L,\\
+ X=2W/3+\epsilon A,&DX=-2(c+W^2)/3+\epsilon(D_A+4aL/3),\\
+ v=2W/3+\epsilon B,&Dv=-2(c+W^2)/3+\epsilon(D_B+4aL/3).
+ \end{array}
+\]
+The common correction follows from $DW=-c-W^2+Z$ and $[Z/\rho]=2aL$. Higher products vanish upon reduction. For clarity let $r,s,j$ denote the linear coefficients of
+$-3R_0/(4a^2),3S_0/(4a^3),3J_0/(8a^4)$ respectively. Put $b_0^*=j+(13-(c-2w^2)\lambda/(2a))r-3s$. The coefficient table is
+\begin{equation}\lab{eq:twovars}
+\begin{array}{c|rrrrrl}
+ &D_A&D_B&A&B&C&L\\\hline
+ r&3&-12&19w&-46w&-5c+10w^2&3R\\
+ s&12&-3&18w&-81w&-6c+22w^2&3S\\
+ b_0^*&0&0&13w&-40w&-2c+21w^2&P
+\end{array}
+\end{equation}
+Here $R=6a+\lambda(4w^2-3c)/9$. The entries $S,P$ have degree at most two in $w$. One way to verify the table is to take one column at a time, setting its formal variable to one and the rest to zero. For the last column use $u=-1$, $Z=2a\epsilon$ to first order, retaining the term $\lambda\zeta$ inside the parenthesis in the monomial rule. Before the row combination the coefficient of $L$ in $j$ can have degree four. The degree four term cancels in $b_0^*$.
+
+The first two rows give \eqref{eq:threeobs} with $U=(R-4S)/15$ and $V=(4R-S)/15$, and the last is the observation. Thus $4V-U=R$. Neither the value of $S$ nor that of $P$ is needed.

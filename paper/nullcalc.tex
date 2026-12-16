@@ -1,0 +1,294 @@
+\section{The two complex factors at the fast null limit}\lab{app:null}
+This appendix proves Lemma~\ref{lem:nullchart} and computes the three coefficients used to close case~4. The calculation uses only the first three position equations. The same scalar observation will serve both to locate the limit and to measure deviations from it.
+
+\subsection{One scalar observation}\lab{app:nullscalar}
+Use \eqref{eq:nullclock} and write $h=\rho^2D^2 Z_-/Z_-$, $f=\rho^3D^3Z_+/Z_+$, $l=\rho^3D^3Z_-/Z_-$. These variables and $t,v$ are integral by Lemma~\ref{lem:log}. In terms of the expressions $H_*,V,b_1,b_2$ of Appendix~\ref{app:rows}, use the three zero rows
+\begin{equation}\lab{eq:nullraw}
+ \frac{1}{Z_+Z_-}
+ \left(
+ \rho^2a^3R,\quad 2i\rho^3a^2H_*,\quad
+ \rho^4a^3 k^2\left(V+\frac{2XW H_*-b_1DR-b_2R}{a^2}\right)
+ \right).
+\end{equation}
+Call these $P,H,N$ locally. They use the same highest-order cancellations as \eqref{eq:poleforms}, before the last lower-order adjustments. Here are explicit multiplication rules for all coefficients in this appendix. In an arclength jet of order $j$ freeze $\rho$ and multiply the derivative by $\rho^j$. Write $A_j,W_j,X_j$ for such jets and $\kappa_j=\rho^jD^jk/k$. Put
+\[
+ s=(1,1,v,f),\quad r=(1,t,h,l),\qquad
+ U_j=(Z_+s_j+Z_-r_j)/2,\quad V_j=-i(Z_+s_j-Z_-r_j)/2 .
+\]
+Write $(a*b)_j=\sum_{m=0}^j\binom jm a_m b_{j-m}$. Start with $(A_0,W_0,\kappa_0)=(A,w,1)$. For $0\le j\le3$ use
+\begin{align*}
+ X_j&=W_j+U_j/(2a),& \kappa_{j+1}&=\rho(\kappa*X)_j,\\
+ A_{j+1}&=-2\rho(A*X)_j,& W_{j+1}&=\rho\big((A*V)_j+a^2(A*A)_j-ab\,\mathbf1_{j=0}-(W*W)_j\big).
+\end{align*}
+These are the product rules for $X=W+U_0/(2a)$ and $DW=AV_0+a^2 A^2-ab-W^2$. Substitute $D^jk=k\kappa_j/\rho^j,\ D^j S=W_j/(a\rho^j)$ into \eqref{eq:nullraw}. Use
+\[
+ k^2=1/A,\quad Z_+=1/(Ad),\quad Z_-=a^2 d E/g,\quad \rho=2aAdE .
+\]
+Collect terms, replacing each factor $a^2 A d^2 E/g$ by $\chi$. All negative powers of $A,E,d,g$ cancel. For an intermediate check the term counts before and after the jet substitution are $(107,476,1365)$ and $(54,341,1306)$. At $E=0$ the rows are
+\[
+ g+h+2t+v,\qquad f-l+vt-h+gv,\qquad ft+2hv+l .
+\]
+The first is affine in $g$ also before setting $E=0$, with unit leading coefficient. Thus $g$ is integral.
+
+\paragraph{Unfreeze the clock.}
+Set $C=1+\chi+4aAdw$. Direct differentiation gives
+\begin{equation}\lab{eq:nulldrift}
+\begin{aligned}
+ \dot t&=h+(1-v-t)t,&\dot v&=f+(1-2v)v,&\dot h&=l+(2-2v-t)h,\\
+ \dot g&=(1-v-t+EC)g,&\dot E&=(2-v)E,&\dot\chi&=(t-1)\chi,\\
+ \dot A&=-AEC,&\dot d&=(EC-1)d,&
+ \dot w&=aAE\bigl(2d(a^2 A^2-ab-w^2)-i(1-\chi)\bigr).
+\end{aligned}
+\end{equation}
+The pivot of $P$ in $h$ is $1$. The coefficients of $f,l$ in $\dot P,H$ are $(1,1),(1,-1)$, with no other dependence on these two variables. Replace $h$ by $h-P$, then $f,l$ by $f-(\dot P+H)/2,l-(\dot P-H)/2$ with that replacement made. The last row $N$ becomes the scalar observation $F$. Reduce $g\chi$ to $a^2Ad^2E$ in $F,\dot t,\dot v$. They have $1558,55,274$ terms, respectively. Keep the factored expression for $\dot g$.
+
+Set $B=t+v+g,\ P=v-1,\ M=2B+gt+2t(t+1)$, reusing $P$ now that the first jet row has been solved. The part of the calculation through the first correction is
+\begin{align}
+ \dot t&=-(1+t)B+tg+E c_t,& [c_t]&=[1+t],\nonumber\\
+ \dot v&=-(g+2t+2v)P+E c_v,& [c_v]&=[-t-v-1],\nonumber\\
+ \dot B&=-(1+t+2P)B+E c_B,&[c_B]&=[g-v],\lab{eq:nullfirst}\\
+ F&=-PM+E J,&[J]&=[-2g-t^2-2tv-2t-v-1].\nonumber
+\end{align}
+Here $c_t,c_v,c_B,J$ are integral. For example to read $J$, remove the exact $E^0$ term of $F$, divide the remaining polynomial by $E$ and set $A=\chi=E=0$. The distinction between this polynomial specialization and taking a residue of an actual motion matters when $g$ is small.
+
+\subsection{Limits before the singular calculation}
+Use residue notation implicitly in this paragraph. We have $\dot w=0$ and $\dot d=-d\ne0$. The residue field is finite over $\C(w,d)$ by the place construction and independence, since $d$ cannot be algebraic over $\C(w)$. We use the norm argument of Lemma~\ref{lem:motions} in the form
+\[
+ \dot q=\dot z/z\ne0,\qquad z\ne0\qquad\text{is impossible}.
+\]
+From $PM=0$ and \eqref{eq:nullfirst},
+\[
+ (PM)^{\boldsymbol{\cdot}}=-(4B-3g)PM-gP(B+t),\qquad gP(B+t)=0 .
+\]
+If $P=0$ and $B\ne0$, then $( (1+g)/B)^{\boldsymbol{\cdot}}=1$, which is impossible with $z=1/d$. If $P\ne0,\ g=0$ and $t\ne0$, then $B=-t(1+t)$ and $\dot t=t(1+t)^2$. Here $1+t\ne0$ since $P\ne0$. Take $q=t/(1+t)$ and $z=qd$ to obtain the same impossibility with $\dot q=t$. If $Pg\ne0$, then $B=-t$ and $M=t(g+2t)=0$. We are left with
+\[
+ \begin{array}{c|c|c}
+  B&v&t\\ \hline
+  0&1&-1-g\\
+  0&-g&0\\
+  -t&0&-g/2
+ \end{array}
+\]
+
+\paragraph{Two regular parts.}
+Use the actual quotient $PM/E=J$ before reducing. On the first line with $g(1+g)\ne0$ one has $[M]=g(1+g)$ in residue notation. Thus $y=[P/E]=(1-g)/g$. Its derivative from \eqref{eq:nullfirst} is $-(1-g)y+g-1$. Differentiating the displayed rational expression using $\dot g=g(1+g)$ gives a value smaller by $2$.
+
+On the second line with $g(1+g)\ne0$, $[M/E]=1$. Differentiating $PM=EJ$ using \eqref{eq:nullfirst} shows $gP(B+t)=O(E)$, hence $B+t=O(E)$. Since $M=2(B+t)+t(g+2t)$, both $t,B$ are $O(E)$. Their ratios $y=[t/E],\,z=[B/E]$ satisfy
+\[
+ 2z+(g+2)y=1,\qquad \dot y=-z-2y+1,\qquad \dot z=(g-1)z+2g .
+\]
+Differentiate the first relation with $\dot g=g(1+g)$. Substitution gives $g^2 y+11g=0$. Thus $y=-11/g,\ z=6+11/g$. The two evaluations of $\dot y$ differ by $16$.
+
+\paragraph{The end $[t]=-1,\ [g]=0,\ [v]=1$.}
+Return to actual quantities and put $b_*=1+t$. The identity for $(PM)^{\boldsymbol{\cdot}}$ above holds up to $E(c_v M+P c_M)$, where $c_M=2c_B+(g+4t+2)c_t+t g C$. Consequently, with $Q=gP/E$,
+\[
+ \dot J=-(4B-3g+2-v)J-Q(B+t)+c_v M+P c_M .
+\]
+Since $[J]=1$ and $[B+t]=-1$, $Q$ is integral with residue one. Thus $E$ has the order of $gP$, and $M/g=J/Q$ has residue one. Let $\sigma$ dominate $b_*,g$. Since $M=2P+g+2b_*^2+gb_*$, we have $P=o(\sigma)$ and $\chi=o(\sigma)$. Modulo $o(\sigma)$,
+\begin{align*}
+ \dot b_*&=-g,& \dot g&=g,&\dot Q&=-3b_*-2g,\\
+ \dot J+J-Q&=-6b_*-3g,&
+ J&=1+8ia^2 A^2d-2b_*-2g .
+\end{align*}
+For $\dot Q$ use $\dot P/P=-(g+2t+2v)+g c_v/Q$. The last identity retains the entire coefficient of $E$ in $F$ at $(g,t,v,\chi)=(0,-1,1,0)$, which is $1+8ia^2A^2d$ for every $A$. The derivative plus the identity kills the $A^2d$ correction modulo $o(\sigma)$ by \eqref{eq:nulldrift}. Hence $Q=1+4b_*+g$ at this precision. Differentiating gives $3b_*=g$, and differentiating again gives $4g=0$, contradicting the choice of $\sigma$ from the two entries.
+
+\subsection{A common calculation for the limits with \texorpdfstring{$[v]=0$}{v=0}}\lab{app:nulldirection}
+The two remaining limits with $[v]=0$ are the origin and $[t]=-[g]/2$ with $[g]\ne0$. We explain the elimination on both at once. At $E=0$ solve $M=0$ by
+\[
+ v_0=-g-2t-gt/2-t^2 .
+\]
+This has zero residue at both limits. The derivative of $F$ in $v$ at $E=0,v=v_0$ is $2(1-v_0)$, a unit. Solve $F=0$ formally for $v=V(g,t,E,A,d,w,\chi)$ starting at $v_0$. At each stage subtract the error of the next order divided by this derivative. The series converges in the completed valuation ring and agrees with the actual $v$ by uniqueness at a simple root. Its coefficients have denominators that are units. The dot derivation extends continuously by the logarithmic derivative bound. No analytic dependence of a physical field on a complex spatial variable is asserted here.
+
+Let $D_*$ act by the right sides of the clock equations with $v=V$ substituted. Define the defect
+\[
+ R_*=(\dot v)|_{v=V}-D_*V .
+\]
+Here the first term means the computed right side of the $\dot v$ equation. On the measured motion $R_*=0$. At $E=0$ one obtains
+\begin{align*}
+ R_*|_{E=0}&=gt(g+2t)/4,\\
+ D_*t|_{E=0}&=t(1+2t+t^2+3g/2+gt/2),\\
+ D_*g|_{E=0}&=g(1+g+t+gt/2+t^2).
+\end{align*}
+The derivative of the first polynomial under this last pair is $\Lambda$ times itself, with
+\[
+ \Lambda=3+7g/2+5t+3gt/2+3t^2 .
+\]
+Thus $S_*=(D_*-\Lambda)R_*/E$ is regular and vanishes on the same motion. This division takes place in the formal series and is exact.
+
+\paragraph{At the origin.}
+Assign weights $1,1,2$ to $g,t,E$ respectively. All other parameters have weight zero. In the following display each row gives the whole component of lowest weight, after using $g\chi=a^2Ad^2 E$.
+\begin{equation}\lab{eq:nullcone}
+\begin{aligned}
+ 4R_*&\longmapsto  gt(g+2t)+E(11g+32t),\\
+ 4S_*&\longmapsto  3E-16g^2-33gt-2t^2,\\
+ 8(D_*-2)S_*&\longmapsto  3E(g+2t)-64g^3-259g^2t-296gt^2-68t^3 .
+\end{aligned}
+\end{equation}
+For a short way to check the display, start $V$ at zero and at each weight $j=1$ through $5$ subtract $[F(V)]_j/2$. For instance
+\[
+ [V]_1=-g-2t,\qquad [V]_2=E(1/2+\chi+ia^2A^2d-aAdw)-gt/2-t^2 .
+\]
+Differentiate with the substituted clock. Keep weight five through the exact division by $E$ and weight three thereafter. The unreplaced term $g\chi$ in $S_*$ cancels $-a^2Ad^2 E$ after substitution. Since $D_*$ preserves weight bounds and replacing $g\chi$ raises weight, omitted terms cannot lower the order.
+
+Let $\sigma$ be a dominant member of $g,t$. The second row implies $E=O(\sigma^2)$, since otherwise every higher monomial and the other displayed terms would be $o(E)$. The first two rows show that $g$ must have the order of $\sigma$. Indeed, if $g=o(\sigma)$, the first gives $E=o(\sigma^2)$ and the second gives $2t^2=o(\sigma^2)$. Write $y=[t/g]$, $e=[E/g^2]$. Eliminate $3e=16+33y+2y^2$. After division by $g^3$ and removal of nonzero constants the two cubics become
+\[
+ (2y+1)(16y^2+263y+88)=0,\qquad
+ (2y+1)(16y^2+49y+24)=0 .
+\]
+A common root of the quadratics would equal $-32/107$ by subtraction, and direct substitution excludes it. Hence $y=-1/2$ and $e=0$.
+
+\paragraph{Along the common direction.}
+Put $r=t+g/2$. In both cases $r=o(g),\ E=o(g^2)$ and $\chi=o(E/g)$. In the series for $R_*,S_*$ replace $t$ by $r-g/2$ and expand in $r,E,\chi$, keeping $A$ as a parameter. Denote the ideal of these three variables by $J_0$. The required entries are
+\begin{align}
+ R_*&=-g^2r/4+gr^2/2+E\{f_1+O(J_0)\},\nonumber\\
+ S_*&=b_r r+b_\chi\chi+b_E E+O(J_0^2).\lab{eq:nulllift}
+\end{align}
+Here $f_1,b_r,b_\chi$ are divisible by $g$. Specializing the polynomials at $A=0$ gives
+\begin{align*}
+ f_1/g&=-(g^2+8g+20)/16,\\
+ b_r/g&=-(3g^4+18g^3+20g^2-136g+496)/64,\\
+ b_E&=-(3g^6+42g^5+224g^4+560g^3+1568g^2-992g-192)/256 .
+\end{align*}
+For these checks start $V$ at zero and take just two corrections, subtracting half the current homogeneous error in degrees one and two of $J_0$. Use $D_*r=D_*t+D_*g/2$ and retain $g$ as a variable. The ideal $J_0$ is preserved. In $R_*$ the term independent of $E$ is known exactly. In $(D_*-\Lambda)R_*$ all terms independent of $E$ cancel and the coefficient of $E$ alone vanishes identically in $A,g,d,w$. The coefficients of $Er,E\chi,E^2$ give $b_r,b_\chi,b_E$.
+
+Divide the first equation by $gE$. Since $r/g$ is small, the coefficient of $gr/E$ is a unit. Hence $r=O(E/g)$, with $[gr/E]=4[f_1/g]$. In particular $J_0^2$ evaluates into $o(E)$. Divide the second by $E$, using $g\chi/E=a^2Ad^2$, to obtain
+\[
+ 0=\big[4(f_1/g)(b_r/g)+b_E\big]
+   =-\big[(g+2)(11g^2+88g-316)\big]/16 .
+\]
+This excludes the origin. Now $[g]$ is a nonzero constant, so $\dot g=g(1+g/2)$ in residue gives $[g]=-2$.
+
+\paragraph{The last comparison.}
+Since $g$ is a unit, insert $\chi=a^2Ad^2 E/g$. The coefficient of $r$ in $R_*$ at $E=r=0$ is $-g^2/4$. Solve $R_*=0$ uniquely for $r$, obtaining $r=E\,r_1$ with $r_1$ regular. After this substitution $S_*/E$ is regular. Call it $L_*$. At $E=0$ it equals
+\[
+ 4(f_1/g)(b_r/g)+b_E+a^2Ad^2 b_\chi/g .
+\]
+Its $g$-derivative at $A=E=0,g=-2$ is $28$. To check the $A$-derivative there, the coefficients of $A$ in $f_1,b_r,b_E$ at $g=-2$ are respectively
+\begin{align*}
+ &-a^2d^2/2+3adw,\\
+ &-12iKad+36i\lambda ad-5a^2d^2+16adw,\\
+ &-44iKad+160i\lambda ad+63a^2d^2/4+79adw/2 ,
+\end{align*}
+where $K=K_0$. The constant values of $f_1,b_r,b_\chi$ there are $1,47/2,10$.
+
+All pure $E$ terms can be removed at once. At $A=\chi=0$ the exact reference solution is
+\[
+ g_*=-2(1+E),\qquad t_*=1+2E,\qquad v_*=-3E-E^2 .
+\]
+Indeed substituting into $F$ gives zero and the three velocities equal $\dot E$ times the derivatives of these polynomials. Thus $L_*=0$ there identically in $E$. Write $b_0=g-g_*$. Subtracting at the same $E,d,w$ and using the two derivatives gives
+\[
+ 28b_0+T_0\{-56i aK_0+196i a\lambda+126aw-6a^2d\}
+   =o(\sigma),\qquad \sigma\ \text{dominant among } A,b_0 .
+\]
+It follows that $b_0=O(A)$. Since $r=Er_1$, the difference $r-E$ is $O(AE)$, and $v-v_*=O(AE)$ by the same regular substitution. Equation~\eqref{eq:nulldrift} gives $\dot b_0=-b_0+o(A)$. Apply the dot derivative plus the identity to the last display. Since $\dot T_0=-T_0$, only $6a^2 T_0d$ survives modulo $o(A)$. This contradicts $[d]\ne0$.
+
+\subsection{A determinant before rescaling}\lab{app:nullbound}
+We have proved $[g]=-1,[t]=0,[v]=1$. In particular $\xi,\zeta,\pi$ of \eqref{eq:nullcentre} are small. We must still prove their $O(A)$ bound. Write $H=(1+E)^2$, $\mathcal D=H\rho D$ and $F_0=HF$. In the exact clock formulas eliminate
+\[
+ t=\zeta+E,\quad v=1+\pi-E,\quad
+ g=-1-E+\xi-\zeta-\pi,\quad \chi=a^2Ad^2 E/g .
+\]
+The last denominator is a unit. Use $\mathfrak b=(A,\xi,\zeta,\pi)$ in the ring of expressions with $g$ and $1+E$ inverted. Substitution of $E=0$ gives the exact identities
+\begin{align*}
+ \dot \xi&=-(1+2\pi+\zeta)\xi,&
+ \dot\zeta&=-\xi-(1+\pi+\zeta)\zeta,\\
+ \dot\pi&=-(1+\pi+\xi+\zeta)\pi,&
+ F_0&=-\pi\{(2+\zeta)\xi+(1+\zeta-\pi)\zeta\}.
+\end{align*}
+For every $E$ the four expressions belong to $\mathfrak b$, by setting its four generators to zero. In particular $\mathcal D$ preserves this ideal. The part of $F_0$ linear in $\mathfrak b$ at first order in $E$ is
+\[
+ E\{-\zeta+2\pi-2a(w+i(3\lambda-K_0))T_0\}.
+\]
+
+\paragraph{Separate the products first.}
+Let $m$ dominate $A,\xi,\zeta,\pi$ and let $s$ dominate $\pi\xi,\pi\zeta,Em$, choosing from the entries in each list. Modulo $o(s)$, the displayed expressions give
+\[
+ F_0\equiv -2\pi\xi-\pi\zeta+E\{-\zeta+2\pi-2a(w+i(3\lambda-K_0))T_0\}.
+\]
+Here it matters that the full $E^0$ term belongs to $(\pi\xi,\pi\zeta)$, even when $E$ is very small. At this precision the dot derivative sends $(\pi\xi,\pi\zeta)$ to $(-2\pi\xi,-\pi\xi-2\pi\zeta)$, and sends the term with factor $E$ to $E\xi$, then to zero. The second and third derivatives of $F_0$ therefore have rows $(-12,-4),(28,8)$ on the two products. Their determinant is $16$. Both products are $o(s)$, so $s$ has the order of $Em$. The first derivative and $F_0$ now give
+\[
+ \xi=o(m),\qquad \zeta=2\pi-2a(w+i(3\lambda-K_0))T_0+o(m).
+\]
+
+\paragraph{Cancel the entire linear part.}
+Set $F_{i+1}=(\mathcal D+H)F_i$ for $i=0,1$. This shift makes $F_{i+1}/T_0=\mathcal D(F_i/T_0)$. The linear parts of $F_0,F_1,F_2$ in $\mathfrak b$ all have a factor $E$. Write $\alpha_i,\beta_i$ for their coefficients of $E\xi,E\zeta$ respectively, retaining the dependence on $E$. Put
+\begin{equation}\lab{eq:nulldeterminant}
+ Q_*=-\det\begin{pmatrix}
+ \alpha_0&\beta_0&F_0\\
+ \alpha_1&\beta_1&F_1\\
+ \alpha_2&\beta_2&F_2
+ \end{pmatrix}.
+\end{equation}
+This cancels the $\xi,\zeta$ columns by construction. To check the other two columns, use $s=1+E$ temporarily. The pairs $(\alpha_i,\beta_i)$ are
+\[
+\begin{array}{c|ll}
+0&-3Es^2(E-2)&s^3(2E-1)\\
+1&-s^4(13E^3-26E^2-13E-1)&s^5(10E^2-1)\\
+2&-s^6(94E^4-186E^3-179E^2-36E-2)&s^7(80E^3+30E^2-6E-1).
+\end{array}
+\]
+Their first minor is $(1-E)(1+E)^9(1+4E)$. For either remaining linear coordinate, let $c_i$ be its coefficient in $F_i$. The recurrence gives
+\[
+ (1+4E)c_2-2s^2(1+12E+26E^2)c_1
+       +s^4(1+10E)(1+6E+10E^2)c_0=0 .
+\]
+In detail one can take the linear part of $F_0$ and apply $\mathcal D+H$ twice, using linear velocities in $\mathfrak b$ for its four generators and constant terms for the coefficients. This verifies $Q_*\in\mathfrak b^2$ for every $E$. At $E=0$ its quadratic part is $4\pi(3\xi+\zeta)$ by the displayed product rule. Thus $4\pi(3\xi+\zeta)=o(m^2)$. If $A=o(m)$, the preceding estimates would give $\xi=o(m),\ \zeta=2\pi+o(m)$ and then $\pi=o(m)$, a contradiction. This proves Lemma~\ref{lem:nullchart}.
+
+\subsection{The obstruction at the two simple roots}\lab{app:nullend}
+We can now use $\xi=T_0x,\ \zeta=T_0z,\ \pi=T_0u$. To verify closure of $S$ and \eqref{eq:nullspeeds}, apply the quotient rule
+\[
+ \mathcal Dx=H(\dot\xi+\xi)/T_0
+\]
+and its two companions. The three numerators are divisible by $T_0$ in the indicated ring. One direct check is to use $\chi=a^2Ad^2 E/g$ and collect the terms without $T_0$. Set the three deviations to zero and retain terms without a factor $Ad$ by setting $A=0$ and $d=0$ separately. Both specializations vanish, since every remaining monomial is divisible by $A$ and by $d$. For this check one may first clear powers of $g$. At $A=E=0$ the quotient velocities are $0,-x,0$ using the $E=0$ identities. The formulas for $A,d,w,E$ follow from \eqref{eq:nulldrift}. These identities give $\mathcal Dg$ from $g=-1-E+T_0(x-z-u)$ and hence $\mathcal D(g^{-1})$. In particular both $T_0S$ and $ES$ are preserved.
+
+\paragraph{The four equations.}
+For a reproducible short expansion put $f_0=F_0/T_0$ and form $f_1=\mathcal Df_0,f_2=\mathcal Df_1$ modulo $T_0^2$. The same divisibility check applies to $F_0$. One way to compute these expressions is to retain terms through $T_0^2$ in $F_0$ and in the seven velocities of $\xi,\zeta,\pi,E,A,d,w$ multiplied by $H$, before any division. For integer $j$ use
+\[
+ H g^j\equiv\sum_{i=0}^2\binom ji(-1-E)^{j+2-i}
+              T_0^i(x-z-u)^i\pmod{T_0^3}.
+\]
+This follows by the finite geometric formula for an inverse, with $1+E$ invertible in the calculation. All retained exponents $j+2-i$ are nonnegative after collecting terms with their existing factors of $T_0$. Alternatively one may work in $S[(1+E)^{-1}]$ throughout. The extra generator has derivative in the extended ideal $I$ and the same separation proof applies.
+
+In formal polynomials retain a monomial modulo $T_0^m$ unless the exponents of $A$ and $d$ are \emph{both} at least $m$. The coefficients are then evaluated in the measured ring. Let $f,h$ be the coefficients obtained by taking $f_0,f_1$ modulo $T_0$ and removing their explicit factor $E$. Use $Q=Q_*/T_0^2$ and $J=\mathcal DQ$ modulo $T_0$. In practice form the negative determinant \eqref{eq:nulldeterminant} with last column $f_0,f_1,f_2$, then cancel one $T_0$ before reducing. Its entire constant part in $T_0$ is zero by the preceding calculation. Since the four original quantities vanish, reducing the resulting polynomials modulo $E^5$ gives
+\[
+ Ef,\ Eh,\ EQ,\ EJ\ \in (Ad,E^6)S .
+\]
+No division of an observed error by $E$ is involved. The four polynomials have $72,71,374,371$ terms respectively.
+
+\paragraph{Eliminate the two linear variables.}
+Compute in the formal coefficient ring modulo $(Ad,E^5)$. The first two polynomials are affine in $x,z$ with the first minor above as determinant $\Delta$. Its inverse is $\sum_{i=0}^4(1-\Delta)^i$. Substitute their solution into $Q,J$ to obtain $q,j$ of degree at most two in $u$. Put
+\[
+ r=q_2j-j_2q,\qquad q_2=[u^2]q,\quad j_2=[u^2]j .
+\]
+It follows that $Eq,Er\in(Ad,E^6)S$. Indeed every error in the substitution is a multiple of $f,h$ modulo the formal ideal, and multiplication by $E$ restores the required error bound. In particular we have not imposed $f=h=0$ in the valuation ring. At $A=0$ coefficient extraction gives
+\begin{align*}
+ [E^0]q&=8u(u-B_*),\qquad B_*=a(w+i(3\lambda-K_0)),\\
+ [E^j]r&=0\quad(0\le j<3),\qquad
+ [E^3]r\big|_{u=\varphi B_*}=-384a^2 P_\varphi(w).
+\end{align*}
+These are the first two tests of Proposition~\ref{case:4}.
+
+\paragraph{Follow a simple root.}
+Now use \eqref{eq:nullprofile}. Set $B=aw$ and $b_\varphi=B+(1+3\varphi/2)a^2d$. At $A=0$ the entries needed for the last test are
+\begin{align*}
+ [E^0]q&=8u(u-B),&[E^1]q(\varphi B)&=-8(2\varphi-1)B b_\varphi,\\
+ [E^3]r&=-768B(u-\varphi B),&
+ [E^4]r(\varphi B)&=-48a((17+3\varphi)a^2dw-16aw^2).
+\end{align*}
+The first correction to the root is therefore $E b_\varphi$. At this corrected argument $q=O(E^2)$ and the coefficient of $E^4$ in $r$ is
+\[
+ -48a((17+3\varphi)a^2dw-16aw^2)-768B b_\varphi
+       =-(1584+1296\varphi)a^3dw.
+\]
+
+There is one more direction to check because $Ad=0$ in the coefficient calculation. At centre zero the only additional leading term required is $[AE]r(0)=-64ia^3w$ at $d=0$, with $[E^0]r=0$ there. At centre one solve $q=0$ at $d=0$ successively in $E$, starting at its nonzero root. The result is
+\[
+ V=a\{(1+E)w+i a A(1+3E+6E^2)-A\lambda^2(1+E)^2(w-i a A)\}.
+\]
+Indeed $[E^0]q=8u(u-V|_{E=0})$. For each next coefficient subtract the coefficient of the current error divided by $8V|_{E=0}$ in the fraction field. The two coefficients after degree two are zero. Polynomial substitution gives $q(V)=r(V)=0$ through degree four. This construction only uses $d=0$ as a polynomial specialization. In the measured field $d$ is a unit.
+
+Combine the two specializations by taking $v=E b_0$ at centre zero and $v=V+5a^2dE/2$ at centre one. With $q[u,v]=q_1+q_2(u+v)$ and $r[u,v]=r_1$, one has
+\[
+ 8L=q[u,v]r(u)-r[u,v]q(u)=q[u,v]r(v)-r[u,v]q(v) .
+\]
+The first expression puts $EL$ in $(Ad,E^6)S$. The second computes its first terms without dividing by $u-v$. At $A=0$, $r[u,v]$ starts at $E^3$ and $q(v)$ at $E^2$. Thus $L$ starts at $E^4$, with the preceding coefficient of $r(v)$ multiplied in residue by $(2\varphi-1)B$. At $d=0$ all coefficients vanish at centre one. At centre zero the mixed term of $EL$ has coefficient $(-B)(-64ia^3w)$ in residue. Higher mixed terms belong to $(A^2 E^2,AE^3)S$. Since a polynomial modulo $Ad$ is determined by its two specializations, this gives exactly the two final tests in Proposition~\ref{case:4}.

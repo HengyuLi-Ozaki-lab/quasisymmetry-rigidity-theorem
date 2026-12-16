@@ -1,0 +1,4 @@
+SymPy 1.14.0
+8.1 joint identity, two leading orders after squaring, singular derivative: PASS
+8.1 constant-defect periodic identity: PASS
+8.1 periodic scalar example: positivity, conic, mass, speed and both energies PASS

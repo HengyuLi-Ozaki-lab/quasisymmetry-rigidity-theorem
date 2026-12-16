@@ -1,0 +1,104 @@
+\section{Reproducing the radial calculation}\lab{app:rad}
+
+We give the coefficient extraction, the two short eliminations at the origin of the chart, and the first variation at the moving centre. These are finite polynomial calculations. In particular the two resultants below involve neither series convergence nor extrapolation from sample values.
+
+\paragraph{A second grading on the same three rows.}
+Use \eqref{eq:poleforms} with $Dk=kX,\ DW=Z-c-W^2$. This time keep ordinary derivatives of $Z$ as free variables. In a term, let $i$ be the net exponent of $k$, let $b_X,b_Z$ count the factors of $D^j X,D^jZ$ (including $j=0$), and let $v$ be the sum of all the derivative orders $j$ on these factors. Write the multipliers from Section~\ref{case:3} as $A\beta^2 T^l\sigma^h$. The substitution is particularly simple. Replace each jet by its indexed coordinate, remove the power of $k$, and multiply the coefficient by
+\begin{equation}\lab{eq:radcost}
+ A(2a)^{-b_X}a^{h-v}E^{h-v}
+ \beta^{2+h-v-b_X-b_Z}T^{l+h-v-b_X-i/2}.
+\end{equation}
+This follows on inserting $\sigma=a\beta TE$. For reproducibility, here is a table of the bounds obtained by multiplying the position coefficients as in Appendix~\ref{app:weights} and collecting Laurent terms.
+\begin{center}\small
+\begin{tabular}{@{}lccrrrrr@{}}
+\toprule
+Row & $(l,h)$ & $A$ &Terms & $\max v$ & $\max(v+b_X+b_Z)$ & $\max j$ & Pairs of powers\\\midrule
+$P$ & $(2,2)$ & $1/4$ &75&2&4&2&18\\
+$H$ & $(2,3)$ & $1/(4a)$&220&3&5&3&25\\
+$G$ & $(1,4)$ & $1/(8a^2)$&762&4&6&3&36\\\bottomrule
+\end{tabular}
+\end{center}
+In the last column group the terms by the two powers of $\beta,T$ in \eqref{eq:radcost}. To check the table by hand or with polynomial arithmetic, start with $X_0=X,Z_0=Z$ and repeatedly apply
+\[
+ kX_0\partial_k+(Z_0-c-W^2)\partial_W+
+ \sum_{i=0}^5(X_{i+1}\partial_{X_i}+Z_{i+1}\partial_{Z_i})
+\]
+to $k$ and $W/a$ to substitute the corresponding jets of $k,S$. In each resulting monomial the $k$ exponent is even and $v+b_X+i/2\le l+h$. Equality here holds precisely for $v+b_X+b_Z=2+h$. Thus both powers of $\beta,T$ are positive unless both vanish. Retain their pairs $(0,0)$ and $(1,1)$. All other terms lie in $\beta T(\beta,T)$, which is preserved by \eqref{eq:radder}. The weight bound and the largest index in the table hold before this truncation.
+
+\paragraph{The terms of bidegree zero.}
+Denote the three principal polynomials by $P^0,H^0,G^0$. The terms of orders $0,1,2$ in $E$ are precisely the ones in Appendix~\ref{app:plane} at $T=0$ with $u=E$. The only additional terms are
+\begin{align*}
+ [E^3]H^0&=-2sx^4,\\
+ 12[E^3]G^0&=-3ds^4+151ds^2x^2+42dx^4+78ps^3x+209psx^3,\\
+ 12[E^4]G^0&=36s^4x^2+29s^2x^4-6x^6 .
+\end{align*}
+In the last two lines $p$ is the vertical velocity, free at this stage. The principal rows have no $W$ dependence. In the sequel write $P_i,H_i,G_i$ for their $i$th derivatives by \eqref{eq:radder} with $\beta=T=0$. In particular
+\[
+ P_0=xf+sq+d^2+p^2+E(d(s^2-x^2)+3psx)+E^2s^2x^2 .
+\]
+After differentiation set $x=1,s=0$ and specialize $E$. Use the following common substitution table from left to right.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Equation & $P_0$&$P_1$&$H_0$&$P_2$&$H_1$&$P_3$&$H_2$&$P_4$&$H_3$\\
+Variable & $f$&$z$&$r$&$m$&$n$&$l$&$h$&$j_6$&$k_6$\\
+Pivot &1&1&$-1$&1&$-1$&1&$-1$&1&$-1$\\\bottomrule
+\end{tabular}
+\end{center}
+In each column replace the indicated variable everywhere by the negative of the pivot times the equation evaluated with that variable zero. This specifies a recursion in the three indeterminates $d,p,q$. For instance
+\[
+ f=Ed-d^2-p^2,\qquad
+ r=-d^2p-dq-p^3-5Edp-4Eq-5E^2p .
+\]
+
+\paragraph{Why the divided identity is valid at $E=0$.}
+Use the shifted position of Section~\ref{case:3}. With the derivative factor of Appendix~\ref{app:plane} chosen as $\sigma$, all planar pairs are multiplied by $\beta$ in the new coordinates and $u=\beta E$. Each of the three rows gains $\beta^2$. Their combination \eqref{eq:planarB} therefore gains $\beta^4$. The weights used to define $\nabla$ exactly cancel derivatives of the scale, so the frozen rule agrees with that calculation. In these coordinates $\widehat{\mathcal B}$ is polynomial and is zero at $E=0$ for arbitrary pairs, hence division by $E$ is polynomial. At $d=ip$ and all pairs of index at least two zero, the constant term of $F$ vanishes for every $\beta,T$ by the arbitrary-$T$ calculation of Appendix~\ref{app:plane}. This identity holds also at $\beta=0$ by polynomiality. The locus at $E=0$ is preserved by \eqref{eq:radder}, with the next pair taken zero at each step. Thus $\partial F$ also vanishes there. The same reasoning applies to the three undivided rows and their derivatives. This proves that no constant term involving just a small length scale survives the linearization.
+
+To obtain the three leading conditions of Section~\ref{case:3}, form
+\begin{align*}
+ Q={}&(x^2+s^2)G_1-(xd+sp)P_2-(sd-xp)H_1\\
+ &{}-3(xz+sr+df+pq)P_0-3(sf-xq)H_0\\
+ &{}+6(xd+sp)G_0+(d^2+p^2)P_1 .
+\end{align*}
+Apply the substitution table at $E=0$ to $G_0,2Q/E,-2\partial(Q/E)$. For the first variation take $p=1$, $d=i+v$. The two extra equations $P_3,H_2$ at first order are $l+5im+5n=0$, $-h+3m-3in=0$. After $l=h=m=n=0$, the linear term of $\partial(Q/E)$ is
+\[
+ -36v-5if-23q-100z+\frac{403}3ir-\frac{1370}3E .
+\]
+This gives $3E$ on the six-row solution in the text. The formula for $Q/E$ itself is the final calculation of Appendix~\ref{app:plane} at $x=p=1,s=0$.
+
+\paragraph{A univariate test at $E=1$.}
+Apply the same substitution table to $G_0,G_1,G_2,G_3$ at $E=1$, obtaining $g_0,g_1,g_2,g_3$. Every monomial has even total degree in $p,q$. Put $U=p^2,V=pq,R=q^2$, using $V$ only for a pair of odd exponents. The first equation is monic linear in $R$. It gives
+\begin{align*}
+ R={}&-4Ud^2+13Ud/2-5U/2+4Vd-7V/2\\
+     &{}-4d^4+d^3/2-11d/4+1/2 .
+\end{align*}
+Insert this polynomial in $g_1,g_2,g_3,UR-V^2$ and denote the results by $L_1,L_2,L_3,L_4$. The first three have degree one in $V$ and the fourth has degree two. Put $R_{ij}=\operatorname{Res}_V(L_i,L_j)$. The following short arithmetic test specifies all remaining operations.
+\begin{align*}
+ \deg_U(R_{12},R_{14},R_{23})&=(3,4,4),\\
+ A(d)&=\operatorname{Res}_U(R_{12},R_{14}),&
+ B(d)&=\operatorname{Res}_U(R_{12},R_{23}),\\
+ \deg A=\deg B&=23,&\gcd(A,B)&=d,\\
+ \gcd(R_{12}(0,U),R_{14}(0,U))&=U-1/2,&
+ L_1(0,1/2,V)&=-23(V+3/2)/4 .
+\end{align*}
+For example, form $R_{ij}$ by evaluating $L_j$ at the negative constant term of $L_i$ divided by its linear coefficient, homogenizing to degree $\deg_V L_j$ before evaluation. The next two resultants are determinants of order seven. Use ordinary Euclidean division over $\mathbb Q$, normalizing each nonzero remainder to be monic. For $A,B$ the degrees after the first division decrease from 22 to 1 without a gap. Only the necessary implication for resultants is used, so vanishing leading coefficients are harmless. This proves \eqref{eq:radpoint}.
+
+\paragraph{The first variation along the entire family.}
+Extend $\mathcal D$ in \eqref{eq:radcenter} by $\mathcal D E=E\xi$. Send $x_i,s_i$ to $E^{-1}$ times the two polynomials of \eqref{eq:radcenter} before evaluation. This substitution intertwines $\partial$ with $\mathcal D$. Each principal row scales by $E^{-2}$. Substitution in the three principal polynomials above gives $0,0,E^{-2}C Q_0$ with
+\[
+ C=\nu^2-(\xi^2+\upsilon^2)/2,\qquad
+ Q_0=(\xi^2+\upsilon^2)(2\xi^2+\nu\upsilon-\upsilon^2)/2 .
+\]
+Since $\mathcal D C=0$, the quotients in the last four rows at $\xi=1,\upsilon=0,\nu=n_*$ are the successive values of $(\mathcal D-2\xi)^iQ_0$, namely $1,-7/4,5/4,89/8$. In particular division by $C$ is a polynomial identity valid before taking residues.
+
+For the last column take the terms with bidegree $(1,1)$ in \eqref{eq:radcost}, removing the common factor $\beta T$. If such a coefficient is $J$, pass to $(\partial-Ex)J$ for its next derivative, evaluated at $\beta=T=0$ since $\partial(\beta T)=-Ex\beta T$. On the family $J$ scales as $E^{-1}$, so the same recursion $\mathcal D-2\xi$ applies. The following are the resulting three lists. Set $A=aw$ and $B=a\lambda n_*$ in this display only.
+\begin{align*}
+ P:\ & A(5/4,-13/2,243/8,-1001/8,6435/16),\\
+ H:\ & n_* A(-15/4,61/4,-527/8,2281/8),\\
+ G:\ & A(-145/48,1631/48,-19763/96,93737/96)\\
+ &\quad{}-B(1,-7/4,5/4,89/8).
+\end{align*}
+For example the first coefficient before evaluation, at $E=1$ modulo $C$, is
+$A\xi(5\xi^2-32\nu\upsilon+29\upsilon^2)/4$. These lists explain the two changes in the last coordinates in the text.
+
+Here is a direct way to finish the matrix calculation with four columns throughout. At $E=x=1,s=0$ take the solution of the substitution table for $d=0,p=n_*,q=-3n_*$. Keep $p$ fixed. Vary $d,q$ by $d_1,n_*q_1$, respectively. Add to each linearized row its quotient times $C_1$ and its listed coefficient of $A$ times $E_1$. Apply the same nine pivots to the linearized rows. For instance $\Delta f=d_1-5E_1/4$ and $\Delta z=3\Delta f-d_1/2-3q_1/2+13E_1/2$. Using $n_*^2=1/2$, the four $G$ rows multiplied by eight give \eqref{eq:radmatrix}.

@@ -1,0 +1,21 @@
+P number of bidegrees 18 retained [(1, 1), (0, 0)]
+principal E**2*s**2*x**2 + E*d*s**2 - E*d*x**2 + 3*E*p*s*x + d**2 + f*x + p**2 + q*s
+next W*a*(11*E**2*s**2*x + E**2*x**3 + 18*E*d*x + 10*E*p*s - 8*f)/4
+H number of bidegrees 25 retained [(1, 1), (0, 0)]
+principal -2*E**3*s*x**4 - 6*E**2*d*s*x**2 - 5*E**2*p*x**3 - 6*E*d*p*x + E*f*s*x - 4*E*q*x**2 - d*q + f*p - r*x + s*z
+next W*a*(13*E**3*s**3*x + 41*E**3*s*x**3 + 64*E**2*d*s*x + 13*E**2*p*s**2 + 83*E**2*p*x**2 + 32*E*d*p - 10*E*f*s + 50*E*q*x + 8*r)/4
+G number of bidegrees 36 retained [(1, 1), (0, 0)]
+principal -(-36*E**4*s**4*x**2 - 29*E**4*s**2*x**4 + 6*E**4*x**6 + 3*E**3*d*s**4 - 151*E**3*d*s**2*x**2 - 42*E**3*d*x**4 - 78*E**3*p*s**3*x - 209*E**3*p*s*x**3 + 12*E**2*d**2*s**2 + 17*E**2*d**2*x**2 - 224*E**2*d*p*s*x - 46*E**2*f*s**2*x + 37*E**2*f*x**3 - 48*E**2*p**2*s**2 - 221*E**2*p**2*x**2 - 149*E**2*q*s*x**2 + 30*E*d**3 - 12*E*d*f*x - 6*E*d*p**2 + 12*E*d*q*s + 30*E*f*p*s - 174*E*p*q*x - 40*E*r*s*x - 28*E*x**2*z - 12*d*z - 12*f**2 - 12*p*r - 12*q**2)/12
+next E*a*(156*E**3*W*s**4*x + 1151*E**3*W*s**2*x**3 + 249*E**3*W*x**5 - 168*E**3*lam*s**3*x**2 + 24*E**2*W*d*s**2*x - 1294*E**2*W*d*x**3 + 222*E**2*W*p*s**3 + 1980*E**2*W*p*s*x**2 - 168*E**2*d*lam*s**3 + 216*E**2*d*lam*s*x**2 - 576*E**2*lam*p*s**2*x + 48*E**2*lam*p*x**3 + 136*E*W*d**2*x - 924*E*W*d*p*s - 528*E*W*f*s**2 + 664*E*W*f*x**2 - 244*E*W*p**2*x + 656*E*W*q*s*x - 216*E*d**2*lam*s - 192*E*d*lam*p*x - 240*E*f*lam*s*x - 264*E*lam*p**2*s - 192*E*lam*q*s**2 - 24*E*lam*q*x**2 + 288*W*d*f - 336*W*p*q - 72*W*r*s - 296*W*x*z - 24*d*lam*q + 24*f*lam*p - 24*lam*r*x + 24*lam*s*z)/48
+PASS all exponents, bidegrees, order, higher coefficients and regularity tests.
+PASS E=0. First entry d=0 impossible. With d=1 the two residual polynomials have monic gcd t+1.
+PASS E=0. Two last linearized rows i(16 q+27 E), 3 E. Determinant 384*I
+last derivative -1370*E/3 - 5*I*f + 7*l/3 + 35*I*m + 109*n/6 - 23*q + 403*I*r/3 - 36*v - 100*z
+PASS E=1. Two univariate resultants of degree 23, gcd d. At d=0, gcd U-1/2 and V=-3/2.
+gcd degrees incl. remainders [23, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
+PASS moving centre P=H=0 and G=(nu²-(x²+s²)/2)(x²+s²)(2x²+s nu-s²)/2.
+quotient values [1, -7/4, 5/4, 89/8]
+PASS all 13 entries of the correction column including the lambda terms
+PASS nine pivots [1, 1, -1/2, 1, -1/2, 1, -1/2, 1, -1/2]
+PASS 4 by 4 after unit changes Matrix([[44, -10, 8, 48], [-120, 22, -14, -84], [286, -33, 10, 50], [-384, -47, 89, 608]]) determinant -96
+PASS complete computational tests in the radial chart, case 3

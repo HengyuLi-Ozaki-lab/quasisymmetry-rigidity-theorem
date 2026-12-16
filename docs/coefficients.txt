@@ -1,0 +1,35 @@
+Quasisymmetry Rigidity Theorem
+Li Hengyu
+
+Coefficient data for Section 8.2 and Appendices F and K
+
+Run in the directory containing the extracted CSV files, using ordinary
+Python 3.12 or later without -O. Only the standard library is required.
+
+    python3 -B read_tables.py
+    python3 -B pencil.py
+    python3 -B slow_rank.py
+
+The two labels correspond to the two surviving profile choices, in the
+order of Section 8.2. For each i in {0,1}, the five columns in rowsi.csv
+encode a polynomial name, the powers of H, Y, J and a signed integer.
+A, B, C, D are the four uncompressed equations. A missing monomial has
+coefficient zero. Read the entries as integers, without floating-point
+conversion. The same four equations appear in labeli.csv together with
+multipliers MA, MB, MC, MD and a positive constant n. The identity
+
+    MA * A + MB * B + MC * C + MD * D = n
+
+is checked by read_tables.py over the integers. Thus a common zero in a
+field of characteristic zero is impossible. The independent calculation
+in pencil.py uses the preserved degree and small determinants of Appendix F.
+
+The compacti.csv files use the same five columns for the four reduced
+polynomials of Appendix K. The script slow_rank.py derives the reduced
+polynomials from rowsi.csv, compares every coefficient and checks the
+two 23 by 23 determinant residues 2 and 12 modulo 43. The row for label i
+in transport.csv gives the h, e and g coefficients in Appendix K, in header
+order. The three scripts test the elimination after the local equations
+have been derived. Their success alone does not establish the premises
+of those equations. The full source distribution includes those premises,
+their formal proofs and a separate check of the transport coefficients.

@@ -1,0 +1,98 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.06in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[final]{microtype}
+\usepackage{booktabs,tabularx,fancyhdr,xcolor,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{RGB}{28,44,64}
+\definecolor{sea}{RGB}{26,77,83}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+ pdftitle={Quasisymmetry Rigidity Theorem},pdfauthor={Li Hengyu},pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{ink}Quasisymmetry Rigidity Theorem}
+\fancyhead[R]{\small\scshape Li Hengyu}
+\fancyfoot[C]{\thepage}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\setlist{topsep=4pt,itemsep=3pt,leftmargin=1.7em}
+\raggedbottom
+\widowpenalty=7000\clubpenalty=7000
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Local input}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\om}{\overline{\Omega}}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\crit}{\operatorname{Crit}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\field}{\mathcal K}
+\newcommand{\val}{\mathcal O}
+\newcommand{\res}[1]{\left[#1\right]}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\lab}[1]{\label{#1}}
+\newcommand{\route}[2]{\par\noindent\textcolor{sea}{\textbf{Step #1.}}\enspace #2\par\smallskip}
+\newcommand{\scope}[1]{\par\smallskip\noindent\emph{Scope.} #1\par\smallskip}
+\title{\bfseries Quasisymmetry Rigidity Theorem}
+\author{Li Hengyu\\[3pt]\normalsize The University of Tokyo\\
+\normalsize\href{mailto:li-hengyu@g.ecc.u-tokyo.ac.jp}{\texttt{li-hengyu@g.ecc.u-tokyo.ac.jp}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a rigidity theorem for smooth, nonvanishing magnetic fields in isotropic magnetohydrostatic equilibrium on a solid torus. We assume exact strong quasisymmetry with a global flux function, constant on the boundary, whose critical set is a single magnetic axis with definite normal Hessian. The pressure is constant on flux surfaces. Then the magnetic axis is a circle and the equilibrium admits a Euclidean rotation as a quasisymmetry generator. A smooth monotone relabelling preserves every flux surface. The proof recovers the axis from the magnetic field, propagates a rotation from a circular axis to the boundary and excludes noncircular axes by differential and algebraic compatibility conditions. The last step uses the periodicity of the axis and compares local expansions with common profile coefficients. The proof includes a formal verification in Lean. For stellarator design the result excludes prescribed noncircular axes in this exact class. It gives no quantitative lower bound on a symmetry defect or on transport.
+\end{abstract}
+
+\input{statement}
+\clearpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+\input{axis}
+\input{circle}
+\input{front}
+\input{jets}
+\input{sectors}
+\input{ends}
+\input{conclusion}
+\input{availability}
+\appendix
+\input{estimates}
+\input{fibre}
+\input{polecalc}
+\input{plane}
+\input{radcalc}
+\input{certificates}
+\input{pinney}
+\input{twocalc}
+\input{boundcalc}
+\input{orbitcalc}
+\input{slowcalc}
+\input{nullcalc}
+\input{unitnullcalc}
+\input{origincalc}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

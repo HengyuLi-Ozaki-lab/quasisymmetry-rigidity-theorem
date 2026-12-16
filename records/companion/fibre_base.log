@@ -1,0 +1,12 @@
+solved 3 jet lengths 17
+solved 4 jet lengths 46 44
+solved 5 jet lengths 78 75
+solved 6 jet lengths 128 122
+solved 7 jet lengths 191 181
+solved 8 jet lengths 270 265
+G 0 terms 11 23
+G 1 terms 16 36
+G 2 terms 22 52
+G 3 terms 30 74
+PASS all four polynomial identities after d=(r-1)/2, p=v/4, q=t/8 and the lower derivative corrections.
+PASS old first variations at the two points in the special fibre, determinant scaled by a^4 = -73924608*a*v

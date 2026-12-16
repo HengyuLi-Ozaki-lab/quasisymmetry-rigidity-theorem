@@ -1,0 +1,5 @@
+SymPy 1.14.0
+R 107 weights 4 2 sha256 908bce119c4db391697c6197556b701d0d5552ae4a38e511cd65b6d67de37572
+H 522 weights 5 3 sha256 3177c92883ef5ac21f0a386df68cf3e68b48474e1a0198060d7493e743e2ae3b
+G 1619 weights 7 4 sha256 170ae5fb4aec3d6ab6d95c07917e70a8a4af51b068ec31645733e6b51fc82ed7
+PASS longitudinal, radial, volume and curl pivots. All weights checked.

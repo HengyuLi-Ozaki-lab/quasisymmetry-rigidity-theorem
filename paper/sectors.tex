@@ -1,0 +1,95 @@
+\section{Transcendence degree and higher-dimensional cases}\lab{sec:sectors}
+\route{V}{We test the necessary equations of step IV by dimension. Section~\ref{sec:ends} treats the one-dimensional case.}
+One arclength variable can carry several algebraically independent functions. For instance $s$ and $\exp s$ satisfy no polynomial relation over $\C$, as comparison of the fastest growing exponential term at $+\infty$ shows. The size of the ordinary differential system in Section~\ref{sec:field} therefore gives only a preliminary bound. We need to measure how many of its coordinates can vary independently in polynomial identities.
+
+\paragraph{Guide to the variables.}
+From here on $D$ always differentiates with respect to physical arclength. We use $X$ for the logarithmic derivative of curvature after the disc coordinates have been eliminated. In the pole calculations $c=ab>0$. The letter $d$ in a pair denotes a coordinate of velocity. The dimension is $\mathfrak d$. The following table specifies which quantities are held fixed when a row is differentiated.
+\begin{center}\small
+\begin{tabularx}{.985\linewidth}{@{}lXl@{}}
+\toprule
+Operation & Meaning & Where used\\\midrule
+$D$ & Differentiate the measured functions, keeping all profile coefficients fixed. & \eqref{eq:firstfield}\\
+$[\,\cdot\,]$ & Take the residue of an integral quantity at the chosen place. & Lemma~\ref{lem:log}\\
+$\delta=\mu D$ & Differentiate a normalized quantity, including the scale. A dot denotes this derivative after reduction. & \eqref{eq:speeds}, \eqref{eq:actual}\\
+$\nabla$ & On a quantity with factor $\mu^j$, subtract $jD\mu$ times the quantity from $\delta$. & \eqref{eq:planeparts}\\
+$\partial$ & Differentiate with both scale factors held constant, then insert their values at the mark. & \eqref{eq:radder}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+For example $\delta(\mu X)=\mu^2DX+(D\mu)\mu X$, whereas $\nabla(\mu X)=\mu^2DX$. A frozen identity can be evaluated at a new scale even if differentiation there does not descend to the residue field.
+
+\subsection{Places and choice of scale}\lab{sec:select}
+A valuation ring $\val$ of $\field$ contains $z$ or $z^{-1}$ for every $z\ne0$. We use rings containing $\C$. Write $[z]$ for reduction of an integral element modulo the maximal ideal. A pole means $z\notin\val$, equivalently $[z^{-1}]=0$. Constants embed in the residue field, so the characteristic is zero. A pole is an algebraic test on the differential identities. It need not be reached in real magnetic time.
+
+Two simple rules account for many of the subsequent cancellations. Given a finite list of integral deviations, some nonzero, select one, $\sigma$, dividing every entry in $\val$ by comparability. The reduced deviations after division cannot all vanish. Also, suppose $\eta Dz/z$ is integral for all relevant nonzero $z$. If $[Lz]=0$, then $[L\eta Dz]=0$ since $L\eta Dz=(Lz)(\eta Dz/z)$. This argument differentiates the unscaled relation. It does not assume $DL=0$ or differentiate a residue class arbitrarily.
+
+\input{places}
+
+
+\subsection{The bound on transcendence degree}\lab{sec:dimension}
+
+The reduction has two parts. We first hold the curvature and shear and their first derivatives fixed. If an acceleration were still transcendental, it could have a pole with all four of these entries fixed in the residue field. Appendix~\ref{app:fibre} excludes such a pole. We then vary the first derivatives. A bound on the logarithmic derivative of curvature costs more to prove, but it will also eliminate an entire class of motions in the subsequent analysis.
+
+Put
+\begin{equation}\lab{eq:firstfield}
+ \begin{gathered}
+ X=Dk/k,\quad W=aS,\quad T=k^{-2},\quad c=ab,\quad U_*=a\tau/k^2,\\
+ Z=c+W^2+DW=-2U_*+a\lambda T-a^2T^2,\qquad
+ L_1=\C(k,W,X,Z)=\C(k,W,X,U_*) .
+ \end{gathered}
+\end{equation}
+These are identities on the actual motion by \eqref{eq:riccati}.
+
+\begin{proposition}[Radial bound]\lab{prop:radial}
+At any place with $T$ small and $W$ a unit, $TX$ cannot have a pole with $Z/(TX)$ small.
+\end{proposition}
+Section~\ref{case:3} proves this bound from the three ordinary equations alone. It uses polynomial identities on freely differentiated jets. Neither a dimension estimate nor the existence of a derivation on the residue field enters its proof. It is important here that the assertion permits $Z$ to have a pole.
+
+\begin{lemma}[Which observable can be independent]\lab{lem:velocity}
+If $k,W$ are algebraically independent, $X$ is algebraic over $\C(k,W,Z)$.
+\end{lemma}
+\begin{proof}
+Suppose $X$ were transcendental over that field. Let $E=\C(W,Z)$ if $Z$ is transcendental over $\C(k,W)$, and $E=\C(W)$ otherwise. Then $k$ is transcendental over $E$, and $Z$ is algebraic over $E(k)$. Choose $m\ge0$ so that $k^{-m}Z$ satisfies a monic polynomial regular at $1/k=0$. Indeed in a monic relation of degree $n$, the coefficient of degree $n-j$ acquires a factor $k^{-mj}$, enough to remove its pole for $m$ large.
+
+Set $u=X/k^{m+3}$. The pair $k,u$ is algebraically independent over $E$. Extend it to a transcendence basis of $\field$ over $E$. Take a place over $1/k=0$ keeping every other basis element and $E$ in the coefficient field, as in Lemma~\ref{lem:log}. Then $W,u$ are units and $k^{-m}Z$ is integral by its monic equation. But
+\[
+ TX=k^{m+1}u,\qquad Z/(TX)=k^{-1}(k^{-m}Z)/u .
+\]
+The first is a pole and the second is small, contradicting Proposition~\ref{prop:radial}.
+\end{proof}
+
+\begin{proposition}[Dimension and closure under differentiation]\lab{prop:dim}
+The field $\field$ is finite over $L_1$, and
+\[
+ \field=L_2,\qquad 1\le \mathfrak d=\trdeg_\C L_1\le3 .
+\]
+If $\mathfrak d=3$, then $k,W,U_*$ are algebraically independent.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:accel}, $L_2/L_1$ is finite. For $z\in L_2$ take its monic minimal polynomial $\sum c_i t^i=p(t)$ over $L_1$. Differentiate $p(z)=0$ to get
+\begin{equation}\lab{eq:separate}
+ Dz=-\frac{\sum_i (Dc_i) z^i}{p'(z)}\in L_2.
+\end{equation}
+Indeed $DL_1\subset L_2$ and $p'(z)\ne0$ by separability. Thus $L_2$ contains every higher derivative. The lower bound follows from nonconstancy.
+
+If $k,W$ are dependent and one is nonconstant, the other is algebraic over its rational function field. The same differentiation formula then expresses its derivative using the two functions and one derivative, so $\mathfrak d\le2$. If both are constant, so is the motion. For independent $k,W$, Lemma~\ref{lem:velocity} gives $\mathfrak d\le3$ with equality only if $Z$ is transcendental over $\C(k,W)$. Equation~\eqref{eq:firstfield} gives the assertion about $U_*$.
+\end{proof}
+
+\input{speed}
+
+\begin{claim}[Lower-dimensional selection]\lab{red:selection}
+In dimension two there is a pole of $k$ with $[W]$ transcendental over $\C$ and $\tau/k$ integral. In dimension one $k,W,k^2W$ are each nonconstant.
+\end{claim}
+When $k,W$ are independent in dimension two, taking a pole over $\C(W)$ retains one independent observable. The other assertions involve the physical equations.
+\scope{The elementary choice of a pole accounts only for the independent case. The remaining projection, the bound on the torsion ratio and the three nonconstancy statements are inputs to the following exposition. Section~\ref{sec:formal} identifies the formal exclusions used for these dimensions.}
+
+\input{fastpair}
+
+\input{radial}
+
+\input{unit}
+
+\input{null}
+
+\input{two}
+\input{bounded}

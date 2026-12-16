@@ -1,0 +1,16 @@
+round 1 rank 6
+round 2 rank 21
+round 3 rank 55
+round 4 rank 110
+round 5 rank 175
+round 6 rank 229
+round 7 rank 269
+round 8 rank 322
+round 9 rank 338
+round 10 rank 346
+round 11 rank 348
+round 12 rank 348
+PASS exact membership B^5
+PASS exact membership (p(g+p)(g+2p))^3
+PASS elimination to B, basis B^5 through B^9, dimension 5
+PASS elimination to g,p, factored cubic multiples, dimension 4

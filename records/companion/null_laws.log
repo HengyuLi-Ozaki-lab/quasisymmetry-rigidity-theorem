@@ -1,0 +1,15 @@
+LEAN_PATH [PROJECT]/lean/integration/ReviewFinal/clean/build:[PROJECT]/lean/.lake/packages/aesop/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/batteries/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/importGraph/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/mathlib/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/plausible/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:[PROJECT]/lean/.lake/packages/Qq/.lake/build/lib/lean
+$ [TOOLCHAIN]/lean-4.19.0-darwin_aarch64/bin/lean --version
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+ exit 0
+sha256 71563559958fe1d191ff350769d2b74c95f7682c4f260584163414aae34cd764
+$ [TOOLCHAIN]/lean-4.19.0-darwin_aarch64/bin/lean -j1 -s 262144 [REPOSITORY]/companion/lean/NullLaws.lean
+'QSRPaper.commonDirection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSRPaper.threeCurves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSRPaper.cancelCubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSRPaper.unitDirections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSRPaper.edgeInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSRPaper.exteriorIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QSRPaper.slowIndicial' depends on axioms: [propext, Classical.choice, Quot.sound]
+ exit 0
+PASS null_laws 7 axiom reports

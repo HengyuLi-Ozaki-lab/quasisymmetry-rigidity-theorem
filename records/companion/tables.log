@@ -1,0 +1,11 @@
+source TerminalUa.lean sha256 095d5348d61015b861f4164b143a6bdaa26715e6973f69dfe2c27c0366f7146d
+source Check0Ua.lean sha256 af4d510185fb3feaa5c006be2e747bb04009fde28f6c3f28f9425aee27ed9f36
+PASS label 0 667 terms including the integer
+PASS compact input 0 208 terms
+source Check1Ua.lean sha256 7aa6e773c39b657fa46bca653f57937af69d7fc97d384e0387d8e658cf542c38
+PASS label 1 667 terms including the integer
+PASS compact input 1 208 terms
+PASS label1.csv
+PASS label0.csv
+PASS rows1.csv
+PASS rows0.csv

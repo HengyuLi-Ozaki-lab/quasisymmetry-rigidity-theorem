@@ -1,0 +1,30 @@
+SymPy 1.14.0
+determinant  PASS determinant, first four even coefficients, rank and annihilator
+radial  PASS reduced Lean input matches the computed four rows
+pencil_exact  PASS 208 source terms and all 77 modular coefficients agree
+axis_field  PASS all ordinary-axis and two fast-case calculations
+ordinary  PASS longitudinal, radial, volume and curl pivots. All weights checked.
+radial_chart  PASS complete computational tests in the radial chart, case 3
+fibre_boundary  PASS both routes to nonzero defect at the last direction
+fibre_base  PASS old first variations at the two points in the special fibre, determinant scaled by a^4 = -73924608*a*v
+pinney  PASS higher rows 11 33
+pinney_projection  PASS all required leading coefficients are units mod (23,F), no common root in characteristic zero
+unit  PASS unit speed, non-null position. All computations start from position coefficients.
+equal  PASS equal torsion calculation, conditional on the leading limits in the manuscript.
+bounded  PASS scalar contradiction, conditional on integral torsion and [X]=w.
+curve  8.1 periodic scalar example: positivity, conic, mass, speed and both energies PASS
+orbit  PASS exceptional row: k^2 R has degree 4, constant e^2/(4a), linear term -e lambda^2/(4a)
+orbit_sign  PASS Sylvester size 4 degree 10, first split 1 all 22 coefficients strictly positive
+orbit_rates  PASS unique admissible resultant root requires 1+2J < 0
+transport  PASS scaled common constraints H,F,G versus CommonTP label 1
+slow  PASS size 23, determinant mod 43 = 12
+null  PASS both centres from the position equations with no stored polynomials
+null_limits  PASS fast null case from position rows through the unscaled bound
+null_unit  PASS rank two and augmented minor on curve 1
+null_regular  PASS II, first variation, quadratic elimination, constant-parameter identity
+null_origin  PASS exterior 1 quadratic part, exceptional direction and residual 58/9
+compare_null  PASS the new reduced pair is the earlier pair times (1-E)(1+E)^9 and its square
+fourth_row  PASS raw row 4 4091 terms 1ed5cc5ad1fd66086ee3a36eabdeaa6558458a550996695190f3f847383db9cf
+null_fourth  PASS fourth observation modulo (g^3 chi^3), all 834 coefficients
+logarithmic  PASS fourth observation modulo (g^3 chi^3), all 834 coefficients
+orbit_cert  PASS exact OtherRates.lean source from position rows 8284be916da102762d0b773f0e31712e2ba55a2efcb1996c2307a73fcef25cf0

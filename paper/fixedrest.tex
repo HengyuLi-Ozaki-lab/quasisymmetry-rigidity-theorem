@@ -1,0 +1,107 @@
+\input{unitcentres}
+
+\paragraph{The common point.}
+At $O$ the two determinants \eqref{eq:unitminor} vanish. A different choice of the variable to solve for makes an exact comparison possible. We describe it in some detail because a finite-order estimate on each of two nearly coincident points can give no information about their difference.
+
+\begin{proposition}[Exclusion of the common point]\lab{prop:uorigin}
+The residues $[g]=[p]=[V]=[B]=0$ are impossible.
+\end{proposition}
+
+Put $c=1/(ad)$ and substitute $A=c^2g\chi$. Assign weights
+\[
+ \begin{array}{c|ccc}
+    &c,w&g,p&B,V,\chi\\\hline
+ \text{weight}&0&1&2 .
+ \end{array}
+\]
+In the scalar equation the terms of weight at most two are
+\[
+ -9B-9\chi-3p(g+p)+3V .
+\]
+Solve for $B=\Phi(g,p,V,\chi)$ at the origin, keeping $c,w$ as coefficients. We use formal power series in these four small variables. Their evaluation in the completed valued field converges. The measured $B$ equals the resulting series since the divided difference in $B$ is a unit. This step requires no analyticity in a transverse spatial variable. The logarithmic bound makes the derivation continuous in the valuation topology, so termwise differentiation gives the measured derivative.
+
+Write $\mathcal L$ for the derivative of the remaining variables after $B=\Phi$ has been inserted in the velocity field. Let $F_B$ be the right side for $B'$ before substitution and use $Z^\circ$ from \eqref{eq:fourthunit}. Define
+\begin{equation}\lab{eq:fourorigin}
+\begin{aligned}
+ \mathsf Q&= F_B|_{B=\Phi}-\mathcal L\Phi,&
+ \mathsf W&= Z^\circ|_{B=\Phi}-24\mathsf Q,\\
+ \mathsf T&=(\mathcal L-4-g+7p/3)\mathsf Q,&
+ \mathsf U&=(\mathcal L-5)\mathsf W .
+\end{aligned}
+\end{equation}
+The first tests preservation of the solved equation. The second subtracts its leading multiple from the fourth row. The other two compare their derivatives with the speeds of the leading terms. All four vanish on an actual motion. Their initial weights are $4,5,6,6$, as computed in Appendix~\ref{app:origin}.
+
+\begin{lemma}[Directions at the common point]\lab{lem:udirections}
+Normalize the variables by a largest scale of $g,p,\sqrt V,\sqrt\chi$, dividing $g,p$ by that scale and $V,\chi$ by its square. The nonzero reduced tuple belongs to one of the following sets, with letters denoting normalized residues.
+\begin{align*}
+ &\chi\ne0,\qquad V=\chi,\qquad 2\chi+p^2+gp=0,\\
+ &g\ne0,\qquad \chi=0,\qquad
+    (p/g,V/g^2)=(0,0),\ (-1,0),\ (-1/2,-1/4).
+\end{align*}
+\end{lemma}
+\begin{proof}
+One may extend the valuation to take square roots for this comparison. All differentiations precede the normalization. On $g\ne0$ choose $g$ as scale. With $H=2\chi+p^2+p$, the four initial forms give
+\[
+ 3(V-\chi)=p(38p^2+33p+1)H,\qquad
+ \chi H=p^2(p+1)(2p+1)H=0
+\]
+by the small elimination in Appendix~\ref{app:origin}. These give exactly the stated possibilities. On $g=0$ the initial forms and one more derivative give $p\ne0$ and $V=\chi=-p^2/2$, as verified there.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:uorigin}]
+We use the following convention throughout the proof. If the scale is $s$ and the weights of the variables are $m$, substitute $s^m$ times the new variables, then divide each observation by $s$ to its initial weight. We call these the normalized rows. They are regular at $s=0$.
+
+\smallskip\noindent\emph{Directions with nonzero normalized $\chi$.}
+Here $p$ has the size of the scale and we may set
+\[
+ z=g/p,\qquad u=\chi/p^2,\qquad y=V/p^2 .
+\]
+Thus $[u]=[y]=-(1+[z])/2\ne0$. The normalized rows have rank two in $u,y$ along this family, by Appendix~\ref{app:originsecond}. Consequently the measured values agree through first order with
+\begin{equation}\lab{eq:originshift}
+ u=-\tfrac12(1+z)+\tfrac14 p(1+z)(3z-2)+O(p^2),\qquad
+ y=-\tfrac12(1+z)+\tfrac94 pz(1+z)+O(p^2).
+\end{equation}
+Indeed the first variations displayed here solve all four linear equations. An invertible pair first bounds the error by $O(p)$ and then fixes the first correction.
+
+At second order there are still only two free coefficients. The two compatibility determinants of Appendix~\ref{app:originsecond} have greatest common divisor $z(z+1)^3$ up to a unit. They vanish at $[z]$, so $[z]=0$. The determinant from $\mathsf Q,\mathsf W,\mathsf T$ has a \emph{simple} zero there. This is where the exact comparison enters.
+
+At $z=0$ take $g=B=0$ and
+\begin{equation}\lab{eq:referencenull}
+ 2\chi+(p-\chi)^2=0,\qquad V=\chi(1-p).
+\end{equation}
+There is a unique branch with $\chi$ small, since the derivative in $\chi$ at zero is two. It starts with $-p^2/2$. It satisfies all four rows identically, by the factorization and tangency calculation in Appendix~\ref{app:origin}. Now solve the normalized $\mathsf Q,\mathsf T$ exactly for $u,y$ near $(p,z)=(0,0)$, where their minor is a unit. The remaining normalized $\mathsf W$ after substitution is divisible by $p^2$ by \eqref{eq:originshift}. Its restriction to $z=0$ vanishes identically by \eqref{eq:referencenull} and uniqueness. Hence it is divisible by $p^2 z$. The quotient is a unit. Indeed at $p=0$ the coefficient of $p^2$ in the remaining row is, up to sign, the compatibility determinant divided by the invertible minor. Its zero at $z=0$ is simple, with leading coefficient a nonzero constant times $cw$. This forces $z=0$, impossible since $g\ne0$ in the field.
+
+\smallskip\noindent\emph{Directions with zero normalized $\chi$.}
+Use $g$ as scale. At $(-1/2,0,-1/4)$ in the coordinates $(p/g,\chi/g^2,V/g^2)$, the first three normalized rows have determinant $1/243$. The line $p=-g/2,\ \chi=0,\ V=-p^2$ solves them exactly for every $g$ near zero. The unique small perturbation would still have $\chi=0$. This contradicts $Z_-\ne0$.
+
+The two remaining directions have $p/g$ tending to $-k$ for $k=0,1$. Write
+\[
+ x=p/g+k,\qquad u=\chi/g^2,\qquad y=V/g^2 .
+\]
+All three are small. Solve the first normalized row for $y$. By Appendix~\ref{app:originlast}, the remaining two rows $\mathsf W,\mathsf T$ start in degree two in $x,u$ for every small $g$. At $g=0$ the quadratic parts are
+\[
+\begin{array}{c|cc}
+ k&\mathsf W&\mathsf T\\\hline
+ 0&-656u(x+2u)/9&38u(x+2u)/9\\
+ 1&-16(x-5u)(x-2u)/3&2(16x-5u)(x-2u)/27 .
+\end{array}
+\]
+There is one possible extra direction, namely $u=o(x)$ for $k=0$. The coefficient of $x^2$ vanishes \emph{identically in $g$} in that row of the table, by the pure cubic calculation in Appendix~\ref{app:originlast}. The coefficients of $xu,x^3$ at $g=0$ in the two equations are
+\[
+ (-656/9,-272/27),\qquad (38/9,17/27).
+\]
+The two pairs are independent. Divide by a largest one of $xu,x^3$. The other terms, including $u^2$, are smaller, giving a contradiction.
+
+Thus $r=x/u$ is integral and $[r]=4k-2$. Divide the two remaining rows by $u^2$ and solve $\mathsf W$ for $r$ near this simple root. We obtain one equation $G(g,u)=0$ from $\mathsf T$. It is divisible by $g^2$ as a formal series. To see why, first let $u$ be an indeterminate and work over its Laurent series field. The conic of Lemma~\ref{lem:udirections} has a unique branch
+\[
+ 2u+(ur-k)^2+(ur-k)=0,\qquad r(0)=4k-2 .
+\]
+Here the common factor $u$ is removed before solving for $r$. On this branch the $p$ and $g$ charts overlap over the Laurent series field, since $p/g=ur-k$ is nonzero there. The first-order solution \eqref{eq:originshift} holds on the overlap, with $u$ now fixed. The change of parameter is legitimate because the derivative of $P(P+1)$ in $P=p/g$ is nonzero at $P=-k$. Thus the constant and linear coefficients in $g$ of $G$ vanish over the Laurent series field. They already vanish in the power series ring by injectivity.
+
+Finally, the two constant terms of $G/g^2$ at $(g,u)=(0,0)$ are
+\[
+ -\tfrac6{41}cw\quad(k=0),\qquad \tfrac{58}{9}cw\quad(k=1)
+\]
+by Appendix~\ref{app:originlast}. Both are units. This contradicts $g\ne0$ and completes all directions at the common point.
+\end{proof}
+Together with Proposition~\ref{prop:unit}, this excludes case~2.

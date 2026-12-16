@@ -1,0 +1,116 @@
+\section{The magnetic field determines the axis}\lab{sec:axis}
+\route{I}{We first remove the ambiguity of the flux label. Proposition~\ref{prop:axis} recovers the axis from the magnetic field alone.}
+
+Set $h=|B|^2$, $g=Bh$, $C=B\cdot u$, and $T=h+2p$. Volume is denoted by $dV$. The Euclidean metric identifies vectors and covectors. A basic set of identities is
+\begin{equation}\lab{eq:invariants}
+ [u,B]=0,\quad \Lie_u\beta=0,\quad uh=ug=0,\quad
+ [B,J]=0,\qquad 2D_BB=\nabla T .
+\end{equation}
+The bracket equations follow by taking curls of the cross-product equations and using the divergences. The covector equation follows from $d\beta=\iota_J dV$. Evaluate it on $B$ and commute the fields to obtain $uh=ug=0$. Finally use $D_BB=J\times B+\nabla h/2$. The two symmetry equations imply $S[u]B=0$. Even a trace-free symmetric matrix with this kernel may have two nonzero eigenvalues. Thus a pointwise argument about strain alone cannot prove QSR.
+
+Smooth normal forms for integrable magnetic fields near a magnetic axis are developed in \cite{BDM}. Here the normal definiteness of a specified label allows a direct construction of the small tori. We will also need smooth dependence of scalar profiles at both ends of the flux interval.
+
+\begin{lemma}[Levels and profiles]\lab{lem:levels}
+The flux takes its two extreme values precisely on the axis and on the boundary. All other levels are connected tori. A smooth scalar constant on each regular level is a smooth function of the label on the closed range and admits a smooth extension of this profile to $\R$.
+\end{lemma}
+\begin{proof}
+The value on the axis is constant by connectedness. The only possible extrema are there and on the boundary, and the two values must differ since the label is nonconstant. Any further interior point at either extreme would be critical. The Hessian kills the tangent by differentiation of $d\psi=0$ along the curve. In tubular normal coordinates $(s,z)$, Taylor's formula with integral remainder writes the signed difference from the axis value as $z^t A(s,z)z$ for a smooth symmetric positive definite matrix $A$. The change $z\mapsto A^{1/2}z$ has invertible derivative along the zero section. The oriented normal bundle of the circle is trivial, as one sees by correcting the end rotation of a parallel frame by a linearly varying angle. Compactness therefore gives complete small levels diffeomorphic to tori. The flow of $\nabla\psi/|\nabla\psi|^2$ transports one such level to every other regular level, including the wall by a one-sided collar.
+
+Transverse arcs give smooth profiles away from the axis. At the axis a diameter in the new coordinates gives an even smooth function $f(x)$. The operator
+\[
+ (2x)^{-1} f'(x)=\tfrac12\int_0^1 f''(tx)\dd t
+\]
+preserves smooth even functions. Iteration gives all one-sided derivatives with respect to $x^2$. To extend across an endpoint, realize its Taylor coefficients on the other side by summing monomials times cutoffs equal to one near zero. Shrink the support of term $j\ge1$ until its $C^{j-1}$ norm is at most $2^{-j}$. The resulting jets agree, so the extension is smooth. A final cutoff suffices away from the range.
+\end{proof}
+
+In particular one may now take a smooth representative $P$, and $dp=0$ on $\Gamma$. Since $u\psi=0$, both fields are tangent to each regular level. There $J=\lambda_0 B-P'u$ follows by crossing with $B$ in the force equation. The covector equation gives $dC=-\lambda_0 d\psi$. Thus $C=C(\psi)$ by connectedness, with a smooth profile by Lemma~\ref{lem:levels}. By continuity,
+\begin{equation}\lab{eq:J}
+ J=-C'B-P'u,\qquad \Lambda:=J\cdot B/h=-C'-P'C/h
+\end{equation}
+on the closure. Primes on profiles always denote flux derivatives. No division by $P'$ or $C$ has occurred.
+
+\begin{proposition}[An intrinsic test]\lab{prop:axis}
+On $\Gamma$, $u=cB$ for a single nonzero constant $c$, the speed of $B$ is constant, and the curvature is positive. On all of $\om$,
+\begin{equation}\lab{eq:intrinsic}
+ x\in\Gamma\quad\Longleftrightarrow\quad
+ g(x)=Bg(x)=0,\qquad B\cdot(\nabla h\times\nabla g)(x)\ne0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Differentiating $B\psi=0$ on the axis puts $B$ in the kernel of the Hessian, precisely the tangent. The cross-product equation makes $u=cB$ there, and commutation gives $Bc=0$. Suppose $c=0$. Differentiation on the axis gives $B\cdot Du=0$ from $dC=0$ and $B\times Du=\Hess\psi$ as linear maps. Thus the image of $Du$ is the normal plane. Differentiating $uh=0$ shows that $dh$ annihilates this plane. By \eqref{eq:invariants} the normal acceleration of the field line vanishes along the entire axis, impossible for a regular closed curve.
+
+Consequently $g=0$ on the axis, and $Bg=0$ there as well. A zero of $dh$ would propagate around the axis by invariance under $u$, again giving a straight line. Since $D_B B=\nabla h/2$ there, the curvature is $|\nabla h|/(2h)>0$. Put $V=u-cB$ with the same constant $c$ and $v=B\times\nabla h$. On the axis $V=0$ and $v$ is a nonzero normal vector. Differentiating $Vh=-cg$ and $B\times V=\nabla\psi$ gives
+\[
+ \Hess\psi(v,v)=(B\times D_vV)\cdot v
+ =-ch\, B\cdot(\nabla h\times\nabla g).
+\]
+Definiteness proves the forward implication. Conversely the two independent covectors in \eqref{eq:intrinsic} annihilate both $B$ and $u$. Their common kernel is one-dimensional. Hence $B\times u=0$ and the closed-domain hypothesis locates $x$ on $\Gamma$.
+\end{proof}
+
+\begin{corollary}\lab{cor:necessary}
+Any Killing output for the same equilibrium forces the input axis to be a circle.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:intrinsic} to both pairs. The Killing equation, differentiated and cyclically permuted, gives vanishing second derivatives. On the connected domain its solution is $b+a\times x$. The common axis is a nonstationary closed orbit of this field. Hence $a\ne0$ and integration of the axial velocity gives $a\cdot b=0$. After moving the origin the field is a rotation, and a full nonstationary closed orbit is an entire circle.
+\end{proof}
+
+\subsection{Why magnetic time is analytic}
+A continuation argument below uses the first spatial derivative of a flow as well as the flow itself. The required analyticity is in its time parameter.
+
+\begin{lemma}[Interior magnetic time]\lab{lem:analytic}
+On a compact flux band separated from the wall value, the flow $\Phi_t$ of $B$ and its spatial derivatives of any prescribed finite order are locally real analytic in $t$ along each trajectory. The band may include the axis.
+\end{lemma}
+\begin{proof}
+Choose smooth cutoff functions of flux $f,\theta$, with $f=1$ around the band, $\theta=1$ near the support of $f$, both vanishing near the wall. Extend $B_0=\theta B$ and $Y=f B_0$ by zero into a large flat three-torus. These fields are divergence free. For $J_0=\curl B_0$ we have $[Y,J_0]=0$. Indeed, on the support of $f$ this follows from $[B,J]=0$ and $J\psi=0$ by \eqref{eq:J}, and off that support $Y$ is locally zero. The two cutoffs prevent the curl of the outer cutoff from entering this calculation.
+
+Write the flow of $Y$ as $\eta=\mathrm{id}+v$ for small time and put $G=B_0\circ\eta$. Use the usual Jacobian convention for maps in this proof. Denote the divergence and curl operator by $\mathcal D$. Its left inverse modulo the mean is
+\[
+ L(d,w)=\Delta^{-1}(\nabla d-\curl w)
+\]
+with the inverse on nonzero Fourier modes. Let $\mathcal D_v$ take the same contractions of $DG(I+Dv)^{-1}$ as $\mathcal D$ takes of $DG$. Incompressibility and transport of $J_0$ yield
+\[
+ \langle G\rangle=\langle B_0\rangle,\qquad
+ \mathcal D_v G=(0,(I+Dv)J_0).
+\]
+Here brackets mean spatial average. As $f$ is constant on trajectories, the actual displacement satisfies the closed equation
+\begin{equation}\lab{eq:flow}
+ \dot v=f\{I-L(\mathcal D-\mathcal D_v)\}^{-1}
+ \{\langle B_0\rangle+L(0,(I+Dv)J_0)\}.
+\end{equation}
+Take $v$ in $H^m$ for an integer $m\ge3$. Multiplication is bounded in $H^{m-1}$ and $L$ gains one derivative by its Fourier symbol. Both inverses in \eqref{eq:flow} and in the definition of $\mathcal D_v$ therefore have convergent Neumann series near zero, also for complex $v$. Picard iteration on a sufficiently small complex time disc converges uniformly, since the analytic vector field and its derivative are bounded on a smaller ball. Real uniqueness identifies the solution with the given flow. Right composition by a fixed smooth flow map is bounded in $H^m$, so the group law restarts the argument at any time. Sobolev embedding with $m$ sufficiently large gives the claimed pointwise derivatives. Restriction to the band recovers $\Phi_t$.
+\end{proof}
+
+\section{A periodic section and the first compatibility equation}\lab{sec:section}
+\route{II}{We now use the intrinsic test to compare all sections in a single coordinate system. The period in this construction belongs to the symmetry flow.}
+Normalize $B$ and $u$ by their constant signed axial speeds so that both equal the oriented unit tangent $\mathbf t$ on $\Gamma$. Multiply $p$ by the square of the factor for $B$, and $\psi$ by the product of the factors, subtracting its axis value. These reversible constant changes preserve the equations. Let $s$ be arclength, $D=d/ds$, and let $(\mathbf t,\mathbf n,\mathbf b)$ be the Frenet frame, with curvature $k$ and torsion $\tau$ so $D\mathbf n=-k\mathbf t+\tau\mathbf b$. Write $\lambda$ for $\Lambda|_\Gamma$, constant by \eqref{eq:J}.
+
+\begin{lemma}[Normal coordinates with fixed period]\lab{lem:mark}
+There are smooth periodic coordinates $F(s,X,Y)$ around the entire axis with $u=\partial_s$, $\psi=\Psi=(bX^2+aY^2)/2$, $ab>0$, and
+\begin{equation}\lab{eq:chart}
+ F^*dV=M\,ds\,dX\,dY,\qquad
+ B=\frac{I\partial_s+\mathcal J}{M},\qquad
+ \mathcal J=-aY\partial_X+bX\partial_Y .
+\end{equation}
+Here $I,M$ are independent of $s$, $M=1-X+O(|z|^2)$, $I=1+X+O(|z|^2)$, where $z=(X,Y)$. The normal components of the two transverse coordinate vectors on the axis form the columns of
+\[
+ E=\begin{pmatrix}1/k&0\\ kS&k\end{pmatrix}.
+\]
+For $W=aS$ one has
+\begin{equation}\lab{eq:riccati}
+ DW=-ab-W^2+\frac{a(\lambda-2\tau)}{k^2}-\frac{a^2}{k^4}.
+\end{equation}
+The functions $k,\tau,S$ are real analytic and periodic in $s$.
+\end{lemma}
+\begin{proof}
+Take a small normal disc at a mark. The two functions $h,g$ are coordinates on it by \eqref{eq:intrinsic}. The first return of the $u$-flow near one axial period exists by transversality and fixes both functions. Hence it is the identity. Its variable return time $\Theta$ contributes $\beta(u)d\Theta$ to the pulled-back disc covector. Since $\Lie_u\beta=0$ and $\beta(u)=1$ at the mark, $d\Theta=0$ after shrinking the disc. Short flow boxes at the two ends and separation of the intervening compact axial arc from the mark exclude earlier returns. The resulting cylinder modulo this period is an embedded tube.
+
+Use oriented Morse coordinates $y$ on the disc with flux $\pm|y|^2/2$. Transport by $u$. The transverse vectors remain normal on the axis since $\beta$ is invariant. Volume, the components of $B$ and those of $\beta$ are independent of $s$. Temporarily write $B^s=I/M$ in these labels. The identity $\beta_s=C(\psi)$ has zero linear term. Differentiating the normality of the columns along $s$ gives the linear term of $|F_s|^2$ as $-2k\mathbf n\cdot F_y y$. The transverse contribution to $\beta_s$ starts in degree two. Thus the fixed nonzero row $\ell=\tfrac12 d_y(I/M)(0)$ equals $k\mathbf n\cdot F_y$. Change labels by the columns $\ell^t/|\ell|^2$ and $J_2\ell^t/M(0)$, where $J_2$ is rotation by $\pi/2$ and $M(0)$ is the old density. The new determinant is one on the axis, the first normal row is $(1/k,0)$, and the orthogonal columns of the label change give the claimed diagonal flux. The cross product in \eqref{eq:strong} gives the transverse term in \eqref{eq:chart}. A further label change by the $\mathcal J$-flow for a linear time $q(z)$ adds $\mathcal J q$ to the linear density. This ranges over all linear forms, so we may fix $M_1=-X$, whence $I_1=X$.
+
+The matrix of linear terms of $(\beta_X,\beta_Y)$ equals
+\[
+ Q+E^t(DE+\tau J_2 E)+E^t E
+       \begin{pmatrix}0&-a\\b&0\end{pmatrix},
+\]
+where $Q$ is symmetric, coming from the second tangential displacement. The difference of entries $21$ and $12$ equals $d\beta(F_X,F_Y)=\lambda$. Subtraction gives
+$\lambda=2\tau+k^2 DS+a/k^2+k^2(b+aS^2)$, which is \eqref{eq:riccati}. By Lemma~\ref{lem:analytic} the unit speed axis is analytic in $s$. Positive curvature gives analytic Frenet data. Equation \eqref{eq:riccati} is an analytic scalar ODE for $W$, so $S$ is analytic even though its original definition involved transverse derivatives.
+\end{proof}

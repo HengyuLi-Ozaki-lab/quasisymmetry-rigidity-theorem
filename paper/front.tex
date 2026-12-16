@@ -1,0 +1,158 @@
+\section{Continuation to the last magnetic surface}\lab{sec:front}
+
+\route{III (continued)}{Starting from the symmetric tube, we show why no regular magnetic surface can stop the rotation symmetry.}
+
+Return to the unscaled fields. Take a putative last interior level $\Sigma$ reached from the symmetric tube. Use $r=\pm(\psi-\psi_*)$, increasing outwards, and change the sign of $u$ accordingly. The profiles $P,C$ now refer to $r$. In a compact regular band set $\delta=Kr$. Equations \eqref{eq:J}, \eqref{eq:curl} and \eqref{eq:div} give
+\begin{equation}\lab{eq:basic}
+ B\delta=-Ur,\qquad
+ |\Div U|+|\curl U|\le c(|U|+|\delta|),\qquad
+ \Delta U=L_1(U,\delta)
+\end{equation}
+for a smooth linear operator of order at most one. Indeed $y=P'\delta$ and $z$ is linear in $\delta,Kh$. All derivatives of $W_K,\delta$ vanish on $\Sigma$ by continuity from the inside.
+
+\subsection{The continuation problem}
+The field $K$ is tangent to $\Sigma$ and cannot vanish there. At a zero, $W_K=d\delta=0$ would put both $B$ and $\nabla r$ in the one-dimensional kernel of $DK$. Thus the torus is a surface of revolution away from the rotation axis. Its meridian is a single smooth closed simple curve by connectedness. On $\Sigma$ write
+\[
+ B\times K=A\nabla r,\qquad B\cdot K=I_* .
+\]
+Both coefficients are constant there. For $A$, use $\curl(B\times K)=0$ on the open inner side and pass to the limit. For $I_*$, use $d I_*=-\iota_K d\beta$ and tangency of $J$. In fact $A\ne0$. Otherwise the magnetic orbits are rotation circles, $Bh=uh=0$ makes the speed constant, and all their minimal periods agree by transitivity of the commuting $B,u$ flows. They would have the same radius, which is impossible for a closed meridian in a half-plane.
+
+Consequently the projection of $B$ to the meridian circle is everywhere nonzero. An open neighbourhood of a single complete rotation circle on which $W_K=\delta=0$ suffices. Saturate it by the magnetic flow $\Phi_t$ within the band. For each starting point $x$ in that neighbourhood the identity
+$D\Phi_t(x)K(x)=K(\Phi_t x)$ holds first for small times and then for all times by Lemma~\ref{lem:analytic}. Differentiation recovers $W_K=0$, and $B\delta=-W_Kr$ preserves $\delta=0$. The saturation is open and covers $\Sigma$, hence contains a full collar.
+
+Below $\norm{\cdot}_t$ denotes the $L^2$ norm with the multiplier $e^{t\phi}$, and $E_2$ is defined in Appendix~\ref{sec:estimates}. Cutoffs $\chi$ are one on a smaller neighbourhood. Terms supported on their derivatives where the solution can be nonzero are bounded by $R_t=c(1+t)^N e^{t\phi_*}$, with $\phi_*$ strictly below the minimum on a still smaller neighbourhood. This is achieved by using $\phi=e^{-L(r+\eps |x-x_0|^2)}$ at a point, replacing the square by a transverse label square on a circle and by zero on an entire torus. In each case negative $r$ is the known side. A bound by $R_t$ implies vanishing there in the smaller neighbourhood as $t\to\infty$.
+
+\subsection{Nonconstant strength on the torus}\lab{sec:variable}
+Here $g$ is nonzero somewhere, as $uh=0$. On $\Sigma$, $K=A u+d B$ with $d\,h=I_*-AC$. Applying the two fields to $h$ gives $d=0$ wherever $g\ne0$, and the product identity then gives $d=0$ everywhere. Put $Z=B\times\nabla T$. The identities $Zr=-Cg$ and $[K,Z]=W_K\times\nabla T+B\times\nabla S_0$ imply
+\begin{equation}\lab{eq:Z}
+ Z\delta=-h\,uS_0+g\,U\cdot u-C\,UT-C'g\delta .
+\end{equation}
+Indeed $Kg=W_KT+B S_0$, and the two terms introduced by replacing $W_K$ with $U$ cancel.
+
+If $C(0)\ne0$, take a rotation circle with $g\ne0$. At each point $Z\phi$ stays away from zero locally. Integration by parts against $e^{2t\phi}f$ gives $t\norm{f}_t\lesssim\norm{Zf}_t$ for compactly supported $f$ there. Apply this to $\chi V$ for $V=(\delta,D\delta)$, differentiating \eqref{eq:Z} once. Equation \eqref{eq:basic} and the scalar estimate give
+\[
+ E_2(\chi U)\lesssim\norm{\chi V}_t+R_t,\qquad
+ t\norm{\chi V}_t\lesssim\norm{\chi V}_t+\sqrt t E_2(\chi U)+R_t .
+\]
+Absorb for large $t$. Taking the union over the circle proves the required local result.
+
+\paragraph{A characteristic circle.}
+Suppose $C(0)=0$. The central field is purely meridional. At some point $g$ and the signed curvature of the meridian are both nonzero. Indeed the curvature is nonzero on an arc, and $g$ is analytic in magnetic time, nontrivial on the full meridian. By $2D_BB=\nabla T$ the normal derivative of $T$ there is nonzero. Use $r,l=T$ as coordinates on a section to $u$ near that circle. Since the return map preserves both, it is the identity. Its return time depends only on $r$ by commutation with $B$ and $Bl=g\ne0$. In a periodic angle $\theta$ we obtain
+\[
+ u=\nu(r)\partial_\theta,\qquad B=g\partial_l+B^\theta\partial_\theta,
+ \qquad Z=-Cg\partial_r+A_1\partial_\theta .
+\]
+All coefficients are independent of $\theta$. For $Z$ this follows from $[u,Z]=0$ by invariance of $\beta\wedge dT=\iota_ZdV$ and integration of the angular component around the circle. On the central circle $Z=-h(\nabla T\cdot\nabla r)u/|\nabla r|^2$, so $A_1$ stays away from zero.
+
+Let $P_0$ subtract the angular mean, $a_1=-A_1/g$, $b_1=h\nu/A_1$ and $\eta=\delta+b_1 S_0$. Then \eqref{eq:Z} gives
+\[
+ (C\partial_r+a_1\partial_\theta-C')P_0\eta=F_0+C F_1,\quad
+ F_0=P_0(-U\cdot u+(C/g)UT-C'b_1 S_0),\quad
+ F_1=P_0\partial_r(b_1 S_0).
+\]
+On nonconstant modes use the inverse $G_j=(ij a_1-C')^{-1}$. It and $\partial_\theta G$ are uniformly bounded on angular $L^2$, also after any fixed number of label derivatives. Set
+\[
+ n=P_0\eta-G F_0,\quad F_2=F_1-\partial_r(G F_0),\quad
+ w=G(F_2-n_r),\qquad v=a_1w_\theta-F_2 .
+\]
+The equation gives $n=Cw$ and $v=-Cw_r$ wherever $C\ne0$. There
+\[
+ v_r+(a_1/C)v_\theta=E,\qquad E=(a_{1,r}/a_1)(v+F_2)-\partial_r F_2 .
+\]
+On intervals of zeros of $C$ one has $v=0$ directly. Taking the real angular inner product before passing to other zeros gives everywhere
+\[
+ \tfrac12\partial_r\norm{v}_{2,\theta}^2=\pair{v}{E}_\theta,\qquad
+ n_r=C'w-v,\quad n_\theta=C(v+F_2)/a_1 .
+\]
+No rate of vanishing of $C$ is required.
+
+To recover the mean, take $X_i=R$ or the vertical coordinate. Write $k_1=K\theta$. On the central circle $k_1$ is a nonzero constant and the section Jacobian of the two cylindrical coordinates is invertible. Thus for one choice the mean of $X_{i,r}/k_1$ stays away from zero. Average
+$0=\delta X_{i,r}/k_1+S_0 X_{i,l}/k_1+X_{i,\theta}$ to solve for the mean of $\delta$ from $P_0\delta,S_0$. Differentiate this identity in $r$. To avoid a division by $C$, use $a_1 w_\theta=v+F_2$ and the zero mean of $w$ to bound $w$ by the angular Poincaré inequality. Finally $g\delta_l=-Ur-B^\theta\delta_\theta$. Thus in angular norm $(\delta,D\delta)$ is bounded by $v,U,DU$, and $E$ by $v,U,DU,D^2U$.
+
+Use $\phi=e^{-L(r+\eps(l-l_0)^2)}$ and a label cutoff. Integrate the radial identity against $\chi^2e^{2t\phi}$ and use $-\phi_r>0$. The scalar estimate for \eqref{eq:basic} gives, after absorbing lower orders,
+\[
+ E_2(\chi U)\lesssim\norm{\chi v}_t+R_t,\qquad
+ t\norm{\chi v}_t\lesssim\sqrt t E_2(\chi U)+R_t .
+\]
+The coordinate and physical measures are uniformly comparable. A finite angular partition in the scalar estimate costs at most first derivatives of $\chi U$, absorbed on the left. This proves vanishing on a neighbourhood of the entire circle.
+
+\subsection{Constant strength with a varying first derivative}\lab{sec:first}
+Write $T=T_*+r f$ and suppose $f|_\Sigma$ is nonconstant. Put $e=B/\sqrt h$, $N=\nabla r/|\nabla r|^2$, $q=eT=r v$, $v=ef$. Both $T,q$ are invariant under $u$. On the set where
+$D_0=(NT)ev-v Nq\ne0$, one has
+\[
+ dr=\ell\,dT+m\,dq,\qquad \ell=ev/D_0,\quad m=-v/D_0 .
+\]
+Check this on $N,e,u$ using $eT=rv$, $eq=r\,ev$. On $\Sigma$, $D_0=f ev-v^2$. There are points where $|m|$ is arbitrarily small. A finite $e$-arc can join the values at the two extrema, since the flows of $e,u$ commute and act transitively and $uf=0$. Start at an extremum of nonzero value. If $|D_0|\le M|v|$ throughout, then $|ev|\le c|v|$ while $|f|$ stays away from zero. Uniqueness from $v=0$ keeps $f$ constant along the arc, a contradiction.
+
+Now $[K,e]=U/\sqrt h-S_0B/(2h^{3/2})$. Hence
+$\delta=\ell S_0+m(e S_0+[K,e]T)$ gives the hypotheses of Lemma~\ref{lem:factor} with $\alpha=P'm/\sqrt h$, by \eqref{eq:J}. At a sufficiently small $|m|$ the matrix in \eqref{eq:product} is positive. All quantities used to choose this point on the front are rotation invariant there by interior symmetry. The local product estimate in Appendix~\ref{sec:estimates} applies at every point of the resulting circle. It gives $U=0$, hence $\delta=0$, as required.
+
+\subsection{Two constant coefficients}\lab{sec:two}
+Assume now that $T$ and $NT$ are constant on $\Sigma$. Use smoothly varying angles $y$ in which $B=b(r)\cdot\partial_y$, $u=v(r)\cdot\partial_y$. To see this, identify the band by a transverse flow. The dual coframe to $B,u$ on each leaf is closed there by commutation. Normalize its periods on the two transported fundamental cycles and integrate from a section. The periods form a lattice of full rank since the commuting action is transitive with discrete stabilizer and compact quotient. The resulting map to the angle torus is a local diffeomorphism of degree one by its periods. The volume density depends only on $r$ by the two divergences.
+
+Let $j=T_r$ at fixed angles. Its central value is $NT$ and is nonzero, for otherwise $\nabla T=0$ there and every complete magnetic trajectory on a compact torus would be straight. Set
+\[
+ \alpha=L(r)dy,\quad Lb=1,\quad Lv=0,\quad k_1=\alpha(K),
+ \qquad D_1=g/j,\quad n=D_1 k_1,\quad S_1=S_0/j .
+\]
+Then $\delta+n=S_1$ by decomposing $dT$. Also $uD_1=0$, since $uj=-v'\cdot\partial_y T$ is itself invariant along $u$ and $j$ stays bounded on complete orbits.
+
+\paragraph{Nonzero pairing.}
+For $C(0)\ne0$ set $Z_1=B\times\alpha^\sharp$ and $-Z_1=C\partial_r+a_1u$. Write $v'=e_1 b+j_1 v$. Then $\Lie_u\alpha=e_1\,dr$ gives $[u,Z_1]=e_1(CB-hu)$, hence $ua_1=Cj_1+e_1h=0$, again by boundedness. Evaluate $[K,Z_1]r$ using first $Z_1r=-C$, then the cross product. Since $(\Lie_K\alpha)(u)=uk_1-e_1\delta$ and $(\Lie_K\alpha)(B)=-\alpha(W_K)$, one obtains
+\[
+ (C\partial_r+a_1u-c_0)\delta=h\,uk_1+A_0U,\quad
+ c_0=C'-he_1,\quad A_0=-u^\flat+C\alpha .
+\]
+Substituting $\delta=S_1-n$ gives
+\[
+ n_r+(h+a_1D_1)uk_1/C=(c_0/C)n+
+ ((C\partial_r+a_1u-c_0)S_1-A_0U)/C .
+\]
+Multiply by $n$ and integrate in the angles. The second term integrates to zero as the derivative $u(k_1^2/2)$ times an invariant coefficient. A radial cutoff and integration by parts with $\phi=e^{-Lr}$ now give
+\begin{equation}\lab{eq:radial}
+ t\norm{\chi n}_t\lesssim\norm{\chi U}_t+\norm{D(\chi U)}_t+R_t .
+\end{equation}
+
+\paragraph{Zero pairing and the sign of a geometric coefficient.}
+Let $C(0)=0$. We claim $I_*\ne0$. Otherwise $B=\sqrt h\,\mathbf t$ is purely meridional on $\Sigma$ with constant speed. With $K=R e_\varphi$, arclength $s_1$ and unit tangent $\mathbf t$ of that meridian,
+\[
+ \frac{d\mathbf t}{ds_1}=\frac{j}{2A\sqrt h} R(\mathbf t\times e_\varphi).
+\]
+The integral of the left side is zero. The radial component on the right integrates to a nonzero constant times the signed enclosed area by the planar divergence theorem. This contradiction proves the claim. Thus $k_1=I_*/h$ on the front and $\sigma b_1\ge d>0$ on a smaller band for $b_1=k_1/j$ and some sign $\sigma$.
+
+\begin{lemma}[Finite magnetic time estimate]\lab{lem:signed}
+In this band $\norm{\chi\delta}_t\le c_*\norm{\chi U}_t$ uniformly for radial weights and cutoffs.
+\end{lemma}
+\begin{proof}
+Choose a section point $x(r)$ and put $v_1=T-T(x(r))$. Every point in a small band reaches $v_1=0$ within magnetic time $|s|\le H$ for a common $H$. Indeed the section and the two flows give a local chart. Undo the magnetic time there and use $uT=0$. Translate this patch by the two flows and take a finite cover of the central torus, then shrink the band. Commutation changes the time bound by at most the finitely many fixed translations.
+
+Use the measure $\chi^2 e^{2t\phi}dV$, invariant under $B$, omitting it from the norm notation. From $Bv_1=g$,
+\[
+ |v_1(x)|^2\le 2H\int_{-H}^H |g(\Phi_s x)|^2\dd s,\quad
+ \norm{v_1}\le 2H\norm g,\qquad
+ \pair{\delta}{g}=-\pair{v_1}{B\delta}.
+\]
+Here no selection of a hitting time is integrated. Since $\delta+b_1g=S_1$, $\norm{S_1}\le c\norm U$ and $\norm{B\delta}\le m\norm U$, we get
+\begin{equation}\lab{eq:signed}
+ d\norm g^2\le\pair{\sigma b_1 g}{g}
+ =\pair{\sigma S_1}{g}+\pair{\sigma v_1}{B\delta}
+ \le(c+2Hm)\norm U\norm g .
+\end{equation}
+Separate $\norm g=0$ before cancelling. Boundedness of $b_1$ completes the proof.
+\end{proof}
+
+Apply the div--curl estimate \eqref{eq:dc} to $\chi U$. Using \eqref{eq:basic}, the right side is bounded by $c(\norm{\chi U}_t+\norm{\chi\delta}_t)+R_t$. In the first case use $\delta=S_1-n$ and \eqref{eq:radial}, in the second use Lemma~\ref{lem:signed}. In either case the resulting cost is at most $O(t^{-1/2})$ times the left side plus $R_t$. Absorption proves vanishing throughout a smaller band. This exhausts all cases for $T$ and its first normal derivative.
+
+\begin{proposition}[Closed rotation output]\lab{prop:closed}
+A circular axis gives \eqref{eq:output} for every choice of nonzero normal of its plane.
+\end{proposition}
+\begin{proof}
+The supremum of the symmetric flux intervals starting at the tube must be the wall, since the preceding arguments cross any interior endpoint. Continuity gives $[K,B]=K\psi=0$ up to the wall. Undo the sign convention for $r$ and allow any nonzero constant multiple of $K$. On regular levels $B\times K=A(\psi)\nabla\psi$ with smooth nonzero $A$, including the wall by the same geometric argument. At the axis $A$ is a nonzero constant on an entire tube by Proposition~\ref{prop:tube}. Extend $\log |A|$ smoothly to $\R$ by the endpoint argument of Lemma~\ref{lem:levels}, and integrate the signed exponential to obtain $F$. The critical set and definiteness are preserved since $F'$ never vanishes. The cross product is $\nabla F(\psi)$ and $\Lie_K\beta=0$ by the Killing equation and commutation. Tangency gives a complete rotation action on the closure. The pressure is a function of $F(\psi)$ by injectivity, with arbitrary extension outside its attained range.
+\end{proof}
+
+\begin{corollary}\lab{cor:iff}
+For a fixed input pair, existence of a Killing output for the same equilibrium is equivalent to roundness of its axis.
+\end{corollary}
+\begin{proof}
+Combine Corollary~\ref{cor:necessary} and Proposition~\ref{prop:closed}.
+\end{proof}

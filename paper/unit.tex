@@ -1,0 +1,132 @@
+\subsection{Case 2. The unit-speed regime}\lab{case:2}
+
+Suppose $\eta/T$ is a unit in Proposition~\ref{prop:scale}. We use the same length normalization as in Section~\ref{case:3}. Now $\beta=(2aTX)^{-1}$ is a unit. Set $\sigma=a\beta T$, $e=\beta T$ and use \eqref{eq:radcoords} with $E=x=1$. All pairs are integral by Lemma~\ref{lem:log}. Write
+\[
+ w=[W],\qquad \rho=[s]=[\beta Z] .
+\]
+Both are nonzero. We still have $w,[Z]$ algebraically independent. The question is whether the normalized position $\rho$ moves. The answer need not follow from motion of $[Z]$ since the scale $\beta$ also moves.
+
+We need two differentiation rules. Equation~\eqref{eq:radder} still generates polynomial identities at the mark. For the evolution of the normalized coordinates themselves use $\delta=\sigma D$, including the derivatives of both scales. This derivation preserves every fractional ideal. It gives
+\begin{equation}\lab{eq:actual}
+ \begin{gathered}
+  \delta T=-T,\quad \delta\beta=(1-d)\beta,\quad
+  \delta e=-de,\quad \delta W=ae(s/\beta-c-W^2),\\
+  x_{j+1}=\delta x_j+(j+1)d x_j,\qquad
+  s_{j+1}=\delta s_j+((j+1)d-1)s_j .
+ \end{gathered}
+\end{equation}
+In particular $\dot w=0$ for the derivation induced on the residue field. The ordinary equations at the mark take the form
+\begin{equation}\lab{eq:unitcoeff}
+ \sum_{i,j}\beta^{i-j}e^j U_{ij}=0,\qquad U=P,H,G ,
+\end{equation}
+where $U_{ij}$ is the coefficient of $\beta^iT^j$ in Appendix~\ref{app:rad}. For $j=0$ only $i=0$ occurs, and for $j=1$ only $i=1,2$ occur, by \eqref{eq:radcost}. Thus we have the old principal equations and just one extra column at first order.
+
+\begin{proposition}[Exclusion of non-null positions]\lab{prop:unit}
+At unit speed one must have $1+\rho^2=0$.
+\end{proposition}
+
+\paragraph{Moving position.}
+Assume $\dot\rho\ne0$. The main benefit of a second place is that it allows us to use a calculation at a single point of a whole family. Indeed $\rho$ is transcendental over $\C(w)$ by separability. The residue field is finite over $\C(w,\rho)$ since it is finitely generated and finite over $\C(w,[Z])$. Inside this field take a place over $\rho=0$ keeping $\C(w)$ fixed.
+
+The thirteen principal equations of Appendix~\ref{app:rad} hold exactly in the first residue field, with $E=1$. Rescale the $j$th pair by $\zeta^j$ and set $E=\zeta$, where $\zeta$ is the reciprocal of a largest member of $1,[d],[p]$ at the second place. The equations remain true by homogeneity, giving $E$ weight one and the pairs their indices as weights. This observation requires no logarithmic bound at the second place. Lemma~\ref{lem:radbound} applies verbatim to these principal equations. If $E$ were small, $Q/E$ of Appendix~\ref{app:rad} and its first frozen derivative would vanish by the same thirteen equations, since $E\ne0$ in the field. The very fast calculation through \eqref{eq:rdiff} applies with both lower scales set to zero. This is impossible.
+
+We can therefore return to $E=1$. The closed point is \eqref{eq:radpoint}. If any of the eleven differences or $C_*$ of Lemma~\ref{lem:radial} is nonzero in the first residue field, normalize at the second place by a largest one. The identical nine pivots and \eqref{eq:radmatrix}, now with last variable zero, kill the normalized column. Thus all twelve differences vanish in the first residue field. In particular, with $\nu=[p]+2\rho$,
+\begin{equation}\lab{eq:unitflow}
+ 2\nu^2=1+\rho^2,\quad [d]=\rho(\rho-\nu),\quad
+ \dot\rho=(\nu-\rho)(1+\rho^2),\quad\dot\nu=-[d]\nu .
+\end{equation}
+The last identity follows by differentiation. Both $\nu$ and $\nu-\rho$ are units at the second place. By \eqref{eq:actual} and \eqref{eq:unitflow}, $[\beta](\nu-\rho)/\nu^2$ has derivative zero. It is algebraic over $\C(w)$, since otherwise the derivation would vanish on a transcendence basis and hence on $\rho$. A nonzero algebraic element over the fixed coefficient field is a unit. Thus $[\beta]$ is a unit at the second place.
+
+Return to the original place. Form the eleven differences, $C_*$ and $e$ from the original entries, and normalize there. At first order the resulting system is the Jacobian on the moving family, the column for $C_*$ and the correction column for $e$. Its coefficients lie in the first residue field and are integral at the second place. Indeed the centre formula and the quotient by $C_*$ are polynomial, and the correction is $U_{11}+[\beta]U_{21}$ and its frozen derivatives. Those derivatives of each coefficient are obtained by the rule $\partial-Ex$ at $\beta=T=0$ as in Appendix~\ref{app:rad}. Terms from differentiating $W$ cost an extra $T$.
+
+To check invertibility we can now reduce the \emph{matrix} at the second place. Make the same column changes and nine eliminations as in \eqref{eq:radmatrix}. For the new term $U_{21}$ the last four entries, with the factor $a^2$ removed, are
+\begin{equation}\lab{eq:extracol}
+ (9,-35,233/2,-609/2)^t=\tfrac12 C_1+\tfrac12 C_2-C_3,
+\end{equation}
+where $C_i$ denote the first three columns of \eqref{eq:radmatrix} in order. One obtains the left side by retaining $(i,j)=(2,1)$ in \eqref{eq:radcost} in the last calculation of Appendix~\ref{app:rad}, before the final change of the variable for $e$. Thus the determinant after the unit changes is still $-96$ regardless of the multiplier of this column. The matrix was invertible in the first residue field. This contradicts the nonzero normalized column there, since $e\ne0$.
+
+\paragraph{Fixed position.}
+Suppose $\dot\rho=0$ and $1+\rho^2\ne0$. Temporarily write $d,f,z$ for residues. Equation~\eqref{eq:actual} gives
+\[
+ [p]=\rho(d-1),\quad [q]=\rho(f-3d+1),\quad
+ [r]=\rho(z-4f-3d^2+6d-1).
+\]
+The first two principal rows become $(1+\rho^2)(d^2-d+f)=0$ and zero. Thus $f=d-d^2$, $\dot d=d-3d^2$ and $z=(1-2d)\dot d+3df$. Substitution into the third row and division by $(1+\rho^2)/4$ gives
+\[
+ 16d^4-2d^3+16d^2\rho^2-7d\rho^2+11d+2\rho^2-2=0.
+\]
+It follows by separability over the constant field that $\dot d=0$. The two possibilities, restoring $d$ to its original meaning, are
+\begin{equation}\lab{eq:unitpoints}
+ (d_0,\rho^2)= (1/3,-145/117)\quad\text{or}\quad (0,1),
+ \qquad d_0=[d].
+\end{equation}
+
+Here is a useful way to organize the next calculation. Linearizing \eqref{eq:unitcoeff} about a constant solution yields a matrix with polynomial entries in $\delta$. If the maximal minors have greatest common divisor one, the matrix has a polynomial left inverse. Indeed, multiply each square submatrix by its adjugate and combine by B\'ezout's identity. For a three by two matrix the cross product of its columns gives a row annihilating both. We can use these identities on any quotient of fractional ideals since $\delta$ preserves the ideals and commutes with complex constants. In particular for $v$ small, $\delta^j v$ remains in the ideal generated by $v$ for every $j$.
+
+\paragraph{The point with $d_0=1/3$.}
+Let $I=(d-d_0,s-\rho,e)$. Modulo $\mathfrak m I$, the three equations are
+\[
+ M(\delta)\binom{d-d_0}{s-\rho}+e V_1+\beta e V_2=0 .
+\]
+To compute $M(L)$ set $d=d_0+tD_1$, $s=\rho+tY_1$. Use \eqref{eq:actual} to index three with $\delta t=Lt$ and all other letters fixed. Take the coefficients of $tD_1,tY_1$ in $U_{00}$ and the constant terms in $U_{11},U_{21}$ for $V_1,V_2$. For example $f=2d_0^2+(L+4d_0)tD_1$ to first order. For $\ell=M_1\times M_2$ the entries up to nonzero constant multiples are
+\begin{align*}
+ &L(L+2)(3L+4)(3744L^2+5499L+4619),\\
+ &5967L^3+16623L^2+9588L+364,\qquad L(L+1)(L+2)(3L+4).
+\end{align*}
+They have no common zero. The two forcing terms have respective derivative rates $-1/3,1/3$, since $\delta W$ is small. Using the unscaled cross product gives
+\[
+ 43243551\,\ell(-1/3)\cdot V_1=-1207360\,aW,\qquad
+ 43243551\,\ell(1/3)\cdot V_2=885920\,a^2
+\]
+in residue. Apply $\ell(\delta)^t$ to the three equations and then $\delta-1/3$. The second term disappears and the coefficient of $e$ is a unit. This gives $e\in\mathfrak m I$. The left inverse puts both other generators there as well, impossible for the nonzero finitely generated ideal $I$.
+
+\paragraph{The point with $d_0=0$.}
+The two columns now lose rank at $L=-1$. The undetected direction is tangent to the moving solutions already found. Subtract that whole family before estimating the error. This step matters because a power of an unknown small displacement can be larger than the term being tested.
+
+Write
+\begin{align*}
+ A&=a(-9W+2a\beta+4\rho\lambda)/4,& B&=a(W-2a\beta)/4,\\
+ u&=s/\rho-1-eA,& v(u)&=\sqrt{(1+(1+u)^2)/2},\\
+ D_0(u)&=(1+u)(1+u-v(u)),&
+ Q_0(u)&=(v(u)-1-u)(1+(1+u)^2),\\
+ R&=d-D_0(u)-eB,& J&=\delta u-Q_0(u).
+\end{align*}
+We use the series with $v(0)=1$ in the completed discrete valuation ring. The derivation extends continuously since it preserves all powers of the maximal ideal. Here $D_0=u/2+O(u^2)$ and $Q_0=-u+O(u^2)$. With $e,R,J$ set to zero, $s=\rho(1+u)$ and $\nu=\rho v(u)$ satisfy \eqref{eq:unitflow}. The pairs computed by \eqref{eq:actual} then agree with \eqref{eq:radcenter}. Indeed its polynomials of index $j$ are homogeneous of degree $j+1$ in $\xi,\upsilon,\nu$. Restricting to $\xi=1$ subtracts $(j+1)D_0$ times each polynomial from its auxiliary derivative, giving exactly \eqref{eq:actual}. Thus all pure powers of $u$ cancel.
+
+Multiply the middle row by $\rho$. Let $I=(u,e)$ and $I_1=(R,J)$. The three equations modulo $\mathfrak m I_1+eI$ become
+\begin{equation}\lab{eq:resmat}
+ M_*(\delta)\binom R J=0,\qquad
+ M_*(L)=
+ \begin{pmatrix}
+ 2(L-1)&L-1\\
+ 0&-L^2\\
+ (28L^2-37L+21)/6&7L^2/3-85L/12+15/4
+ \end{pmatrix}.
+\end{equation}
+For verification, take the same first variation as at $d_0=1/3$, now in $d,s/\rho$. Denote the columns by $M_1,M_2$. The new columns are $M_1,(M_2+M_1/2)/(L+1)$ because $(\delta+1)u=J$ to first order. For the order $e$ terms insert $(B,A)^t$ in that first variation, putting $L=0$ on its constant part in $\beta$ and $L=1$ on the coefficient of $\beta$. They cancel $(aW/2,0,a(29W-16\rho\lambda)/8)^t$ and $(0,a^2,5a^2/2)^t$, respectively. These two cancellations explain the choice of $A,B$.
+
+The cross product
+\[
+ \ell_*(L)=\big(L^2(28L^2-37L+21)/6,\ 
+ 4(L-1)(2L-1),\ -2L^2(L-1)\big)^t
+\]
+has relatively prime entries. The polynomial left inverse gives $I_1\subset eI$. Indeed if a generator of $I_1$ were larger than $eI$, both summands in $\mathfrak m I_1+eI$ would be strictly smaller than a largest generator.
+
+We can now work modulo $\mathfrak m eI$. The terms linear in $R,J$ are still \eqref{eq:resmat}, and $\ell_*(\delta)^t$ kills them. Of the remaining terms only $eu,e^2$ can contribute. Their projection gives
+\begin{equation}\lab{eq:secondunit}
+ 0\equiv 3aW eu+a^2 e^2\left(\frac{12\rho}{\beta}
+                  -\frac{7W^2+4c}{2}\right)\pmod{\mathfrak m e I}.
+\end{equation}
+Here are details to reproduce the second variation without series expansion of high order. In the terms independent of $R,J$ discard $u^2,ue^2,e^3$ and their multiples, using the separate cancellation of pure powers. Set $d=u/2+eB$, $s=\rho(1+u+eA)$ and use the polynomial derivative
+\[
+ -u\partial_u-de\partial_e+(1-d)\beta\partial_\beta
+          +ae(\rho/\beta-c-W^2)\partial_W .
+\]
+The omitted parts of $\delta W$ first enter multiplied by $e$. Generate $f,z,p,q,r$ by \eqref{eq:actual}. For each row in \eqref{eq:unitcoeff} retain $j\le2$. For example the $eu$ column after the middle row change is
+\[
+ a\left(\frac{-W+4a\beta+4\rho\lambda}{4},\
+ 2W,\ -\frac{497W+108a\beta+172\rho\lambda}{48}\right)^t.
+\]
+For each power $\beta^h$, take the scalar product with $\ell_*(h-1)$ for $eu$ and $\ell_*(h)$ for $e^2$, by \eqref{eq:actual}. The nonzero entries are $3aW$ at $h=0$ in the first column, $12\rho a^2$ and $-a^2(7W^2+4c)/2$ at $h=-1,0$ in the second. This gives \eqref{eq:secondunit}.
+
+Apply $\delta+1$ to \eqref{eq:secondunit}. Only the term with $7W^2+4c$ remains. Its coefficient is a unit since $w$ is transcendental. Hence $e^2\in\mathfrak m e I$, and then $eu\in\mathfrak m e I$ by the original equation. Since $e\ne0$, both generators of $I$ lie in $\mathfrak m I$, a contradiction. This proves Proposition~\ref{prop:unit}.\hfill$\square$

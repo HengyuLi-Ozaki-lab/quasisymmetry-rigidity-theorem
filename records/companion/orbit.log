@@ -1,0 +1,6 @@
+PASS quartic division, square factor, change of coordinates and sign identity
+R, P1=0: 103 terms. 2 b kappa^4 v^4 R gives 873 terms, degree 10
+After three exact divisions by v: 208 terms, degree 4
+PASS N=1: leading coefficient, centre split, both real quadratics from the position row
+PASS N=1: positive difference, sum on the conic and strictly positive fourth power
+PASS exceptional row: k^2 R has degree 4, constant e^2/(4a), linear term -e lambda^2/(4a)

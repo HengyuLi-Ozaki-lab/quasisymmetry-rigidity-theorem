@@ -1,0 +1,9 @@
+order 2 position terms 25 curl rows 3
+order 2 position terms 21 curl rows 0
+order 3 position terms 251 curl rows 8
+PASS first two orders. The only four by four division has determinant -24*M/c**2
+order 2 position terms 12 curl rows 0
+order 3 position terms 133 curl rows 0
+order 4 position terms 956 curl rows 11
+order 5 position terms 5638 curl rows 33
+PASS higher rows 11 33

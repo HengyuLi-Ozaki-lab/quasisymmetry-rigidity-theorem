@@ -1,0 +1,14 @@
+order 2 terms before and after substitution 107 54
+order 3 terms before and after substitution 476 341
+order 4 terms before and after substitution 1365 1306
+pivots (1 + 0*I) (1 + 0*I) (1 + 0*I) (1 + 0*I) (-1 + 0*I)
+PASS three unit pivots and residual scalar. Seven speeds and observation: 246 56 274 2 3 4 5 1558
+PASS exact clock and scalar by both orders of rescaling and elimination
+PASS direct change of clock, two integrality pivots and scalar observation 1558
+PASS both observations and tangency on all three curves with chi=0
+PASS invariant conic, including the two undivided observations at g=0
+PASS implicit solution for B, five leading weights 4 5 6 6 7, counts 11 16 28 28 49
+PASS projective directions, three lexicographic consequences, simple ray determinant 1/243
+PASS common first correction, two minors, two compatibility determinants and gcds
+PASS exterior 0 quadratic part, exceptional direction and residual -6/41
+PASS exterior 1 quadratic part, exceptional direction and residual 58/9

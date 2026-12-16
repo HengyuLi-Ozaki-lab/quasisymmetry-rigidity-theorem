@@ -1,0 +1,18 @@
+order 2 position terms 25 curl rows 3
+order 2 position terms 21 curl rows 0
+order 3 position terms 251 curl rows 8
+PASS first two orders. The only four by four division has determinant -24*M/c**2
+order 2 position terms 12 curl rows 0
+order 3 position terms 133 curl rows 0
+order 4 position terms 956 curl rows 11
+order 5 position terms 5638 curl rows 33
+PASS all profile columns cancel. Scalar term counts [12, 22, 51, 64]
+A degrees (3, 2, 4) terms 14
+B degrees (5, 3, 6) terms 34
+C degrees (7, 3, 8) terms 89
+E degrees (7, 4, 8) terms 100
+PASS exact projections R,S degrees (13,11). Projected degree 220, remaining degree 158.
+modulus 23, leading and constant terms of the projection 8 6
+x degrees [20, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+constant coefficients in h of pivots before normalization [0, 15, 21, 7, 0, 14, 16, 8, 4, 16, 22, 12]
+PASS all required leading coefficients are units mod (23,F), no common root in characteristic zero

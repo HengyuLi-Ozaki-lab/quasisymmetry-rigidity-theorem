@@ -1,0 +1,9 @@
+2026-12-16T17:33:37+00:00 Python 3.15.0 verify.py --mode reduced --out ../.runs/reduced
+PASS kit manifest 5108
+PASS source hashes and DAG 5084 modules
+2026-12-16T17:33:38+00:00 sources start
+2026-12-16T17:33:41+00:00 sources exit 0 b5e2f46b2ea347fc08b114d2e5d47b811dfe0f75d2ba655716e7213f30538726
+2026-12-16T17:33:41+00:00 integer start
+2026-12-16T17:33:41+00:00 integer exit 0 5fd1b3b202262bbdc73e5fd5f9de6c36c38eecb97e1c0db192fd40108cdf8d33
+REDUCED PASS: input integrity, graph, source scan and the two integer combinations only.
+No Lean build, field equations, proof terms, transfer or replay were checked in reduced mode.

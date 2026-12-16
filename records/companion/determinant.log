@@ -1,0 +1,6 @@
+12752640000*(6*p2 + 58*u2 - 337*v2)
+minor -32400*w*(841*c**3 + 1242*c**2*w**2 - 987*c*w**4 + 328*w**6)
+normalized coefficients of 1,w^2,w^4,w^6: Matrix([[225, -630, -17, 0, 0, -15], [588930, 1007715, 70664, -529830, 1551645, -33375], [1161989, 3256354, 264703, -3751041, 18421734, -307683], [63396, -177039, -73806, -2279402, 12882293, -248943]])
+kernel vectors Matrix([[4, 1, -15, 8, 2, 35], [11, 5, -30, 36, 6, -11]])
+first minor modulo 11 = 8
+PASS determinant, first four even coefficients, rank and annihilator

@@ -1,0 +1,92 @@
+\section{Finiteness of the acceleration choices}\lab{app:fibre}
+
+\begin{lemma}\lab{lem:accel}
+On an ordinary motion the two accelerations $D^2 k,D^2 S$ are algebraic over $L_1$.
+\end{lemma}
+\begin{proof}
+We hold $L_1$ fixed and look for a direction in which either acceleration could become unbounded. The determinant of the two leading equations suggests using the following coordinates over $\C$, with $i^2=-1$.
+\begin{align*}
+ x&=k^3p_1/2,& y&=q_1,& z&=x+iy,& N&=x^2+y^2,\\
+ U&=Dk=akS+ax/(4k),&&
+ V=DS=a(1+y/2)/k^4-b-aS^2 .
+\end{align*}
+Thus $\Delta=aN/k^3\ne0$, $x-iy=N/z$, and
+$x=(z+N/z)/2$, $y=(z-N/z)/(2i)$. Both coordinate changes are invertible. The new first derivatives $DN,Dz/z$ are related to the two accelerations by an invertible affine change over $L_1$.
+
+If either new derivative is transcendental over $L_1$, take a place where it has a pole and which is trivial on $L_1$. Indeed include that derivative in a transcendence basis over $L_1$ and proceed as in Lemma~\ref{lem:log}. Choose $e$ to be the reciprocal of the larger of the two derivatives. It is small. At the point set
+\[
+ s=eDN,\qquad m=eDz/z,\qquad l=e^2D(Dz/z).
+\]
+Then $s,m$ are integral, at least one a unit. As in the radial calculation, freeze $e$ during formal differentiation and write $\partial=eD$. Its rules on $k,S,z,N,s,m,l$ are
+\begin{equation}\lab{eq:fibred}
+ \partial(k,S,z,N,s,m,l)=(eU,eV,mz,s,F,l,J).
+\end{equation}
+Here $F,J$ are obtained by solving $e^2R,e^3H$ in succession. The respective pivots are $a/(4k^4)$ and $a^2N/(4ik^4)$ by \eqref{eq:pivot}, using the derivative of the solved first equation in the second one. In particular all inversions involve units of $L_1$.
+
+\paragraph{The surviving equations.}
+Let $G=X_3-k^2S D^3R/(6a)$. Form
+\[
+ A=(4k^6N^3/a)e^4 G,\qquad B=\partial A/e .
+\]
+The following rules specify the coefficient calculation, including the first-order error at the last possible direction. Assign weights $1,1,1,2$ to $e,s,m,l$. In a Laurent monomial of $R,H,G$ give a jet of order $j\ge1$ cost $j-1$. The maximum total costs are $2,3,4$ respectively, by the recurrence of Lemma~\ref{lem:rows}. For a row with maximum $h$, replace each jet by $\partial^{j-1}U$ or $\partial^{j-1}V$ and supply $e^{h-\text{total cost}}$. This is just $e^h$ times the initial row. Consequently $F,J,A$ are homogeneous polynomials of weights $2,3,4$. The coefficients are rational in the base variables.
+
+For a direct calculation, denote the replacement of a row $Q$ by $\mathcal T(Q;F,J)$, using the indicated drivers in \eqref{eq:fibred}. Then compute in order
+\begin{align*}
+ F&=-4k^4\mathcal T(R;0,0)/a,\\
+ J&=-4ik^4\mathcal T(H;F,0)/(a^2N),\\
+ A&=4k^6N^3\mathcal T(G;F,J)/a .
+\end{align*}
+All terms through $e^2$ are obtained by dropping every higher power of $e$ after each operation. The table gives the number of Laurent monomials after collection in the coordinates of \eqref{eq:fibred} and the constant parameters.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & $F$ & $J$ & $A$ & $\partial A$ & $\partial^2 A$\\\midrule
+$e^0$&0&1&2&0&0\\
+$e^1$&10&14&25&31&40\\
+$e^2$&48&65&191&252&360\\\bottomrule
+\end{tabular}
+\end{center}
+At order zero the results are
+\[
+ F_0=0,\quad J_0=-2ls/N,\quad A_0=-2N^2l(N^2l+s^2).
+\]
+In particular the coefficient of $l^2$ is the unit $-2N^4$, by homogeneity. All other coefficients as a polynomial in $l$ are integral. The quadratic argument in Lemma~\ref{lem:radbound} gives $l$ integral. Also $\partial_0 A_0=0$, so $B$ is polynomial. As $A$ and its derivatives vanish on the motion with any frozen $e\ne0$, we may use $B,\partial B,\ldots,\partial^5 B$ as zero rows. In this paragraph $\partial_0$ denotes the polynomial vector field at $e=0$.
+
+\paragraph{The two directions.}
+Reduce the equations. We may arrange $[l]=0$. In fact on the second factor of $A_0$, changing $i$ to $-i$ exchanges $z$ with $N/z$ and sends $m,l$ to $s/N-m,F/N-s^2/N^2-l$. This preserves integrality and the condition that $s,m$ are not both small. In the next calculation use $s,m$ for their residues. On $l=0$ the vector field $\partial_0$ keeps $m,s$ constant. The coefficient of $e$ in $\partial A$ from the above recurrence gives, when $ms\ne0$ and $t=mN/s$,
+\begin{align*}
+ \frac{4k^2 B|_{e=l=0}}{a m^2 s^2 N^2}
+ &=z(t^2+2t-5)+64it-8(6Sk^2+7i)\\
+ &\quad+\frac{(s/m)(t^3-6t^2-t+16)+4k^6/a^2}{z}.
+\end{align*}
+Here $\partial_0 t=m$ and $\partial_0 z=mz$. This expression and its first five derivatives must vanish, by the product rule applied before evaluation. With $d_t=m^{-1}\partial_0$, apply $d_t^j(1+d_t)$ for $j=2,3,4$. This removes the affine part and the constant multiple of $1/z$. The remaining columns for $z,(s/m)/z$ are
+\[
+ \begin{pmatrix}
+ 2t^2+14t+8&3t^2-24t+29\\
+ 2t^2+18t+22&-3t^2+30t-53\\
+ 2t^2+22t+40&3t^2-36t+83
+ \end{pmatrix}.
+\]
+The minors using the first row equal $2f(t),2f'(t)$ with
+$f=-6t^4+6t^3+299t^2-248t-531$. This quartic is squarefree, as is seen modulo five from $-(t-1)(t^3+t-1)$. Thus the columns are independent. If $s=0,m\ne0$, the unscaled value of $B$ is $am^4N^4(N/z+z)/(4k^2)$. At a zero its derivative has the last factor replaced by $m(z-N/z)\ne0$. Only $m=l=0,s\ne0$ remains in residue.
+
+\paragraph{The first displacement.}
+Return to the valuation ring. On $e=l=m=0$ the rows $A,B$ vanish for arbitrary $s$, and
+\[
+ A_l=-2N^2s^2,\qquad A_m=0,\qquad B_m=4aN^2s^3/(k^2z).
+\]
+The determinant is a unit. Subtracting the values at $l=m=0$ expresses the difference of these two rows as a matrix times $(l,m)^t$, whose reduction is the displayed Jacobian. Since the subtracted terms are multiples of $e$, both $l,m$ are multiples of $e$. Write $l=e l_1,m=e m_1$. The residues of $l_1,m_1$ are given by
+\begin{align*}
+ L&=3as/(8k^2z),\\
+ M&=45Na/(128k^2z)+23Sa/32+25az/(128k^2)
+       -51ia/(32k^2)+3i\lambda/16-11k^4/(32az).
+\end{align*}
+For example compute $L=-A_e/A_l$ and $M=-(B_e+B_l L)/B_m$ at $e=l=m=0$, using the first two powers of $e$ in $\partial A$. No convergence of a series is needed.
+
+Finally $\partial B$ also vanishes at $e=l=m=0$. The coefficient after division by $e$ is obtained by applying
+$\partial_e+L\partial_l+M\partial_m$ to $\partial B$ there. With the same recurrence it is
+\begin{equation}\lab{eq:fibredefect}
+ B_m(L-s\partial_NM)=\frac{3N^2a^2s^4}{32k^4z^2}\ne0 .
+\end{equation}
+One can see the difference in parentheses directly. Modulo $e^2$ the graph $l=eL,m=eM$ solves $A=B=0$. On it, the true derivative of $m$ is $eL$, while the derivative of the graph value is $es\partial_N M$ modulo $e^2$. The analogous difference for $l$ is zero because $\partial A=eB$, $A_l$ is a unit and $A_m$ vanishes at order zero. Applying the chain rule to $B$ gives \eqref{eq:fibredefect}. This graph argument is an identity in the polynomial calculation before evaluation. It makes no tangency assumption about the valuation. The contradiction excludes a transcendental acceleration and proves the lemma.
+\end{proof}

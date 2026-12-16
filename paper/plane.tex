@@ -1,0 +1,75 @@
+\section{The first two corrections of the planar equations}\lab{app:plane}
+We derive the three planar equations and verify the two exclusions in Section~\ref{sec:cover}. The same differentiation rule supplies both tests. In this appendix $x,s,d,p,f,q,z,r,m,n$ are the five consecutive pairs in that section, before reduction. Define $x_0=x+2aTW$ and $s_0=s+a^2T^2$. In \eqref{eq:poleforms} and the table of Appendix~\ref{app:weights} substitute $k^2=1/T$, $Z=s_0$, $\mu=aTu$ and
+\begin{align*}
+ 2aT(X,\mu DX,\mu^2D^2X,\mu^3D^3X)&=(x_0,d,f,z),\\
+ \mu Y&=p/s_0+u x_0,\\
+ \mu^2DY&=q/s_0-p^2/s_0^2+u d,\\
+ \mu^3D^2Y&=r/s_0-3pq/s_0^2+2p^3/s_0^3+u f .
+\end{align*}
+The last three equalities follow by differentiating $Y=DZ/Z+2X$ before inserting powers of $\mu$. The denominators $s_0$ are units.
+
+\paragraph{Error bounds.}
+For a term with weights $(i,j)$ let $b$ be the number of factors from the $X$ derivative chain, including $X$ itself and counting powers. After scaling by $T^l\mu^h$ the exponents of $u,T$ outside the displayed substitutions are
+\[
+ n_u=h-j+b,\qquad n_T=l-i/2+n_u-b .
+\]
+For $(l,h)=(2,2),(2,3),(1,4)$ on the respective rows, both are nonnegative. Indeed the weights of the $Y$ chain and the derivative orders of the $X$ chain add to at most $h$. The second bound follows from $i+2j\le 2(l+h)$. Also $b\le n_u+2,n_u+1,n_u+2$, respectively, by the maximum $j$ in each row. At a finite position the product rule below preserves polynomiality in all normalized variables. The radial chart in Appendix~\ref{app:rad} will give a second use of this calculation.
+
+\paragraph{Three coefficients.}
+Write each scaled row as $F^{(0)}+uF^{(1)}(T)+u^2 F^{(2)}(T)+\cdots$. The higher terms are regular in $T$ at a finite position. Before the shifts by $2aTW,a^2T^2$, the additional constant terms in the first two rows are $-2aTW f-a^2T^2 q$ and $2aTW r-a^2T^2z$. Hence the shifts give precisely \eqref{eq:planeparts}. For the next coefficients the same substitutions give
+\begin{align*}
+ P^{(1)}(0)&=d(s^2-x^2)+3psx,\\
+ H^{(1)}(0)&=-x(6dp-fs+4qx),\\
+ 6G^{(1)}(0)&=-15d^3+6dfx+3dp^2-6dqs-15fps+87pqx+20rsx+14x^2z,\\
+ P^{(2)}(0)&=x^2s^2,\qquad H^{(2)}(0)=-x^2(6ds+5px),\\
+ 12G^{(2)}(0)&=-17d^2x^2-12d^2s^2+224dpxs-37fx^3+46fxs^2\\
+ &\qquad+221p^2x^2+48p^2s^2+149qx^2s .
+\end{align*}
+For example in the last row it suffices to retain $n_u\le2,n_T=0$ for the displayed first and second coefficients. This rule requires only the entries with $i+2j=10$.
+
+The product rule for $\nabla$ is specified on generators by
+\begin{align*}
+ \nabla x&=d-u\{x_0x+2a^2T^2(s_0-c-W^2)\},&
+ \nabla s&=p+2a^2T^2ux_0,\\
+ \nabla x_j&=x_{j+1}-ux_0x_j,& \nabla s_j&=s_{j+1}\quad(j\ge1),\\
+ \nabla T&=-ux_0T,\qquad \nabla u=x_0u^2,&
+ \nabla W&=auT(s_0-c-W^2).
+\end{align*}
+The term in $u^0$ differentiates each pair to the next. In particular the corresponding components of $\nabla P_*,\nabla^2P_*,\nabla H_*,\nabla G_*$ are
+\[
+ R\cdot J+3V\cdot A,\quad R\cdot M+4V\cdot J+3A\cdot A,\quad
+ M\times R+2J\times V,\quad V\cdot M+3A\cdot J .
+\]
+In \eqref{eq:planarB} the $M$ terms cancel by
+$N V\cdot M=L R\cdot M+C(M\times R)$. Expanding the remaining planar determinants by $(a\times b)(c\times d)=(a\cdot c)(b\cdot d)-(a\cdot d)(b\cdot c)$ gives zero for arbitrary pairs.
+
+\paragraph{The rotating correction.}
+For the rotating values we have $L=H=R\cdot J+V\cdot A=0$, $C=-pN/x$ and $B=p^2N/x^2$. Only three coefficients of $u$ at $T=0$ remain. Applying the preceding product rule yields
+\begin{align*}
+ [u]\nabla G_*&=-p^4(29x^2-63s^2)/(2x^3),\\
+ [u]\nabla H_*&=9p^3(x^2-2s^2)/x^2,\\
+ [u]\nabla P_*&=p^2(6x^2-13s^2)/x .
+\end{align*}
+Multiplication by $N,-C,B$ respectively and addition gives $p^4N^2/(2x^3)$.
+
+\paragraph{The correction at a null velocity.}
+First set $d=ip$, $A=J=M=0$, with $i^2=-1$, leaving $T$ arbitrary. The $u$ coefficients are
+\[
+ [u]\nabla G_*=0,\quad [u]\nabla^2P_*=12ip^3,\quad
+ [u]\nabla H_*=6p^3,\quad [u]G_*=3ip^3 .
+\]
+To verify the absence of $T$ in these four values, the terms of $P^{(1)}(T)-P^{(1)}(0)$ at the indicated velocity are affine in $x,s$. The difference for $H^{(1)}$ is $-4iaTWp^2$ and the one for $G^{(1)}$ is zero. The two extra differentiations of $P^{(1)}$ therefore remove its difference. In $\nabla^2P^{(0)}$ the correction of the velocity square contributes $2ip^3$, independently of $T$. Thus the coefficient of $u$ in $\mathcal B$ is $-12iLp^3-6Cp^3+18iLp^3=0$, since $C=iL$.
+
+For the linearization replace $d$ by $ip+v$ and retain ordinary degree one in $v,f,q,z,r,m,n,u$. Coefficients of deviations may now be evaluated at $T=0$. For the six equations in the order of case 5 this gives
+\begin{align*}
+ 0&=2ip v+xf+sq+up(-ix^2+3xs+is^2),\\
+ 0&=3ipf+3pq+sr+xz+up^2(7x+5is),\\
+ 0&=pf-ipq-xr+sz-6iup^2x,\\
+ 0&=ms-nx-2ipr+2pz+6up^3,\\
+ 0&=ipz+pr+3iup^3,\qquad 0=ipm+pn .
+\end{align*}
+Their determinant in the indicated six columns is $8p^4(x-is)^2$. Substituting the solution from the text gives zero in each equation. To verify the last relation, apply the product rule above to the three polynomials $F^{(0)}+uF^{(1)}(0)+u^2 F^{(2)}(0)$. Keep in \eqref{eq:planarB} the coefficient of $u$ to first order in the seven other deviations and the coefficient of $u^2$ at zero deviation. After substitution their contribution to $\mathcal B/u$ is
+\[
+ ip^2(x-is)^2\bigl(16q+up(27x+26is)\bigr).
+\]
+Here setting $T=0$ commutes with $\nabla$ since $\nabla T$ is a multiple of $T$. The earlier identity for arbitrary $T$ ensures there is no discarded term independent of the deviations. All factors outside the parentheses are units. This proves the last linear relation.

@@ -1,0 +1,59 @@
+\begin{proposition}[The nonzero centres]\lab{prop:unonzero}
+In the unit-speed null case the only remaining residue is $O$.
+\end{proposition}
+\begin{proof}
+Suppose $[g]\ne0$. On I and II use $B$ as the last transverse variable. Indeed, the first two scalar equations and the definition of $B$ have invertible linear part in the three displacements of Appendix~\ref{app:unitvar}. If a displacement strictly dominated both $A$ and $B$, division by a largest displacement and reduction would contradict \eqref{eq:unitminor}. Hence all three are $O(A,B)$, meaning bounded by the larger of the two scales. Those same rows give each successive homogeneous part of the displacements in $A,B$.
+
+We use two further observations. The first, $Q$, comes from differentiating the scalar equation twice. The second, $Z_4$, comes from the coefficient of $Y^3$ in the fourth position step of Lemma~\ref{lem:rows}. In both, we remove the two linear pivots just used. This subtraction makes the quadratic parts depend only on the \emph{first} variations of the displacements. Appendix~\ref{app:unitforce} derives the coefficients used below. Put
+\[
+ \ell=ad,\qquad s=A\ell,\qquad J=i(3\lambda-K_0).
+\]
+
+\smallskip\noindent\emph{Curve II.}
+Here $p$ is a unit. In $Q$ the coefficient of $B^2$ is $-8p^5(p^3+3p^2-9p+4)$. It is a unit since $[p]$ is either transcendental or one. If $s=o(B)$, division by $B^2$ gives a contradiction. Thus $B=O(s)$. Work now in the residue field, omitting brackets on units. Define
+\[
+ q=\left[\frac{B/s+\ell-w}{p}\right],\qquad
+ z=\ell(1-p)/p^2.
+\]
+Both are constants for the induced derivation. In fact $p'=p(1-p)$, $\ell'=(2-p)\ell$, $w'=0$ and the first variation of $B$ gives
+\[
+ B'=2(1-p)B+s\{(p-1)w-\ell\}+o(s).
+\]
+With $[s'/s]=1-p$ these give $q'=z'=0$.
+
+Set $C_p=p^3+p^2-5p$. The sum of the two rescaled quadratic equations is
+\begin{align}
+ 0={}&-(C_p+3)q^2-(C_p-1)qw-(C_p+2)Jq+2Jw-2ab\nonumber\\
+ &+\frac{3\ell}{4p^2}
+ \big\{(11p-3)w-(2p^4-12p^2+15p-13)q\big\}.\lab{eq:unitII}
+\end{align}
+We claim $q=-w$. At $p=1$ the last line becomes $6\ell(w+q)$ and all other terms are constant. Differentiate and use $\ell'=\ell\ne0$. If $p$ moves, replace $\ell/p^2$ by $z/(1-p)$, where $z\ne0$. Now $p$ is transcendental over the field of constants. Multiply by $1-p$ and evaluate the polynomial identity at $p=1$ to get the same conclusion.
+
+Substitution of $q=-w$ gives
+\[
+ 0=-4w^2-2ab+Jw(C_p+4)-\tfrac32 zw(C_p+8).
+\]
+At $p=1$ this says $4w^2-Jw+2ab=0$. For moving $p$, comparing the coefficient of $C_p$ gives $J=3z/2$, hence $4w^2+4Jw+2ab=0$. Both violate transcendence of $w$ over $\C$.
+
+\smallskip\noindent\emph{Curve I.}
+The term in $B^2$ has disappeared. Fortunately the two pure cubic terms are proportional. With
+$\mathcal E=(B^4,sB^2,s^2B,s^3)\val$, the observations read modulo $\mathcal E$
+\begin{align}
+ 0&\equiv-459g^3 B^3+18s\ell g^4(g+1)
+ \big\{-19B+s((16g+19)w-19\ell)\big\},\nonumber\\
+ 0&\equiv-816g^2 B^3+16s\ell g^3
+ \big\{-(32g+41)(B+s\ell)+s(g+1)(26g+41)w\big\}.\lab{eq:unitI}
+\end{align}
+The first equation gives $B^2=O(s)$. Otherwise the cubic alone would dominate. Subtract $16/(9g)$ times the first from the second. The remainder outside $\mathcal E$ is
+\[
+ 48s\ell g^3(2g-1)\{B+s\ell-s(g+1)w\}.
+\]
+Since $B^4=O(sB^2)$ and $2g-1$ is a unit, this gives
+$B=s((g+1)w-\ell)+O(s^2)$, first absorbing the $O(B^2)$ term. Returning to the first equation and dividing by $s^2$ gives $g+1=O(s)$, since the coefficient of $g+1$ is now $-54\ell g^5w$, a unit.
+
+It remains to check the stationary centre $[g]=-1$, where $B=-s\ell+O(s^2)$. Write $e=[(g+1)/A]$. By $g'=(1+\chi+4sw-B+g)g$ and $\chi=A\ell^2/g$ we obtain $e'=-4\ell w$ in the residue field. At this centre $\ell'=2\ell$, so $e+2\ell w$ is constant. One more coefficient of the first observation, computed in Appendix~\ref{app:unitforce}, gives
+\[
+ e+72\ell^2+c_1\ell+c_0=0,\qquad c_0,c_1\in\C(w).
+\]
+This is a nonzero quadratic over the field of constants, since $e$ may be replaced by a constant minus $2\ell w$. It cannot hold for $\ell'\ne0$ in characteristic zero.
+\end{proof}

@@ -1,0 +1,12 @@
+order 2 terms before and after substitution 107 54
+order 3 terms before and after substitution 476 341
+order 4 terms before and after substitution 1365 1306
+pivots (1 + 0*I) (1 + 0*I) (1 + 0*I) (1 + 0*I) (-1 + 0*I)
+PASS three unit pivots and residual scalar. Seven speeds and observation: 246 56 274 2 3 4 5 1558
+PASS exact clock and scalar by both orders of rescaling and elimination
+PASS direct change of clock, two integrality pivots and scalar observation 1558
+logarithmic jet calculation
+retained physical monomials 1888
+PASS divisibility by g^3 chi^4 in the strip g 5 terms after division 500
+PASS divisibility by g^3 chi^4 in the strip chi 6 terms after division 673
+PASS fourth observation modulo (g^3 chi^3), all 834 coefficients

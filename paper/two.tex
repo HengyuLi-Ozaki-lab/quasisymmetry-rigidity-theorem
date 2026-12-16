@@ -1,0 +1,93 @@
+\subsection{Dimension two}\lab{case:1}
+
+In dimension two the curvature pole leaves one free variable, $w=[W]$. Each case will supply one scalar observation, a known linear combination of several unknown functions. Differentiating the observation recovers the functions as rational functions of $w$. Their differential equations restrict their poles and finally their coefficients. We begin with torsion of the same order as curvature.
+
+\paragraph{The leading data needed.}
+At the place of Local input~\ref{red:selection}, suppose $[\tau/k]\ne0$. The leading data used in this case are
+\begin{equation}\lab{eq:equalhead}
+ [(\tau/k)^2]=-1,\qquad [X]=[D\tau/\tau]=2w/3 .
+\end{equation}
+\scope{The ensuing calculation assumes \eqref{eq:equalhead}. It does not classify the possible leading ratios at the selected place. The formal exclusion for dimension two applies before this choice of leading data.}
+By \eqref{eq:firstfield}, $[DW]=-c-w^2$. Since $w$ is transcendental and $k$ has a pole, $W,k$ are algebraically independent. Indeed a valuation trivial on $\C(W)$ is trivial on every algebraic extension of that field. In dimension two $\field$ is therefore finite over $\C(W,k)$. Lemma~\ref{lem:log} with scale one applies by \eqref{eq:equalhead}. Denote the residue derivation by a prime. On rational functions it is
+\[
+ f'=-(c+w^2)\frac{df}{dw}.
+\]
+
+Normalize the four deviations
+\[
+ X-2W/3,\qquad D\tau/\tau-2W/3,\qquad (\tau/k)^2+1,\qquad 1/\tau
+\]
+by a member of least valuation $\rho$. Write $(A,B,C,L)$ for their residues after division, and $\nu=[D\rho/\rho]$. They are not all zero. Set $\mathscr D f=f'+\nu f$. For each deviation $q$ the product rule gives $[Dq/\rho]=\mathscr D[q/\rho]$. In particular $\mathscr D C=2(A-B)$ and $\mathscr D L=-2wL/3$.
+
+Appendix~\ref{app:two} derives the remaining equations from the same position coefficients as in Section~\ref{sec:rows}. Put $Y=(A,B,C)^t$. The equations have the form
+\begin{equation}\lab{eq:threeobs}
+ \begin{gathered}
+ 45\,\mathscr D Y=M Y+45 L\, (U,V,0)^t,\qquad bY=-P L,\\
+ M=\begin{pmatrix}
+ -53w&278w&19c-78w^2\\
+ 58w&-103w&-14c+18w^2\\
+ 90&-90&0
+ \end{pmatrix},\qquad b=(13w,-40w,21w^2-2c).
+ \end{gathered}
+\end{equation}
+Here the row $b$ is local to this argument, and $U,V,P$ are polynomials over $\C$ of degree at most two. Only one combination of their coefficients will matter,
+\begin{equation}\lab{eq:physicalforce}
+ 4V-U=6a+\frac{\lambda}{9}(4w^2-3c).
+\end{equation}
+
+\begin{lemma}[A rational function test]\lab{lem:rank}
+Let $U,V,P\in\C[w]$ have degrees at most two. Suppose \eqref{eq:threeobs} and $\mathscr D L=-2wL/3$ hold for a nonzero column $(Y,L)$, with $w$ transcendental, $w'=-c-w^2$ and $c\ne0$. Then $L\ne0$. There exist complex constants $\alpha,\gamma$ such that
+\begin{equation}\lab{eq:affinetest}
+ 4V-U=\alpha(4w^2-3c)+\gamma w.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first explain the choice of variables. In the scalar observation the first two entries are multiplied by $w$ and the third by a quadratic. Giving the third entry one extra factor of $w$ puts all three on the same scale at infinity. Put
+\[
+ t=c/w^2,\qquad \partial f=f'/w,\qquad Z=(A,B,wC)^t,\qquad
+ \mathcal L f=\partial f+(\nu/w+2/3)f .
+\]
+Then $\mathcal L L=0$, and \eqref{eq:threeobs} becomes
+\begin{equation}\lab{eq:weightedobs}
+ \begin{aligned}
+ 45\mathcal L Z&=N Z+45L F,& b_*Z&=-PL/w,\\
+ N&=\begin{pmatrix}
+ -23&278&19t-78\\58&-73&18-14t\\90&-90&-15-45t
+ \end{pmatrix},&
+ b_*&=(13,-40,21-2t),
+ \end{aligned}
+\end{equation}
+where $F=(U,V,0)^t/w$. The term $-45(1+t)$ added in the last diagonal entry comes from differentiating $wC$.
+
+\emph{Recovering three quantities from one observation.}
+Starting with $b_0=b_*$ and $g_0=-P/w$, form two more equations $b_j Z=g_j L$ by
+\[
+ b_{j+1}=45\partial b_j+b_jN,\qquad
+ g_{j+1}=45\partial g_j-45 b_j F .
+\]
+This is just the product rule, since $\mathcal L(b_jZ)=(\partial b_j)Z+b_j\mathcal L Z$. Let $Q$ have rows $b_0,b_1,b_2$. They are polynomials in $t$ as $\partial t=2t(1+t)$. At $t=-1,0$ each differentiation of a polynomial in $t$ contributes zero. Thus the rows there are simply $b_*,b_*N,b_*N^2$. Here are both rank checks, with entries reduced modulo seven,
+\begin{equation}\lab{eq:smallranks}
+ Q(-1)\equiv\begin{pmatrix}6&2&2\\4&5&4\\5&2&4\end{pmatrix},
+ \qquad Q(0)\equiv\begin{pmatrix}6&2&0\\6&3&2\\6&2&4\end{pmatrix}.
+\end{equation}
+Their determinants reduce to $4$ and $3$. In particular $Q$ is invertible over $\C(w)$, and even at both indicated values. If $L=0$ then $Z=0$, a contradiction. Solving for $Z/L$ gives rational functions $(x,y,wz)$ of $w$.
+
+\emph{Where could a pole occur?}
+In the unweighted variables $v=(x,y,z)^t=Y/L$ the common rate $\nu$ drops out,
+\begin{equation}\lab{eq:unweighted}
+ -45(c+w^2)\frac{dv}{dw}=(M+30w\,\mathrm{Id})v+45(U,V,0)^t .
+\end{equation}
+At a finite pole away from $w^2=-c$, a component of maximal pole order would gain one order on the left, while the right could not. At $w^2=-c$ the point is nonzero. All $g_j$ are regular there and $Q(-1)$ is invertible, so there is no pole there either. Thus $x,y,z$ are polynomials.
+
+At infinity $\partial=-(w+c/w)d/dw$ preserves the bound $O(w)$ on rational functions. The $b_j$ are bounded and $g_0,F$ are $O(w)$, so all $g_j$ are $O(w)$. Invertibility of $Q(0)$ gives $x,y,wz=O(w)$. Consequently $z=z_0$ is constant and $x=x_0+x_1w$. The last row of \eqref{eq:unweighted} gives $y=x+wz_0/3$. Four times the second row minus the first now yields
+\[
+ 4V-U=(x_1-z_0/9)(4w^2-3c)+7x_0w ,
+\]
+as claimed.
+\end{proof}
+
+Figure~\ref{fig:poles} separates the points used for the pole test from the two points that reveal the contradiction. At the two roots of $4w^2=3c$ the values in \eqref{eq:affinetest} sum to zero. The two values in \eqref{eq:physicalforce} sum to $12a\ne0$. We are evaluating polynomial identities, so the two points need not occur on a real magnetic axis. This rules out \eqref{eq:equalhead}.
+
+\input{polefigure}
+
+\paragraph{Smaller torsion.}

@@ -1,0 +1,9 @@
+Linear87.lean 93473bb4380f117aafdab2a24aae7730ff7b691d51a024dce1ea1d8798214102
+PASS exact change of basis, both signs, det T a*w*ν**5
+determinant 384
+PASS ['P0', 'P1', 'P2', 'P3', 'P4', 'H0', 'H1', 'H2', 'H3', 'G0', 'G1', 'G2', 'G3'] rational rank 13
+remaining variables ['d', 'q', 'C', 'E']
+Schur complement Matrix([[11, -5, 2, 7], [-8, 1, 1/2, 4], [-9/2, 15/2, -7/2, -16], [50, -51/2, 37/4, 67/2]]) determinant -3/4
+4R inverse Matrix([[-79/8, 55/8, 21/4, 15/4], [-99/8, 71/8, 27/4, 19/4], [1745/12, -1199/12, -457/6, -329/6], [-209/6, 289/12, 55/3, 79/6]])
+PASS nine pivots and four-dimensional reduction
+PASS reduced Lean input matches the computed four rows

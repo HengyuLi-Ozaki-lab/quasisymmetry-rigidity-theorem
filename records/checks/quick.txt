@@ -1,0 +1,8 @@
+tables  PASS rows0.csv
+read_tables  PASS label 1 digits 2572 28323472ac7743bf56b9db6e890f4d1b35e7fdc1ab1d2261a9ef345e26b792ce
+read_radial  PASS exact elimination of nine variables. Remaining determinant -3/4
+simplex  PASS both term-tree identities in Z[H,Y,J]
+pencil  PASS label 1 no common zero in characteristic zero
+slow_rank  PASS size 23, determinant mod 43 = 12
+null_rank  PASS elimination to g,p, factored cubic multiples, dimension 4
+emit  sha256 SlowLabel1.lean 53dc77c2d4e527fba58d007ffb0a2d9cb13cb5090786624af55415cd62d0b9d2

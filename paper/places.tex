@@ -1,0 +1,20 @@
+\begin{lemma}[A scale that controls every logarithmic derivative]\lab{lem:log}
+Let $K$ be a differential field of characteristic zero, finite over $E(t)$ with $t$ transcendental over a subfield $E$. Choose any place over $t=0$ that is trivial on $E$. For its valuation ring $\val$, suppose
+\[
+ \mu\,DE\subset\val,\qquad \mu\,Dt/t\in\val .
+\]
+Then $\mu\,Dz/z\in\val$ for every $z\in K^\times$. In particular $\mu D$ preserves both $\val$ and its maximal ideal. It induces a derivation on the residue field, and $\mu^jD^jz/z\in\val$ for $j\ge1$.
+\end{lemma}
+\begin{proof}
+Here one can use a discrete valuation. Indeed the integral closure of $E[t]$ in $K$ is finite. To see this, clear denominators in a field basis to make it integral. The trace pairing is nondegenerate by separability. Pairing with the integral basis elements puts every integral element in the $E[t]$-span of the trace-dual basis, since $E[t]$ is integrally closed. Localizing the integral closure at a prime over $t$ gives a discrete valuation ring, being a one-dimensional normal Noetherian local domain. Its residue field is finite over $E$. This also constructs the required places.
+
+Write $\pi$ for a uniformizer and $\partial=\mu D$. There is a least integer $m\ge0$ such that $\delta=\pi^m\partial$ preserves the ring and its maximal ideal. Indeed the ring is a localization of a finitely generated $E[t]$-algebra. Clear the finitely many poles of the derivatives of the generators and of $\partial\pi/\pi$, then use the quotient rule for unit denominators.
+
+If $m>0$, the derivation induced by $\delta$ on the residue field kills $E$. It vanishes since this field is separable algebraic over $E$. Hence $\delta\val\subset\pi\val$. Writing $t=u\pi^h$ with $u$ a unit, we have
+\[
+ h\,\delta\pi/\pi=\delta t/t-\delta u/u\in\pi\val .
+\]
+Characteristic zero in the residue field gives $\delta\pi\in\pi^2\val$. Thus $\delta/\pi$ still preserves the ring and its maximal ideal, contradicting minimality. We have proved $m=0$. Express any nonzero element as a unit times an integral power of $\pi$ to get the logarithmic bound. Multiplying consecutive logarithmic bounds proves the last assertion, with a vanishing derivative handled directly.
+\end{proof}
+
+

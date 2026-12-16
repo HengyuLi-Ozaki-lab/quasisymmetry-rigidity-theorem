@@ -1,0 +1,115 @@
+\section{Necessary conditions on a noncircular axis}\lab{sec:jets}
+\route{IV}{Assume from this point that the axis is noncircular. Only the common construction of steps I and II is used in deriving the transverse constraints.}
+We now return to the normalization of Lemma~\ref{lem:mark}. The argument will use finite Taylor coefficients of \emph{actual} smooth functions. Convergence of a transverse series never enters. We give the recurrence since a large expanded polynomial can obscure which coefficients are free to change from one section to another.
+
+\subsection{A triangular construction}\lab{sec:rows}
+For a polynomial or smooth germ let $[\,\cdot\,]_j$ denote its homogeneous part of degree $j$ in $X,Y$, including factorial divisors. Define
+\[
+ H_0=-MP'(\Psi)-IC'(\Psi),\qquad K_0=-\lambda-2C'(0).
+\]
+The symbol $P$ here is the pressure profile. The four identities for the position map $F$ are
+\begin{align}
+ \beta_i&=\frac{(I F_s+\mathcal J F)\cdot F_i}{M}
+ \quad (i=s,X,Y),\qquad \beta_s=C(\Psi),\lab{eq:pull}\\
+ \det(F_s,F_X,F_Y)&=M,\qquad
+ \partial_X\beta_Y-\partial_Y\beta_X=H_0 .\lab{eq:rows}
+\end{align}
+The curl identity evaluates $\iota_JdV$ on the transverse columns using \eqref{eq:J}. For a phase shift $F(s,z)\mapsto F(s+f(z),z)$ starting at degree two, the label covector gains $C\,df$ and $I$ loses $\mathcal J f$. With $C(0)=1$, Euler's identity permits one to set the degree $j$ part of $X\beta_X+Y\beta_Y$ to any prescribed polynomial successively. At $j=2,3,4$ use respectively
+\[
+ 0,\qquad K_0X^2Y/2,\qquad Y\int_0^X [H_0]_2(\xi,Y)\dd\xi .
+\]
+The phase is chosen once on the disc. It acts on all sections simultaneously.
+
+Write $I_j=[I]_j,M_j=[M]_j$ and
+\[
+ P_0 X^2+P_1 XY+P_2Y^2=I_2-M_2-C'(0)\Psi,\qquad f_i=I_i-M_i\quad(i=3,4).
+\]
+The remaining constant data through this order are the coefficients of $M_2,M_3,f_3,f_4$, together with $a,b,\lambda,K_0,C''(0)/2$ and $P''(0)+C'(0)^2+C''(0)$. The ratio $I/M$ through degree four uses only the difference at that degree. One must form the ratio before deleting the common fourth coefficient.
+
+\begin{lemma}[Six necessary equations]\lab{lem:rows}
+For the same constants at all arclengths one obtains six vanishing differential expressions by the following recurrence. At degree $j=2,3,4$, use the radial contraction, longitudinal covector and volume in degrees $j,j,j-1$, then cancel the coefficient of $X^{j-2}Y$ in the degree $j-1$ curl discrepancy. Read the other coefficients of this discrepancy in the order
+\[
+ (X),\qquad(Y^2,X^2),\qquad(XY^2,Y^3,X^3).
+\]
+\end{lemma}
+\begin{proof}
+Write the unknown position term as $t_j\mathbf t+u_j\mathbf n+v_j\mathbf b$. The radial change is $jt_j$ and the change of $\beta_s$ is $2Dt_j+\mathcal Jt_j-2ku_j$, by differentiating the Frenet frame. The degree $j-1$ volume change is
+$k(\partial_Xu_j-S\partial_Yu_j)+\partial_Yv_j/k$.
+Thus the first two equations determine $t_j,u_j$, and the third determines $v_j$ up to $c_j X^j$. To compute the curl use the antisymmetrized derivative of \eqref{eq:pull}. The as yet unknown degree $j+1$ affects the degree $j$ label covector only by the exact form $d_z t_{j+1}$ and drops out. For $c_j X^j\mathbf b$ the term $\mathcal J(c_j X^j)$ dotted with $F_Y$ contributes $-akj c_j X^{j-1}Y$ to $\beta_Y$. In $\partial_Y\beta_X$ the terms with $\partial_X(c_j X^j)$ have no $Y$ left after differentiation, and the other terms give no $X^{j-2}Y$. The pivot is $-akj(j-1)$, nonzero. This proves uniqueness at each stage. A true solution has zero remaining discrepancies, as asserted.
+\end{proof}
+
+Call the six expressions $R,Y_3,X_3,F_1,F_2,F_3$ in order. Replace $Y_3$ by $H=Y_3-k^2 D^2R/6$ and use \eqref{eq:riccati} to eliminate torsion \emph{before} differentiating. Substitution of \eqref{eq:pull} gives the following convenient leading rows. Put
+\[
+ g_1=Dk/k-aS,\quad g_2=\tau+a/k^2-\lambda/2,\qquad
+ p_1=8g_1/(ak),\quad q_1=-4k^2g_2/a .
+\]
+The coefficient of $(D^3k,D^3S)$ in $R$ is $(p_1,q_1)$. The subtraction removes the fifth derivatives in $H$, whose fourth-derivative row is
+\begin{equation}\lab{eq:pivot}
+ -\frac{aSk^2}6(p_1,q_1)+(-a q_1/k^3,ak^3p_1/4).
+\end{equation}
+These affine coefficients can be calculated without expanding the lower terms. In the recurrence differentiate a triple $(t,u,v)$ by replacing it with $(Dt-ku,Du+kt-\tau v,Dv+\tau u)$ and differentiate each solved coefficient by the product rule, retaining the derivative of its pivot. Extract the two linear coefficients after the subtraction. The determinant with the row of $DR$ is
+\[
+ \Delta=\frac{ak^3p_1^2}4+\frac{a q_1^2}{k^3}
+       =\frac{16 k}{a}(g_1^2+g_2^2).
+\]
+A real point where $\Delta\ne0$ will be called ordinary. The square test here uses real values.
+
+\subsection{The exceptional oscillator}\lab{sec:pinney}
+If $g_1=g_2=0$ identically, then $W=Dk/k$ and $\tau=\lambda/2-a/k^2$. Substituting into \eqref{eq:riccati} gives
+\begin{equation}\lab{eq:pinney}
+ D^2k+abk=a^2/k^3 .
+\end{equation}
+Constant $k,S$ force constant torsion. The vector $\tau\mathbf t+k\mathbf b$ is then constant, and its dot product with the integral of $\mathbf t$ yields zero torsion. The centre $\gamma+\mathbf n/k$ is constant, giving a circle. The Pinney equation \eqref{eq:pinney} \cite{Pinney} also permits nonconstant positive periodic solutions. This is why a further order is needed.
+
+We give the scale change explicitly. Put $f=\sqrt{ab}$ and use the embedding $f F(s/f,X,Y/f^2)$ in the new variables. Its Jacobian is unchanged. The new curvature is $k/f$ and the flux becomes $f\Psi(X,Y/f^2)$. The two coefficients are therefore $a/f^3,bf$. A spatial reflection together with $Y\mapsto-Y$ keeps the orientation of the parametrization. Reversing the flux sign then negates both coefficients as required by the cross product. We can thus arrange $a=-c,b=-1/c$ with $c>0$. Set $u_0=k^2$, $v_0=Du_0/2$, $t_0=\lambda/2$. Multiplication by $2Dk$ and integration give
+\begin{equation}\lab{eq:conic}
+ v_0^2=M_*u_0-u_0^2-c^2,\qquad Dv_0=M_*-2u_0,\qquad
+ \tau=t_0+c/u_0 .
+\end{equation}
+The equation $D^2u_0=2M_*-4u_0$ makes the geometry particularly simple. For a nonconstant solution,
+\begin{equation}\lab{eq:opposites}
+ u_0=M_*/2+\rho\cos(2s+\phi),\qquad
+ v_0=-\rho\sin(2s+\phi),\qquad \rho^2=M_*^2/4-c^2>0 .
+\end{equation}
+Thus $M_*>2c$. Each interior value of $u_0$ occurs with two opposite nonzero velocities. Adding and subtracting any equation $A(u_0)+v_0B(u_0)=0$ at these marks forces both Laurent polynomials to vanish on an interval. The Gram matrix of the columns of $E$ now has entries $(M_*-u_0)/c^2,-v_0/c,u_0$.
+
+\begin{proposition}[Fifth transverse order]\lab{red:pinney}
+For a nonconstant solution of \eqref{eq:conic} the position recurrence through degree five has incompatible curl coefficients.
+\end{proposition}
+\begin{proof}
+The advantage of \eqref{eq:conic} is that a single identity along the motion gives two Laurent polynomial identities, one for each power $1,v_0$. Through second and third order the equations in Appendix~\ref{app:pinney} give
+\begin{align*}
+ P_1&=0,\qquad P_2=c^2(P_0-2),\\
+ K_0&=M_*P_0/c+M_*t_0/c^2+2t_0^2/c+6t_0,\qquad
+ P_0=1/2-t_0/c-M_*t_0^2/(2c^2).
+\end{align*}
+At order four two separated coefficients are multiples of the same expression
+\begin{align}
+ F_*={}&(M_*^2-4c^2)\bigl(-3M_*t_0^4-4ct_0^3-(M_*+4c^2)t_0^2+c^2\bigr)
+           \nonumber\\
+ &{}+c^4(3M_*+16ct_0).\lab{eq:pinF}
+\end{align}
+Their multipliers are $2t_0^2/(3M_*c^3)$ and $(M_*t_0^2-5c^2)/(6M_*c^5)$. They cannot vanish simultaneously, so $F_*=0$ even if $t_0=0$. A further combination removes the remaining profile data at this order. The same data also enter at degree five. Two contractions of the new rows with the previous ones remove them again.
+
+Thus there are four necessary scalar equations in $M_*,c,t_0$. To exclude their common zeros put
+\[
+ h=1-4c^2/M_*^2,\qquad x=c^2/M_*,\qquad y=M_*t_0/c .
+\]
+Here $0<h<1$ and $x>0$. Appendix~\ref{app:pinney} gives the contractions and eliminates $y$ and then $x$ by resultants. Two necessary univariate equations remain. The first preserves degree 158 modulo 23. In the quotient by its reduction the Euclidean calculation for the second ends in a unit. The two equations are therefore relatively prime modulo 23. Lemma~\ref{lem:lift} gives the contradiction in characteristic zero.
+\end{proof}
+
+\subsection{The ordinary differential field}\lab{sec:field}
+By Proposition~\ref{red:pinney}, a noncircle has an ordinary arc and only finitely many nonordinary marks per period by analyticity. In an ordinary chart solve $R=0$ for one third derivative and $(DR,H)=0$ for both fourth derivatives. The two possible charts agree because the differentiated equation keeps the motion on the same graph. This produces a rational autonomous vector field on seven coordinates, the jets of $k,S$ through order two and one third derivative. An isolated zero of $\Delta$ is crossed by the original analytic motion. No quotient is evaluated there without removing its singularity.
+
+\begin{proposition}[Finite generation]\lab{prop:seven}
+On a nonconstant ordinary motion, let $L_j=\C(D^i k,D^i S:0\le i\le j)$, and let $\field=\C\langle k,S\rangle_D$ be the differential field they generate. Then $\field=L_3$ and $1\le \mathfrak d:=\trdeg_\C\field\le7$.
+\end{proposition}
+\begin{proof}
+Analytic functions on the real arclength line form an integral domain by unique continuation. Take its fraction field after complexification as complex-valued analytic functions. The chosen nonzero pivot is invertible in this field. The chart identities, cleared of denominators, extend from the arc to all arclengths. Thus $D L_3\subset L_3$ and one of its eight generators is redundant by $R=0$. A nonconstant analytic function has infinite image and cannot be algebraic over $\C$.
+\end{proof}
+
+\paragraph{The period of the measured motion.}\lab{sec:period}
+The closed curve supplies a period of all the coefficients. The periods of $(k,S)$ form a closed proper subgroup of $\R$ and hence have a least positive generator. A period of $(k,\tau)$ is also a period of $W$. Indeed the translated and original Riccati solutions have a difference of opposite weak signs at a maximum and at its inverse translate, so meet and agree by uniqueness. The converse follows from \eqref{eq:riccati}. Two equal ordinary seven-coordinate states differ by a period by local uniqueness followed by analyticity. This period need not equal the length required for the spatial frame and position to return.
+
+\paragraph{Retaining the physical data.}\lab{sec:measured}
+Call a motion measured if it comes from a single input by the construction of Lemmas~\ref{lem:mark} and~\ref{lem:rows}, including the additional coefficients when degree five is needed. A counterexample therefore supplies a measured nonconstant motion. Conversely a measured motion with noncircular underlying curve contradicts existence of a Killing output by Corollary~\ref{cor:necessary}. This equivalence uses the retained physical input. A periodic orbit of the rational system alone would leave unresolved all the other rows, spatial closure and embedding, convergence or smooth realization, and the wall equations.

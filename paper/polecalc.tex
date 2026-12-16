@@ -1,0 +1,95 @@
+\section{A common calculation for three pole tests}\lab{app:polar}
+Here are the combinations and coefficient tests used in Section~\ref{sec:select}. They are included to make the choice of cancellations reproducible starting from the position map. We give the identities on free jets. The substitution of a physical motion is made only after differentiation.
+
+\subsection{Choice of rows}\lab{app:rows}
+Put $c=ab$, $W=aS$, $X=Dk/k$, $L=c+W^2$, $Z=L+DW$. The first goal is to clear the two upper curvature derivatives of $X_3$ by subtracting derivatives of lower equations. The two coefficients are determined by their linear terms. With the notation of Lemma~\ref{lem:rows} put
+\begin{align*}
+ H_* &= Y_3-k^2(D^2R-WDR)/6,\\
+ V&=X_3-(S/a)DY_3-
+ \left(\frac{4W^2 k^4-2a^2+3ck^4-ak^2\lambda}{2a^2k^2}
+       +\frac{k^2(7DW-2WX)}{6a^2}\right) D^2R .
+\end{align*}
+The terms still depend on $D^4k,D^4 S$. For the second goal, suppress the largest powers of $k$ at a given derivative order. The following two multiples of $DR,R$ give one choice. Write $U=DW$ only in this calculation.
+\begin{align*}
+ b_1={}&2 k^2(XU+DU)+a\lambda X\\
+       &+\frac{k^2}{6}\bigl(W(39c+36W^2+56U)+2X(6c+7W^2)\bigr),\\
+ b_2={}& k^2(2U DX+2XDU+D^2U)\\
+       &+\frac{k^2}{12}\bigl(75c^2+108cW^2+110cU+33W^4+206W^2U+69U^2\\
+       &\hspace{45mm}{}+6W(16XL+24XU+13DU)+24L DX\bigr).
+\end{align*}
+Use the three rows
+\begin{align}
+ \mathcal P&=2a^3 R,\nonumber\\
+ \mathcal H&=-4a^3H_*+\left(\frac{a\lambda+2P_2}{2}
+                -\frac{k^2(11L+6U)}{3}\right)\mathcal P,\lab{eq:poleforms}\\
+ \mathcal G&=4a^5 V+8a^3 XW H_*-2b_1 D\mathcal P-2b_2\mathcal P\nonumber\\
+ &\quad-\tfrac12(-7a\lambda W+aP_1-2P_2W)D\mathcal P
+   +X(aP_1-2P_2W+a\lambda W)\mathcal P\nonumber\\
+ &\quad-(c-2W^2-4Z)\mathcal H.\nonumber
+\end{align}
+For example $-2b_1D\mathcal P$ cancels the corresponding $DR$ term with factor $4a^3$. The multiples in the last two lines remove a term at derivative weight five and several at weight four. Every change is triangular on vanishing equations, with nonzero diagonal. No inverse of a derivative or of $Z$ has been used.
+
+\subsection{How to check the coefficients}\lab{app:weights}
+Use Laurent polynomials in $k,a$ with polynomial dependence on the other symbols. Form the position polynomials only through degree three, taking $M_3=0$ and $I_3=f_3$. This is legitimate since the common coefficient disappears in $I/M$ and the volume is needed only through degree two. The recurrence can be evaluated using the following rules.
+\begin{enumerate}
+\item Multiply transverse polynomials by convolution and discard degrees above three. For the covector form $B=(I F_s+\mathcal JF)/M$, using the sum of the first four powers of $1-M$ for $1/M$. Extract the radial, longitudinal and volume errors successively. A correction of an error $E$ is $-E/j$ in the tangent direction, $E/(2k)$ in the normal direction or $-k\int_0^Y E(X,v)\dd v$ in the binormal direction, respectively.
+\item Compute the curl as $B_X\cdot F_Y-B_Y\cdot F_X$. Add the pivot coefficient of the curl error divided by $akj(j-1)$ times $X^j\mathbf b$ and recompute the curl. Here $X$ is the disc coordinate for these two steps only.
+\item For axial differentiation of Laurent monomials apply the ordinary product rule, sending $D^nk,D^n S$ to the next symbols and every profile parameter to zero. Collect like monomials after forming \eqref{eq:poleforms}.
+\end{enumerate}
+Counting each $D^n k$ as one power of $k$, write $i$ for the net $k$ exponent. Write $j$ for the derivative weight, counting $D^n k$ by $n$ and $D^n S$ by $\max(n-1,0)$. For the curvature pole $Z$ is a unit. In this chart re-express the rows by
+\[
+ Dk=kX,\quad DW=Z-L,\quad DZ=Z(Y-2X),\quad
+ Y=D(k^2 Z)/(k^2 Z).
+\]
+Repeated differentiation now gives a polynomial in $X,Y$ and their derivatives with Laurent coefficients. Each $D^n X,D^n Y$ has weight $n+1$. These replacements can only lower the given bounds on $j$. The resulting table lists the greatest $j$ for each exponent $i$. An empty entry means there are no terms with that exponent.
+\begin{center}\small
+\begin{tabular}{@{}c*{11}{r}@{}}
+\toprule
+$i$&6&4&2&0&$-2$&$-4$&$-6$&$-8$&$-10$&$-12$&$-14$\\\midrule
+$\mathcal P$&&2&2&4&2&2&0&0&&&\\
+$\mathcal H$&1&2&4&3&4&2&2&0&0&&\\
+$\mathcal G$&2&2&4&4&6&4&4&2&2&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+The term counts before the replacements are $107,316,1154$ and after them $74,223,782$. Only the displayed coefficients below and in the text need be retained. The table checks the discarded ones.
+
+\paragraph{The fastest derivatives.}
+Write $K_i=D^ik/k$. At derivative weights $4,5,6$ respectively, the parts of $\mathcal P/(16a^2)$, $D\mathcal P/(16a^2)$ and $3k^2\mathcal G/(32a^4)$ are
+\begin{align}
+ & X K_3+K_2^2-7X^2K_2+5X^4,\nonumber\\
+ & X K_4+3K_2K_3-9X^2K_3-16X K_2^2+41X^3K_2-20X^5,\lab{eq:top9}\\
+ & 3K_2K_4+3K_3^2+11X^2K_4-24X K_2K_3-24K_2^3\nonumber\\
+ &\hspace{30mm}{}-75X^3K_3+40X^2K_2^2+292X^4K_2-250X^6 .\nonumber
+\end{align}
+The subscript on $K_i$ here denotes an arclength derivative and is local to this display and the following weight test. Before replacing the jets, give $D^nk,D^n S$ the additional weights $\max(n-1,0),\max(n-2,0)$ respectively. Their sums on any monomial in these three rows are bounded by $2,3,4$ respectively. These bounds can be checked before any division by $Z$.
+
+\paragraph{The largest powers of curvature.}
+Use $[A]_i$ for the coefficient of $k^i$ after the replacements and $[A]_{i,j}$ for its part of weight $j$. Put $d=DX,f=D^2X,g=D^3 X,e=DY,h=D^2Y$. Then
+\begin{align}
+ [\mathcal P]_4/Z^2&=c+3Z-2W^2+2W(X+5Y)+4(e-2XY+2Y^2),\nonumber\\
+ [\mathcal H]_6/Z^3&=-c+5Z-5W^2+13WY,\lab{eq:largest}\\
+ [\mathcal G]_6/Z^4&=(-10c+8Z-17W^2)/2-W(22X-37Y)\nonumber\\
+ &\qquad +4(4X^2-6XY+8Y^2-d).\nonumber
+\end{align}
+Four further entries are useful for comparing derivative and curvature growth.
+\begin{align}
+ [\mathcal P]_{0,4}/(16a^2)&=d^2-2X^2d+Xf,\nonumber\\
+ [\mathcal H]_{4,2}/(2a^2 Z)&=8X^2+2XY-Y^2+4d-e,\lab{eq:mixed}\\
+ [\mathcal H]_{2,4}/(8a^2 Z)&=-2X^2(Y^2+e)-X(Y^3+2Yd+3Ye+h)\nonumber\\
+     &\qquad +(2X+Y)f-Y^2d+2d^2-de+g,\nonumber\\
+ 3[\mathcal G]_{2,4}/(8a^2 Z^2)&=30X^3Y-128X^2Y^2+12X^2d-85X^2 e\nonumber\\
+ &\quad+59XY^3+62XYd+87XYe+48Xf+14Xh\nonumber\\
+ &\quad+6Y^4-33Y^2d+15Y^2e-21Yf+3Yh+12d^2-18de+3e^2 .\nonumber
+\end{align}
+
+\paragraph{One order below a null leading pair.}
+For a check at comparable speeds set $J=k^2Z$, $p=DJ$, $q=D^2J$, $r=D^3J$. In this paragraph the weight is $i+2j$ before the replacement by $Y$. The terms of weights $8,6$ of $\mathcal P$ and weights $10,8$ of $\mathcal H$ are respectively
+\begin{align}
+ P_8 &=4(p^2-2pJX+qJ)+16a^2(d^2-2dX^2+fX),\nonumber\\
+ P_6 &=4k^2 a^2d+W(10pJ+2J^2X+72a^2dX-16a^2 f+8a^2X^3),\lab{eq:nullparts}\\
+ H_{10}&=8a^2(-2pdX+pf-qd-2qX^2-rX+2Jd^2+2JfX+Jg),\nonumber\\
+ H_8 &=k^2a^2(4pX-2q+8Jd+16JX^2)\nonumber\\
+     &\qquad+W(13pJ^2+16pa^2d+28pa^2X^2+52qa^2X+8ra^2
+                   +24Ja^2dX-36Ja^2 f).\nonumber
+\end{align}
+Here the formulas are accurate through the stated weights. Differentiating $J$ can itself introduce terms of lower weight. Subtracting the displayed parts leaves weights strictly below $6$ and $8$, respectively. All these assertions are finite coefficient tests using the three rules above.

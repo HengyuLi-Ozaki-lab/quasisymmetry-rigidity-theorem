@@ -1,0 +1,14 @@
+order 2 terms before and after substitution 107 54
+order 3 terms before and after substitution 476 341
+order 4 terms before and after substitution 1365 1306
+pivots (1 + 0*I) (1 + 0*I) (1 + 0*I) (1 + 0*I) (-1 + 0*I)
+PASS three unit pivots and residual scalar. Seven speeds and observation: 246 56 274 2 3 4 5 1558
+PASS induced speeds, D(T)=-T, D(z)=-x mod (A,E)
+PASS T cancellation, E factors. Four unexpanded row sizes 72 60 376 376
+PASS exact coefficients vs SeriesW4o F 72
+PASS exact coefficients vs SeriesW4o G 60
+PASS exact coefficients vs SeriesW4o Q 376
+PASS exact coefficients vs SeriesW4o J 376
+PASS determinant (1-E)(1+E)^9(1+4E) and exact divisibility by T before any E truncation
+canonical row sizes 72 71 374 371
+PASS the new reduced pair is the earlier pair times (1-E)(1+E)^9 and its square

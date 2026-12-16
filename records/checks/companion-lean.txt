@@ -1,0 +1,19 @@
+PASS compression 2 axiom reports
+PASS assembly 4 axiom reports
+PASS published 21 axiom reports
+PASS rank 2 axiom reports
+PASS radial 1 axiom reports
+PASS norm 3 axiom reports
+PASS axis_tests 5 axiom reports
+PASS chart 6 axiom reports
+PASS oscillator 4 axiom reports
+PASS unit 4 axiom reports
+PASS two 5 axiom reports
+PASS ordinary_short 2 axiom reports
+PASS special_short 1 axiom reports
+PASS other_rates 2 axiom reports
+PASS null_laws 7 axiom reports
+PASS slow_check 2 axiom reports
+ exit 0
+PASS both new proofs compose at QSR.Integration.Ord.AxisField.Lower.HarmonicGw.excludeOne
+PASS compact system 1 has no common root in any field of characteristic zero

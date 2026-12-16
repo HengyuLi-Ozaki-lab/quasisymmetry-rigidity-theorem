@@ -1,0 +1,10 @@
+selected 117 modules 208366024 bytes; threshold 262144
+intermediate matches W0q/DataW0q.json c264860faad82e598d91ba341c0fbd2c4e5dc5f9421c29fc6ac7b92ae7f8dbc6 2 copies
+intermediate matches A55/LeftData.json 3adfbd0d83e89e80447d0855338e6632df647dfeffccacf568132feb693468a3 0 copies
+PASS group g0 7 large sources
+PASS group g1 71 large sources
+PASS group g2 27 large sources
+PASS group g3 10 large sources
+PASS group ua 2 large sources
+PASS logged large-file comparison
+PASS index b1bd3ef13d2333522afea6edb7e672be8df55fccbe4010d9d5cf64717c2d8ad6

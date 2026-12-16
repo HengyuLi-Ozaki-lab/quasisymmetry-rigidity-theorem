@@ -1,0 +1,74 @@
+\section{Completion of the proof and consequences}\lab{sec:end}
+\route{VI}{We combine the seven exclusions with the geometric equivalence of Corollary~\ref{cor:iff}.}
+
+\subsection{The formal reductions used in the proof}\lab{sec:formal}
+The computer-assisted part concerns the implication from a physical counterexample to contradictory local data. Its logical form matters. For example, a system of equations at one pole may be consistent even though no closed axis has these expansions. Further, a contradiction conditional on a proposed leading term does not prove that every possible leading term has been considered.
+
+Let $\mathcal A$ denote the universally quantified implication in Theorem~\ref{thm:QSR}, before the geometric refinement. For $0\le i\le6$ write $\mathcal W_i$ for the formal proposition \texttt{Witness80} applied to $i$. This is an existence statement about an equilibrium, a strong pair and a marked transverse section, together with the measured equations and the selection in case $i$. In particular, the coefficients of the disc polynomials belong to one section. They are held fixed under arclength differentiation. The formal selection for case~0 uses $\mathfrak d\le1$, so that the exclusion also covers dimension zero.
+
+The results of the formal calculation that we use are
+\begin{align}
+ \neg\mathcal A&\ \Longrightarrow\ \bigvee_{i=0}^{6}\mathcal W_i,
+       \lab{eq:formalcover}\\
+ \mathcal W_i&\ \Longrightarrow\ \bot \quad (1\le i\le6),\lab{eq:formalpos}\\
+ \mathcal W_0&\ \Longrightarrow\ 
+ \exists\,m,r\quad \mathcal L(m,r).\lab{eq:formalzero}
+\end{align}
+Here $m$ denotes the marked data, $r$ the remaining profile coefficients, and $\mathcal L$ is the simultaneous condition \texttt{Local196}. We suppress the ambient fields in this notation. The proof of these three implications includes the case analyses for which Sections~\ref{sec:sectors} and~\ref{sec:ends} give only conditional derivations. We describe their mathematical content and the precise point of application.
+
+\paragraph{Exhaustion.}
+In \eqref{eq:formalcover} the failure of the existential conclusion implies noncircularity by Proposition~\ref{prop:closed}. The construction of Section~\ref{sec:jets} then gives a measured motion. A solution of the differential equations in isolation would omit the section, the period and the coefficient identities. Keeping this additional information, the dimension bound and the choice of place give the following division. Degrees at most one and exactly two give cases~0 and~1. In degree three the residue of $\eta/T$ is defined, with $T=k^{-2}$. A nonzero residue gives case~2. For zero residue the first decision is whether the normalized first coordinate has a pole (case~3). At finite position its squared length over the residue field can vanish (case~4). Otherwise vanishing and nonvanishing acceleration give cases~5 and~6. This is the disjunction in \texttt{Selected80}. The forward direction of \texttt{counterexample\_iff\_general80} carries the original existential witnesses into this disjunction. No disjointness assumption is used.
+
+\paragraph{Positive indices.}
+The correspondence for \eqref{eq:formalpos} is given in Table~\ref{tab:formal}. Each entry in the last column has the full hypothesis $\mathcal W_i$. Thus the exclusion in dimension two includes the choice of projection and the test of the torsion ratio. In the formal calculation, the alternatives at the end of this test are a matched bounded expansion and an equal-order expansion with squared ratio $-1$ and rate $2/3$. The two incompatibilities are applied to these alternatives in \texttt{witness172}. Section~\ref{case:1} instead explains how to use a scalar observation after the leading data have been specified.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}cXl@{}}
+\toprule
+$i$ & Obstruction examined & Formal exclusion\\ \midrule
+6 & Non-null position with nonzero acceleration & \texttt{not\_rotating81}\\
+5 & Non-null position with zero acceleration & \texttt{not\_line82}\\
+4 & Finite null position in the fast regime & \texttt{no\_four158}\\
+3 & Pole in the first coordinate & \texttt{not\_radial93}\\
+2 & A unit ratio of the two scales & \texttt{witness170}\\
+1 & A place retaining one transcendental residue & \texttt{witness172}\\
+0 & Shared profile at the common and slow poles & \texttt{witness197}\\
+\bottomrule
+\end{tabularx}
+\caption{Exclusions in the namespace \texttt{QSR.Integration}. The index denotes a choice of local data attached to a measured motion.}\lab{tab:formal}
+\end{table}
+
+\paragraph{Degree at most one.}
+For \eqref{eq:formalzero}, the all-place argument excludes the alternative without a common pole. At the stage denoted by \texttt{witness192}, a common pole has been obtained. There remains either an exceptional label $\Xi=-169/2$ with an additional constraint or a surviving label with a second place at which $k$ has a pole and $W$ is integral. Eliminating the exceptional label and testing the second place produces the slow expansion in \texttt{witness195}. The next result, \texttt{witness196}, gives \eqref{eq:formalzero}. Its conclusion contains both of the following assertions for the same $m,r$.
+\begin{enumerate}[label=(\roman*)]
+\item There are real numbers $H,J$ such that the profile coefficients satisfy the relations for one label $i\in\{0,1\}$ of Section~\ref{sec:labels}.
+\item There is a valuation ring containing the constants with the enhanced slow-place equations for those profile coefficients.
+\end{enumerate}
+The second assertion gives a map $\phi$ from $\R$ into the residue field $E$ by inclusion into $\C$ followed by reduction. This is an injective field homomorphism. In particular $E$ has characteristic zero. Transfer the first assertion by $\phi$ and use the second to obtain the four equations
+\[
+ A_{ij}\bigl(\phi(H),Y,\phi(J)\bigr)=0,\qquad 1\le j\le4
+\]
+of Appendix~\ref{sec:cert}, with $Y$ supplied by the slow place. This is the substitution in \texttt{reject196}. Evaluation of \eqref{eq:integer} at this triple gives $n_i=0$ in $E$, contrary to $n_i>0$. Allowing separate profile constants at the two places would invalidate this substitution. The small determinants in Section~\ref{sec:labels} provide a separate way of detecting incompatibility.
+
+\begin{proof}[Proof of Theorem~\ref{thm:QSR}]
+Suppose $\mathcal A$ fails. Equations \eqref{eq:formalcover} and \eqref{eq:formalpos} imply $\mathcal W_0$. By \eqref{eq:formalzero} the simultaneous data exist, contradicting the preceding integer identity. This proves $\mathcal A$.
+
+Now fix any input pair on the given equilibrium. Apply $\mathcal A$ to obtain a Killing output. Corollary~\ref{cor:iff} applied to this input identifies its critical curve with a whole circle. Proposition~\ref{prop:closed} applied to that circle constructs the rotation and the smooth relabelling \eqref{eq:output}. The derivative of $F$ has constant nonzero sign, so the partitions by the two labels agree on the closed domain. The rotation is tangent to the boundary. Its complete flow therefore preserves the domain, and $[K,B]=0$ gives equivariance of $B$. Since $K\chi=0$ and $p$ is constant on the leaves, the flow also preserves $p$.
+\end{proof}
+
+\subsection{Formal statement and verification}\lab{sec:kernel}
+The formal proof uses Lean~4 \cite{Lean} and mathlib \cite{Mathlib}. The closed theorem is
+\[
+ \texttt{QSR.Integration.conjectureA}\ :\ \texttt{QSR.Target.ConjectureA}.
+\]
+The quantifiers over $\Omega,B,p$ precede both existential quantifiers over pairs. In the formal statement, smoothness means smoothness on some open neighbourhood of the indicated set. A smooth diffeomorphism of the closed solid torus is encoded by two smooth maps inverse on the two closed sets. Tangency to the boundary is expressed as $d\rho(B)=0$ for every local defining function $\rho$ with $\rho<0$ inside. A periodic immersion injective modulo $2\pi$ parametrizes the critical set, and normal definiteness is tested on every nonzero vector orthogonal to the tangent. No regularity is required of the function witnessing the pressure factorization.
+
+The geometric conclusion is obtained separately in \texttt{ReviewFinal.rotation}. Its circle predicate equates the full critical set on the closure with
+$\{x:a\cdot(x-o)=0,\ |x-o|^2=r\}$ for $a\ne0$ and $r>0$. Its output predicate requires a globally smooth strictly monotone $F$ with nowhere vanishing derivative, a strong Killing pair $(F\circ\psi,K)$ and boundary regularity and tangency. These predicates explain why a proof of the existential statement suffices for the input-dependent geometric conclusion.
+
+The recorded verification used Lean~4.19.0. The source graph contains $5\,084$ project modules. The transitive closure of the theorem, including library dependencies, contains $158\,257$ declarations. The axioms in this closure are propositional extensionality, classical choice and soundness of quotients. One replay reconstructs safe project declarations over the imported libraries. A second starts with an empty kernel environment and reconstructs the required library and project declarations. Both were run on the originating machine. These checks concern the formal statement and its proof terms. The identification of the mathematical hypotheses with the predicates above and the shorter derivations in this article require separate scrutiny.
+
+\subsection{Consequences for stellarator design}
+The theorem gives two geometric tests of feasibility under Definition~\ref{def:strong}. A prescribed noncircular magnetic axis is incompatible with exact strong quasisymmetry. Even for a circular axis, a boundary that fails to be invariant under rotations about the normal line through the centre is incompatible with the same constraints. The axis determines that line. Relabelling the magnetic surfaces cannot evade either test. A circular axis by itself supplies neither an equilibrium nor a strong pair.
+
+These restrictions describe the exact feasible set. A sequence of nonaxisymmetric configurations may approach a symmetric limit or lose regularity. To obtain a positive lower bound for a symmetry defect one would need further control over limits of admissible configurations and a link between the objective and the exact equations. The result gives no estimate of transport or confinement time.

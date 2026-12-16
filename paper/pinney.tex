@@ -1,0 +1,154 @@
+\section{The exceptional one-dimensional oscillator}\lab{app:pinney}
+
+We supply the calculation for Proposition~\ref{red:pinney}. The axis data now obey the Pinney equation \eqref{eq:pinney}. We use arclength-independent profile coefficients and both components of the conic relation at every transverse order. A single scalar test at a single arclength would give substantially fewer equations.
+
+\subsection{A recurrence with no square roots}
+
+In this appendix write $u,v,L,t$ for $u_0,v_0,M_*,t_0$. The volume density is still denoted by $M$. In the basis $(\mathbf t,E_1,E_2)$ of the tangent and the two disc columns, the Gram matrix on the normal plane and its determinant are
+\[
+ \begin{pmatrix}(L-u)/c^2&-v/c\\-v/c&u\end{pmatrix},\qquad
+ (Lu-u^2-v^2)/c^2=1 .
+\]
+Indeed $S=-v/(cu)$ and $E_1=\mathbf n/k-v\mathbf b/(ck)$, $E_2=k\mathbf b$. Write the displacement $F-\gamma$ in this basis as $(T,U,V)$, starting with $(0,X,Y)$ in degree one. Differentiating these columns by the Frenet equations gives
+\begin{equation}\lab{eq:pinframe}
+ F_s=\begin{pmatrix}
+ 1+DT-U\\
+ DU-cV+uT+t(vU/c-uV)\\
+ DV+U/c+vT/c+t((L-u)U/c^2-vV/c)
+ \end{pmatrix}.
+\end{equation}
+For example $\mathbf t'=uE_1+(v/c)E_2$. In these expressions use
+\[
+ D=2v\partial_u+(L-2u)\partial_v,\quad
+ v^2=Lu-u^2-c^2,\quad \mathcal J=cY\partial_X-(X/c)\partial_Y .
+\]
+All coefficients therefore lie in the Laurent ring in $u,c,L$ extended by $t$, the profiles and $v$, of degree at most one in $v$ after reduction. All three Laurent variables are positive. These operations are legitimate on actual functions since $D$ annihilates the conic relation.
+
+Let $c_1=C'(0)$, $c_2=C''(0)/2$ and $\Pi=P_0X^2+P_1XY+P_2Y^2$. Put
+\[
+ n=P''(0)+c_1^2+2c_2,\qquad
+ n_3=2c_1c_2+\tfrac12\big(P'''(0)+C'''(0)\big).
+\]
+The profiles $M_j$ and $f_j=I_j-M_j$ have constant coefficients in the disc, and $I_2=M_2+\Pi+c_1\Psi$. Retain $M$ through degree four and $I$ through degree five, taking $M_5=0,I_5=f_5$ since the common part cancels. Expand $-MP'(\Psi)-IC'(\Psi)$ with $c_1=-(K_0+2t)/2$ and $\Psi=-(X^2/c+cY^2)/2$. Its components $H_j$ are
+\begin{align}
+ H_0&=2t,\qquad H_1=K_0X,\nonumber\\
+ H_2&=2tM_2-c_1\Pi-n\Psi,\nonumber\\
+ H_3&=2tM_3-c_1f_3+(n-c_1^2-4c_2)X\Psi,\lab{eq:pinsource}\\
+ H_4&=2tM_4-c_1f_4-(n-c_1^2)M_2\Psi-2c_2\Pi\Psi-n_3\Psi^2.\nonumber
+\end{align}
+The subscript zero in this display denotes only the constant part. In particular the coefficient $n_3$ has not been fixed by a choice of pressure.
+
+Here are detailed instructions for the four successive orders $j=2,3,4,5$. Compute $B$ by triangular division from $MB=IF_s+\mathcal J F$ using $M_0=1$. The metric in every dot product is the Gram matrix above with a unit tangent block. Recompute affected entries after each update.
+\begin{enumerate}
+ \item From $[B\cdot(XF_X+YF_Y)]_j$ subtract the prescribed value, zero for $j=2$ and $Y\int_0^X H_{j-2}(\xi,Y)\dd\xi$ otherwise. Add the negative of this discrepancy divided by $j$ to $T$.
+ \item Add $[B\cdot F_s-1-c_1\Psi-c_2\Psi^2]_j/2$ to $U$. Integrate $[M-\det(F_s,F_X,F_Y)]_{j-1}$ in $Y$ from zero and add it to $V$.
+ \item Form $Q=[B_X\cdot F_Y-B_Y\cdot F_X]_{j-1}-H_{j-1}$. Add
+ $-X^j[X^{j-2}Y]Q/(c u j(j-1))$ to $V$. Recompute $Q$ with this position.
+\end{enumerate}
+The pivot in the last step follows from Lemma~\ref{lem:rows}, since $E_2=k\mathbf b$ and $a=-c$. The normal change of longitudinal covector is $-2\,\Delta U$ and the remaining volume change is $\partial_Y\Delta V$, which explains the other two signs. These prescriptions extend the recurrence polynomially away from the vanishing set of any earlier rows. On a physical solution the earlier rows vanish and each update gives its true jet.
+
+\subsection{Separation and elimination of the profiles}\lab{app:pinrows}
+
+Denote by $Q_j(i,b,r)$ the coefficient of $u^i v^b X^{j-1-r}Y^r$ in the final discrepancy at order $j$. All such entries vanish by \eqref{eq:opposites}. The use of the same profiles at the two marks is essential.
+
+At $j=2$ the three entries, for $(i,b,r)=(0,1,0),(1,0,0),(0,0,0)$, are
+\begin{align*}
+ &-3P_1/c^2,\qquad 3P_2/c^3-3(P_0-2)/c,\\
+ &-K_0+2L(P_0-1)/c+Lt/c^2-LP_2/c^3+6t+2t^2/c .
+\end{align*}
+Solving in the displayed order gives the first three relations in Proposition~\ref{red:pinney}. Write
+\[
+ M_2=a_0X^2+a_1XY+a_2Y^2,\qquad
+ f_3=b_0X^3+b_1X^2Y+b_2XY^2+b_3Y^3 .
+\]
+At $j=3$ two of the eight separated entries are
+\begin{align*}
+ Q_3(-1,0,0)&=4c(P_0-1/2+t/c+Lt^2/(2c^2)),\\
+ Q_3(0,1,2)&=3\big(b_3-c^2(b_1-3a_1)\big)/c^2 .
+\end{align*}
+Set these to zero. The rows with indices
+$(0,0,2),(1,0,2),(0,0,0),(1,0,0)$ are affine in $(b_0,b_2,a_0,n)$ with coefficient matrix
+\[
+ \begin{pmatrix}
+ 0&-2L/c&0&-c/2\\
+ -3c&3/c&8c&0\\
+ 3L/c&-L/c^3&-8L/c&-1/(2c)\\
+ -3/c&3/c^3&12/c&0
+ \end{pmatrix}.
+\]
+Its determinant is $-24L/c^2$. Use Cramer's rule with the negatives of the constant terms as right side. This determines the four entries as Laurent polynomials and kills both remaining rows. Thus $a_1,a_2,b_1$ and the higher profiles are still free at this stage.
+
+For $j=4$ write $P_{ibr}=Q_4(i,b,r)$, with commas for a negative index. There are eleven separated entries. Two are the multiples of \eqref{eq:pinF} specified in Proposition~\ref{red:pinney}, in order $Q_4(-2,0,0),Q_4(-1,0,0)$. Write $\mathbf P=(P_{002},P_{000},P_{013},P_{100})^t$. The first two scalar polynomials we retain are
+\begin{align*}
+ F&=F_*,\\
+ G&=2L^2c^5\big(P_{102}-(3/L,-3c^2/L,-6/c,0)\mathbf P\big).
+\end{align*}
+To understand the contraction, write the coefficients of $f_4$ as $f_{ij}$ on $X^iY^j$. In the four columns $(c_2,f_{04},f_{22},f_{40})$ the coefficient matrix of $\mathbf P$ is
+\begin{equation}\lab{eq:pinmat}
+ D_4=\begin{pmatrix}
+ (L-4c^2)/(2c)&6L/c^3&-4L/c&0\\
+ -(L+4c^2)/(2c^3)&0&-L/c^3&4L/c\\
+ 1/3&4/c^2&-8/3&0\\
+ -1/c^3&0&3/c^3&-2/c
+ \end{pmatrix}.
+\end{equation}
+Its determinant is $-80L/c^5$. The displayed row multiplier is the row of those four coefficients of $P_{102}$ times $D_4^{-1}$. The other profile coefficients cancel at the same time.
+
+For $j=5$ write $Q_{ibr}=Q_5(i,b,r)$. Of the 33 separated entries we need only five. Form
+\begin{align*}
+ U&=Q_5(-2,0,0),\\
+ V&=Q_{004}/L-c^2Q_{002}/(2L)+cQ_{013}/4+Q_{104}.
+\end{align*}
+The four-term combination kills the new profiles, including $n_3$, and the quadratic dependence on lower profiles. To reproduce the last eliminations, let $\rho(Z)$ extract the coefficients in the four columns of \eqref{eq:pinmat}. Set
+\[
+ C_*=30L^2c^7\big(U-\rho(U)D_4^{-1}\mathbf P\big),\qquad
+ E_*=240L^3c^5\big(V-\rho(V)D_4^{-1}\mathbf P\big).
+\]
+For instance $\rho(U)D_4^{-1}=(2t^2/L,-2c^2t^2/L,-3t^2/c,0)$. To check the cancellation of all the other columns, reduce products by $v^2=Lu-u^2-c^2$ after each multiplication. Collect like monomials of the profile coefficients after these subtractions. For $F,G,C_*,E_*$ the counts with positive profile degree are all zero, and the counts of terms in $c,L,t$ are $12,22,51,64$, respectively. All divisions so far have used only nonzero constants and powers of $c,L,u$.
+
+\subsection{One modular calculation for the four scalars}\lab{app:pinmod}
+
+Use $h,x,y$ from Proposition~\ref{red:pinney}. We give a deterministic normalization to make the following sizes and residue checks reproducible. Replace a monomial $c^iL^jt^k$ by
+\[
+ 4^m x^{n+m}y^k(1-h)^{-m},\qquad
+ n=(i+k)/2,\quad m=j-k+n .
+\]
+Here $i+k$ is even in all four polynomials. In each polynomial divide by $x^{\min(n+m)}(1-h)^{\min(-m)}$, taking both minima over its terms. Clear rational denominators and take the primitive integral part with positive leading coefficient in lexicographic order $h,x,y$. Denote this last arithmetic operation by $\operatorname{prim}$. The four normalized inputs are as follows.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Input & $F$ & $G$ & $C_*$ & $E_*$\\
+Name & $A$ & $B$ & $C$ & $E$\\
+Degrees in $(h,x,y)$ & $(3,2,4)$ & $(5,3,6)$ & $(7,3,8)$ & $(7,4,8)$\\
+Terms &14&34&89&100\\\bottomrule
+\end{tabular}
+\end{center}
+For example,
+\[
+ A=h(1-h)^2(3y^4+4y^3)+4h(1-h)y^2
+    +16hx\big((1-h)y^2-1\big)-16x^2\big(4(1-h)y+3\big).
+\]
+First eliminate $y$ by the Sylvester determinant, obtaining
+\begin{align*}
+ R&=\operatorname{prim}\frac{\operatorname{Res}_y(A,B)}
+                             {h^2(h-1)^{12}x^4},\\
+ S&=\operatorname{prim}\frac{\operatorname{Res}_y(A,C)}
+                             {h^2(h-1)^{20}x^6(h+3x)^2}.
+\end{align*}
+Both divisions are exact, with bidegrees $(13,11)$ in $h,x$ after division. The indicated factors are nonzero since $0<h<1$ and $x>0$. Set
+\begin{equation}\lab{eq:pinuniv}
+ P=\frac{\operatorname{Res}_x(R,S)}{h^{47}(h-1)^{13}(h-2)^2},
+ \qquad J=\operatorname{Res}_y(A,E),\qquad Q=\operatorname{Res}_x(R,J).
+\end{equation}
+The numerator of $P$ has degree $220$. Polynomial division is exact in $\Z[h]$, leaving degree $158$. The additional removed factor $h-2$ cannot vanish. At any common solution we have $P(h)=Q(h)=0$, including when the original specialized polynomials drop in degree.
+
+For a shorter last check use the ring $D=\mathbb F_{23}[h]/(\overline P)$. The leading and constant coefficients of $\overline P$ are $8$ and $6$. Form $J$ directly modulo 23. The $y$ degrees $4,8$ of $A,E$ survive this reduction. In $D[x]$ start with $J,R$, of degrees $20,11$. Make the divisor monic, divide, and repeat with that monic divisor and the remainder. Test each proposed inverse by the ordinary extended Euclidean algorithm in $\mathbb F_{23}[h]$ against $\overline P$. The following table gives the whole sequence of pivots, with representatives of degree below 158.
+\begin{center}\small
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+Degree of divisor&11&10&9&8&7&6&5&4&3&2&1&0\\
+Constant in $h$ of leading coefficient&0&15&21&7&0&14&16&8&4&16&22&12\\
+Degree of gcd with $\overline P$&0&0&0&0&0&0&0&0&0&0&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+The middle row helps locate arithmetic errors. The last row certifies that every proposed divisor has a unit leading coefficient. Consequently the division works after reduction by every irreducible factor of $\overline P$, with final monic constant one. The $x$ degree of $J$ is at most $8\cdot2+4\cdot4=32$ by the determinant bound. Even if its degree drops in a further reduction, $R$ retains degree 11 by the first pivot. Thus the fixed Sylvester determinant for $Q$ reduces to a nonzero element in every such field. Equivalently, dropping leading terms of $J$ can only introduce a power of the nonzero leading coefficient of $R$ in that determinant. This proves the modular coprimality required by Proposition~\ref{red:pinney}.
