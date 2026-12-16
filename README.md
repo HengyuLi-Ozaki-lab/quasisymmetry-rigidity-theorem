@@ -1,4 +1,4 @@
-# From strong quasisymmetry to axisymmetry in toroidal magnetohydrostatic equilibria
+# Quasisymmetry Rigidity Theorem: From strong quasisymmetry to axisymmetry in toroidal magnetohydrostatic equilibria
 
 **Li Hengyu, The University of Tokyo**
 
