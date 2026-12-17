@@ -11,6 +11,10 @@ Can a toroidal equilibrium have exact strong quasisymmetry without rotational sy
 
 The first paper proves an exact rigidity result. The second derives quantitative estimates separately from the equilibrium equations. Both papers and their supporting materials are on `main`.
 
+## License
+
+The original Lean proofs and software, including the magnetic-axis design code, are licensed under the [Apache License, Version 2.0](LICENSE). The papers, figures, data and research records are outside this grant. See [licensing scope](LICENSING.md) and [NOTICE](NOTICE).
+
 ## AI assistance and verification
 
 I used **OpenAI GPT-6.3 Astra** through Codex to assist with mathematical derivations in both papers and with developing, debugging and verifying the Lean 4 proofs for the Quasisymmetry Rigidity Theorem. The Lean kernel checked the formal proof on the originating machine. The penalty paper uses analytical derivations and computational checks. [Verification scope and provenance](docs/PROVENANCE.md)
