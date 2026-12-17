@@ -1,0 +1,340 @@
+\section{Introduction}\label{sec:intro}
+
+A designer of a quasi-axisymmetric stellarator can vary the magnetic axis as well as the shapes of the surrounding flux surfaces. Suppose two candidate axes trace the same ellipse in a poloidal projection, but in opposite senses as the toroidal angle increases. They have identical radial excursions and opposite vertical displacements. If the boundary can move only a prescribed distance, can both designs meet the same field-quality requirement? Answering this question before optimizing a boundary would help determine which axes merit a full equilibrium and coil calculation.
+
+The motivation comes from the distinction between exact and approximate quasisymmetry. The Quasisymmetry Rigidity Theorem (QSR, Theorem~1.2 of Ref.~\cite{qsr}) concerns smooth isotropic magnetohydrostatic equilibria on a solid torus. Under its hypotheses, a Euclidean rotation preserves the equilibrium and its flux surfaces. The hypotheses include a nowhere vanishing magnetic field, a global strong quasisymmetry pair with a single normally nondegenerate magnetic axis, and pressure constant on the labeled surfaces. The rotation may differ from the given symmetry generator. In particular, the axis must be a circle. Prescribing a noncircular axis therefore excludes this exact class. QSR gives no scale for the residual field error. The strong symmetry conditions involve the magnetic field and the symmetry generator~\cite{bkm,rhb,BKMPP}. A small set of field-strength harmonics alone cannot test them.
+
+For design we focus on quasi-axisymmetry (QA). In Boozer coordinates, QA requires the magnetic field strength $B=|\bB|$ to be independent of the toroidal angle at fixed flux and poloidal angle~\cite{boozer,Boozer83,gb}. Symmetry of $B$ can constrain guiding-center motion even in a three-dimensional device. The pursuit of this property extends from early quasi-helically symmetric configurations~\cite{NZ} to fields with very small symmetry errors throughout a volume~\cite{lp}. In compact QA designs the attainable accuracy depends on the other physics constraints imposed during optimization~\cite{compact}. A small error in one configuration leaves open how much further shaping could reduce it at the same axis.
+
+We call the least remaining root-mean-square (rms) field variation the \emph{penalty} for the prescribed axis. Its units are those of magnetic field. Its value depends on which surfaces are sampled, how the harmonics are weighted and which controls may vary. A penalty above the specified field budget rules out that target within the model, regardless of how the optimization is performed. A small lower bound alone leaves feasibility open. In a fusion design this distinction matters because a reduction in a magnetic symmetry metric has no universal conversion to a reduction in particle losses~\cite{metrics}. Even the damping of plasma flow near quasisymmetry depends on the spatial scales of the perturbation and on collisionality~\cite{helander,calvo,large}.
+
+Two expansions help separate the geometric and engineering questions. Near-axis constructions order equilibrium quantities in distance from the magnetic axis~\cite{GBA,gb,LSI,LSPII,ls,direct}. They can reproduce the core geometry of numerically optimized configurations~\cite{fit} and allow broad searches over axis shapes~\cite{map}. Perturbation about axisymmetry instead orders the change in the equilibrium. In that setting QA can be imposed on a selected surface under suitable conditions~\cite{ph,plunk}. Dai, Zhang, and Wu~\cite{dzw} find a second-order obstruction in the \emph{displacement amplitude} at twice a resonant driving frequency on a pressure branch with lower-order QA. They also obtain a first-order cost in a toroidal vacuum under restrictions on the lower coefficients. We retain the driven frequency, let the lower coefficients adjust together and require a single solution over a range of radii.
+
+The calculation leads to two decisions at different stages of design. First, four derivatives on a circular axis fix the relative sign and magnitude of the displacements in Fig.~\ref{fig:local} that cancel the leading field error. Second, a separate boundary model determines how far the axis can move under simultaneous limits on boundary motion and field errors in two radial bands. In a retrospective study of a three-period perturbation, the selected orientation admits a 10 mm axis amplitude. Its reflection fails even when the core field limit is removed. Finite fixed-boundary equilibria at the selected axis show why the current distribution and the signed field spectrum must be checked before accepting the resulting shape.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.97\linewidth]{figures/local.pdf}
+\caption{Changing the sign of the vertical component at fixed axis amplitude. (a) The $n=3$ deformations have identical radial motion. The subscripts $-$ and $+$ denote the signs of the vertical sine amplitude. (b) Minimum normalized field variation per unit axis displacement in the local model, Eq.~\eqref{metric}. The two lines use the limiting direction $t$ and its reflection. The indicated powers apply as the tube radius $R$ tends to zero. Each value of $R$ allows a new minimization over the entire tube.}
+\label{fig:local}
+\end{figure}
+
+\section{The penalty for breaking quasi-axisymmetry}\label{sec:rows}
+
+\subsection{Two signed components and one field observable}
+
+Fix the origin and tilt of the cylindrical frame at an up-down symmetric axisymmetric reference. In one reflection sector, prescribe the toroidal harmonic $n\ge 2$ of its axis displacement by
+\begin{equation}
+ \Delta R_{\rm ax}=a_R\cos n\phi,\qquad
+ \Delta Z_{\rm ax}=a_Z\sin n\phi,\qquad
+ d=\frac{1}{\Rax}\begin{pmatrix}a_R\\a_Z\end{pmatrix},\qquad A=|d| .
+ \label{axis}
+\end{equation}
+Here $\phi$ is the geometric toroidal angle and $\Rax$ is the reference axis radius.
+As Fig.~\ref{fig:local}(a) illustrates, the dimensional amplitude $|\mathbf a|=(a_R^2+a_Z^2)^{1/2}$ is an amplitude in coefficient space.
+The peak excursion is $\max(|a_R|,|a_Z|)$ and the rms excursion is $|\mathbf a|/\sqrt{2}$.
+Changing both signs shifts the perturbation in $\phi$ by $\pi/n$. Changing one sign reverses the sense in which the ellipse is traversed.
+
+Use the enclosed toroidal flux $\Phi_t$ to define two radii,
+\begin{equation}
+ r=\sqrt{\frac{\Phi_t}{\pi\Bax\Rax^2}},\qquad
+ \rho=\sqrt{\frac{\Phi_t}{\Phi_{t,\rm edge}}}.
+ \label{flux}
+\end{equation}
+The local coordinate $r$ uses the on-axis reference field strength $\Bax$. The numerical profiles use $\rho$, which equals unity at the boundary.
+Let $\alpha,\zeta$ denote poloidal and toroidal Boozer angles. The poloidal angle increases clockwise from the outboard midplane of the reference.
+The surface diagnostic in tesla is
+\begin{equation}
+ \RMS(\rho)=
+ \left\langle\big(B-\langle B\rangle_\zeta\big)^2
+ \right\rangle_{\alpha,\zeta}^{1/2}.
+ \label{surface}
+\end{equation}
+Brackets denote uniform angular averages. For a radial band we average $\RMS^2$ uniformly in enclosed flux, then take the square root. This convention assigns no volume Jacobian to a sample.
+
+\subsection{The penalty at fixed axis}
+
+Let $\mathcal A(\mathbf a)$ be the set of admissible configurations realizing the prescribed axis coefficients $\mathbf a$. This set specifies the equilibrium model, the allowed shaping and the operating constraints. Let $\mathcal O$ extract the toroidally varying field coefficients on the chosen surfaces, including the square roots of their angular and radial weights. For a configuration $s$, write $B_s$ for its field strength. We define the QA penalty by
+\[
+ \mathcal P_{\mathcal A,\mathcal O}(\mathbf a)
+      =\inf_{s\in\mathcal A(\mathbf a)}\|\mathcal O B_s\|_2 .
+\]
+For a continuous band the norm includes the corresponding flux integral. For a family of responses we take the supremum of the norms at fixed controls before minimizing. We set the penalty to infinity for an unattainable axis. Otherwise it is a field amplitude, which may be zero. A weight assigned to QA in an optimization objective is a separate choice.
+
+Restricting the allowed shapes can only raise the infimum. Retaining fewer orthogonal harmonics with unchanged weights can only lower it. These observations permit a relaxed calculation to rule out a field budget and a feasible configuration to supply an upper bound. Both comparisons require the same target and compatible observations. In particular, omitting an inner flux region and renormalizing the remaining weights can change the rms in either direction.
+
+\subsection{A near-axis projection}
+
+To isolate the part constrained near the axis, project $B/\Bax$ onto $\cos n\zeta$ and the three pairs
+$\cos(m\alpha)\cos(n\zeta)$, $\sin(m\alpha)\sin(n\zeta)$, $1\le m\le3$.
+Write $f=(f_0,f_1,f_2,f_3)$ with $f_m$ a two-vector for $m>0$. On a tube $0\le r\le R$ the projected rms is
+\begin{equation}
+ E_R^2=\frac{2}{R^2}\int_0^R |f(r)|_w^2 r\dd r,\qquad
+ |f|_w^2=\frac{f_0^2}{2}+\frac14\sum_{m=1}^3|f_m|^2 .
+ \label{tube}
+\end{equation}
+The weights are the squared norms of the real angular functions. Orthogonality makes $\Bax E_R$ a lower bound on the full field-strength rms on the \emph{same} tube.
+
+\subsection{Which change in axis geometry matters?}\label{sec:geometry}
+
+Consider first the geometry of the displaced circle. Let $\delta\kappa_n$ and $\delta\tau_n$ denote the cosine amplitudes of the first variations of curvature and torsion, both multiplied by $\Rax$. With increasing $\phi$ and the usual right-handed cylindrical basis, they are
+\begin{equation}
+ \delta\kappa_n=(n^2-1)d_R,\qquad
+ \delta\tau_n=-n(n^2-1)d_Z .
+ \label{curvature}
+\end{equation}
+Reversing the vertical motion leaves the curvature perturbation unchanged and reverses the torsion perturbation. The equilibrium equations select a particular combination of these geometric changes,
+\begin{equation}
+ \mathcal F_n=C_\kappa(n)\,\delta\kappa_n-C_\tau(n)\,\delta\tau_n .
+ \label{geometricdrive}
+\end{equation}
+For the regular backgrounds considered here, the cubic equations admit a first variation with zero field error through order $r^2$ in this sector precisely when $\mathcal F_n=0$. We call a unit displacement satisfying this condition $t$. Equivalently,
+\begin{equation}
+ C_\kappa(n)t_R+n C_\tau(n)t_Z=0 .
+ \label{null}
+\end{equation}
+When both coefficients are nonzero, cancellation requires opposite signs of $d_R$ and $d_Z$ if $C_\kappa C_\tau>0$ and equal signs if $C_\kappa C_\tau<0$. If either coefficient vanishes, the leading constraint no longer distinguishes the two senses of traversal.
+
+Only four derivatives of the circular reference are needed to select this direction. Define $x=R_{\rm cyl}/\Rax-1$, $z=Z/\Rax$, and $\bar p=\mu_0 p/\Bax^2$. Evaluate
+\begin{equation}
+ h=-\partial_x(B_Z/B_\phi),\quad a=\partial_z(B_R/B_\phi),\quad
+ k=\partial_x\partial_z(B_R/B_\phi),\quad p_2=\partial_z^2\bar p
+ \label{localinputs}
+\end{equation}
+on the magnetic axis. Here $a$ without a subscript denotes a field gradient. The first two derivatives set the leading ellipse of the flux surfaces and the on-axis rotational transform $\iota_0=\sqrt{ha}$ in our orientation. The mixed derivative measures how the vertical shear of the radial field-line pitch changes with major radius. The fourth is a pressure curvature. For $h,a>0$, put $\Delta=h-a$. Then
+\begin{align}
+ C_\kappa(n)&=2\big\{p_2+(2a-h)k+a\Delta[h(h+a)-1]\big\}
+                   -(1+3a\Delta)n^2,\notag\\
+ C_\tau(n)&=2k+\Delta(\iota_0^2-2n^2).
+ \label{rule}
+\end{align}
+These formulas follow from the compatibility of two derivatives of the toroidal displacement (\supp{sec:geometryproof}). They determine the direction for a given $n$ without computing the entire cubic system. Deciding whether the remaining cubic cost is positive requires an additional rank test.
+
+\subsection{Field coefficients constrained by force balance}
+
+Smoothness across the axis allows only the powers $r^m,r^{m+2},\ldots$ in channel $m$. The cubic truncation takes the form
+\begin{equation}
+ f^{(3)}(r)=
+ \big(y_0+r^2 y_{20},\quad r y_{11}+r^3 y_{31},\quad
+              r^2 y_{22},\quad r^3 y_{33}\big).
+ \label{polynomial}
+\end{equation}
+The first and second indices denote radial order and poloidal mode number. Thus $y_{11}$, $y_{31}$, $y_{22}$, and $y_{33}$ each contain two real coefficients.
+Terms of different radial orders in a given channel interfere before the field is squared. In particular a small toroidally varying field at one radius can result from cancellation between the two terms in the first channel.
+
+The magnetohydrodynamic (MHD) equations constrain these ten coefficients. In Boozer coordinates, the field strength fixes the change in the volume element up to flux functions. The covariant form of the same field constrains the displacement of the magnetic surfaces. Finally, radial force balance constrains the radial covariant component of the field. Eliminating that component and the surface displacements leaves, for the backgrounds considered here, three real conditions
+\begin{equation}
+        Hy+Dd=e,\qquad
+ y=(y_0,y_{11},y_{20},y_{22},y_{31},y_{33})^T .
+ \label{rows}
+\end{equation}
+The entries of $y$ in this expression are grouped by radial order. In a first variation, $d$ and $y$ are derivatives and $e=0$. The three rows follow by projecting the linearized equations onto combinations that annihilate the unobserved variables. Section~\ref{sec:finite} of the supplementary material gives the equations, their finite-displacement residual, and the construction from equilibrium data.
+
+Denote by $H_{ij}$ the block multiplying $y_{ij}$. Suppose the four cubic columns $[H_{31},H_{33}]$ span a plane in the space of the three conditions, $[H_{31},H_{20}]$ is invertible, and $D$ has rank two. Projecting normal to the cubic plane eliminates every cubic coefficient. With $w_*$ the normal satisfying $w_*^TH_{20}=1$ we obtain
+\begin{equation}
+ w_*^T H_{\le2} y_{\le2}= b_2^Td,\qquad b_2=-D^Tw_* ,
+ \quad (e=0).
+ \label{drive}
+\end{equation}
+The right side is proportional to $\mathcal F_n$ in Eq.~\eqref{geometricdrive}. The left side can include $y_0$, $y_{11}$, and $y_{22}$ as well as $y_{20}$. Measuring $y_{20}$ alone cannot isolate this constraint. For $d$ along $t$, cubic terms can supply the remaining two conditions. The rank of $D$ ensures that some field variation is still required.
+
+We require $b_2\ne0$ and exclude pressure resonances $n=j\iota_0$ for $j=1,2,3$. The rank and nonresonance conditions hold for the 15 MA reference equilibrium described in Sec.~\ref{sec:design} at $n=2$ through 6 and for a 10 MA variant at $n=3$. At a resonance the pressure equation must be solved with its additional compatibility conditions. Even away from resonance $D$ can lose rank. Any $d$ in its kernel then has zero cost in this model. A formal example is given in \supp{sec:geometryproof}.
+
+\subsection{A directional minimum on the whole tube}\label{sec:metric}
+
+Let $G_R$ be the Gram matrix of the ten terms of Eq.~\eqref{polynomial} in the norm \eqref{tube}.
+Its entries are radial moments. The minimum field variation compatible with the three conditions at $e=0$ is
+\begin{equation}
+ \boxed{\displaystyle
+  \Ec(d)=\min_{Hy=-Dd} E_R(f^{(3)})
+    =\sqrt{d^T Q_R d},\qquad
+  Q_R=D^T\big(HG_R^{-1}H^T\big)^{-1}D .}
+ \label{metric}
+\end{equation}
+Thus $\Bax\Ec$ is the penalty in field units for the projected cubic first variation, with $\mathbf a=\Rax d$. This reduction to a $2\times2$ matrix follows by minimizing $y^TG_Ry$ with three Lagrange multipliers. The matrix $Q_R$ is unchanged by any nonsingular recombination of the equations. Its two principal values, the square roots of the eigenvalues of $Q_R$, measure rms field change per unit normalized axis displacement. This minimum allows every set of field coefficients obeying the retained equations. A prescribed family of boundaries may offer less freedom.
+
+For small $R$ the two principal values obey
+\begin{equation}
+ s_{\rm large}=c_2 R^2[1+O(R^2)],\qquad
+ s_{\rm small}=c_3 R^3[1+O(R^2)] ,
+ \label{powers}
+\end{equation}
+where $c_2,c_3$ are positive and depend on the background and $n$.
+The minimizing direction tends to $t$ with angular error $O(R^2)$, up to an overall sign. To see the physical origin of the two powers, suppose first that $b_2^Td\ne0$. The field cannot supply this combination through its cubic terms. On a thin tube the least expensive remaining terms are quadratic. When $b_2^Td=0$ the cubic terms suffice. Radial interference changes the prefactors of both laws. In particular, allowing $y_0$ to offset the flux average of $r^2y_{20}$ reduces the mean square of that channel by a factor of four.
+
+The difference of one power of $R$ has a direct consequence for axis selection. For a fixed angle $\theta$ between $d$ and $t$, the leading quadratic error is $A c_2 R^2|\sin\theta|$. Near cancellation, this error competes with the cubic term. For bounded $\theta/R$, with angles in radians,
+\begin{equation}
+ \frac{\Ec(d)}{A c_3 R^3}=
+ \sqrt{1+(\theta/\theta_c)^2}+o(1),\qquad
+ \theta_c=\frac{c_3}{c_2}R .
+ \label{angle}
+\end{equation}
+Thus a misalignment of $\theta_c$ doubles the leading mean-square error. The derivation in \supp{sec:proof} also explains why fitting each surface separately can hide this directional dependence.
+
+\subsection{From the cubic model to finite displacements}\label{sec:correction}
+
+A useful bound for an actual field must allow errors in both the equilibrium equations and the radial truncation. Write $S_R=HG_R^{-1}H^T$.
+If the residual in Eq.~\eqref{rows} is $e$ and $|f-f^{(3)}|_w\le M r^4$ throughout the tube, the triangle inequality gives
+\begin{equation}
+ E_R(f)\ \ge\
+ \left[ \Ec(d)-\norm{S_R^{-1/2}e}_2-\frac{MR^4}{\sqrt5}\right]_+ .
+ \label{correction}
+\end{equation}
+Here $[x]_+=\max(x,0)$. The residual enters through the same three-dimensional metric as the axis drive. If an uncertainty in the background perturbs $H$ or $D$, its action on the coefficients and the axis must also be covered by this residual.
+
+For two smooth equilibria in a common regular flux chart, the residual is quadratic in a measure $\eta$ of the changes in geometry and profiles specified in \supp{sec:finite}. Subtracting the equilibrium equations at the two endpoints gives this estimate. It requires no interpolation through a family of equilibria. In the stated rank regime the second term in Eq.~\eqref{correction} is $O(R^2\eta^2)$. For example, if $\eta=O(A)$ and $M=O(A)$, the corrections are smaller than even the cubic minimum as $R\to0$ with $A=o(R)$. This gives a lower bound in that limit. It does not construct an equilibrium attaining the minimum.
+
+An axis measurement alone cannot bound $\eta$ or $M$. With a fixed remainder budget one can instead apply Eq.~\eqref{correction} on smaller subregions of the tube. The resulting powers of the displacement differ from the radius laws \eqref{powers}. On an annulus the field may even vanish at every observed radius while carrying the required variation closer to the axis. Sections~\ref{sec:tube}--\ref{sec:kernel} of the supplementary material quantify these limitations.
+
+\section{Boundary shaping for a three-period deformation}\label{sec:design}
+
+\subsection{Reference equilibrium and design constraints}
+
+We perturb a numerical, up-down symmetric tokamak equilibrium with a plasma current of 15 MA. The reference boundary has a major radius of 6.2 m, a horizontal minor radius of 2.0 m and an elongation of 1.7. Its geometric triangularity is approximately 0.324. The central pressure is 640 kPa and the enclosed toroidal flux at the boundary is 119.5 Wb. The circular magnetic axis lies at $\Rax\simeq6.34$ m, where $\Bax\simeq5.66$ T. These values give $r\simeq0.409\rho$ by Eq.~\eqref{flux}.
+
+The reference was supplied as a numerical test case for the fixed-boundary equilibrium module TASK/EQ~\cite{task}. Section~\ref{sec:grids} of the supplementary material specifies the boundary and profile inputs. The local expansion and the global calculations use separate numerical representations of the reference. No error bound relating them is available. The example uses no experimental data from ITER.
+
+Equation~\eqref{localinputs} gives $h\simeq2.3174$, $a\simeq1.3610$, $k\simeq1.1506$ and $p_2\simeq-0.7054$. At $n=3$ both $C_\kappa$ and $C_\tau$ are negative. Equations~\eqref{null} and \eqref{rule} therefore select $a_Z/a_R\simeq-0.701$, or $-35.05^\circ$ from the positive radial-amplitude axis. Choose the two targets in Fig.~\ref{fig:local}(a),
+\begin{equation}
+  \aminus\simeq(8.187,-5.742)\ {\rm mm},\qquad
+  \aplus\simeq(8.187,+5.742)\ {\rm mm}.
+ \label{targets}
+\end{equation}
+Each has $|\mathbf a|=10$ mm. The first follows $t$ to numerical precision. At $R=0.10$, the cubic model gives $\Ec/A=0.00628$ and $0.115$ for the two orientations. These values describe a full tube in the absence of boundary constraints. We use the direction to select a comparison and compute the accessible field errors independently.
+
+Let $\RMS_c$ and $\RMS_o$ be the rms values over core and outer bands, respectively. The core uses 12 radii from $\rho=0.08$ to $0.30$ at intervals of $0.02$. The outer band uses $\rho=0.30$ to $0.40$ at intervals of $0.02$ and $0.45$ to $0.95$ at intervals of $0.05$. We use the trapezoidal rule in $\rho^2$, normalized separately in each band. The core omits the innermost region required in Eq.~\eqref{tube}.
+
+Consider a boundary displacement at $n=3$ with poloidal mode numbers up to six. There are 24 shape coefficients and two translations of the poloidal cross section. For a given model, the translations are adjusted to produce the prescribed axis. The same 24 shape coefficients act on both field bands and are used for every model. We limit the maximum displacement of corresponding boundary points to 29 mm. This metric includes tangential motion. It is sensitive to the chosen surface labels and has no direct interpretation as a coil clearance.
+
+The response family consists of all convex combinations of seven numerical linearizations, three from VMEC++ and four from DESC~\cite{hw,vmec,desc}.
+We mix the axis and field responses with the same weights \emph{before} determining the translations. The linear field norm uses the real $n=3$ channels with $0\le m\le8$.
+Let $\lambda$ denote the mixture and $x$ the common shape vector. For a feasible target $\mathbf a$ the core penalty is
+\begin{equation}
+ \begin{aligned}
+  \mathcal P_c(\mathbf a)&=\min_x\ \max_\lambda\ \RMS_c(\mathbf a,x;\lambda)\\
+  \text{subject to}\quad
+  \RMS_o(\mathbf a,x;\lambda)&\le9.50\ {\rm mT},\qquad
+  g(\mathbf a,x;\lambda)\le29\ {\rm mm}
+  \quad\text{for all }\lambda ,
+ \end{aligned}
+ \label{design}
+\end{equation}
+where $g$ denotes the peak displacement after translation. The limits are design choices for this example. The family represents a specified range of discrete models, with no probabilistic interpretation.
+
+\subsection{A sign change can exclude the target}
+
+The set of axis amplitudes for which the value in Eq.~\eqref{design} is at most $0.60$ mT is convex and centrally symmetric. At fixed $\lambda$ each constraint is a norm of a linear function of $\mathbf a$ and $x$. Convex combinations of feasible pairs therefore remain feasible, and negating both variables preserves every norm.
+Figure~\ref{fig:region}(a) shows its marked dependence on direction. The maximum amplitude is about $10.16$ mm along $\aminus$, compared with $2.78$ mm along $\aplus$. The purely radial and purely vertical limits are $4.29$ and $3.17$ mm, respectively.
+
+Maximizing over all axis directions gives a limiting amplitude of $10.254$ mm. Thus the direction selected by Eq.~\eqref{null} attains $99.07\%$ of the best amplitude in this model. The fraction is a retrospective comparison for one background and one choice of limits.
+
+At a fixed amplitude of 10 mm the admissible directions occupy a narrow interval. With angles measured from the positive $a_R$ axis modulo $180^\circ$, all orientations from $-37.3^\circ$ to $-30.7^\circ$ are feasible. No direction outside $(-37.5^\circ,-30.6^\circ)$ is feasible. The shape can be reoptimized at each angle. The intervals describe the design freedom in choosing the axis. They give no tolerance for manufacturing errors at a fixed boundary.
+
+At $\aminus$ the minimum worst-case core rms lies between $0.570$ and $0.571$ mT. At $\aplus$, even removing the core requirement entirely leaves a minimum worst-case outer rms above $10.36$ mT, exceeding the $9.50$ mT limit. The problem is infeasible. Conversely, dropping the outer limit and reoptimizing for the core gives a minimum above $2.29$ mT, more than four times the feasible core value for $\aminus$. The two relaxed minima use different shapes.
+
+Does the exclusion arise because a single shape must work across different linearizations? With only the 29 mm boundary limit imposed, we repeated the outer-band minimization for each of the seven responses separately. Each response could use its own optimal shape. Even the smallest of the seven minima exceeds 10.08 mT. Thus the reflected target fails the outer requirement in each individual calculation as well.
+Section~\ref{sec:hull} of the supplementary material derives bounds over the whole response family and the continuous boundary. A failure of an optimization algorithm to find a feasible point would by itself be insufficient to exclude a target.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.97\linewidth]{figures/region.pdf}
+\caption{Effect of reversing the vertical displacement. (a) Inner approximation to the feasible set for the linear family, with limits of 29 mm on boundary motion and 0.60 and 9.50 mT on core and outer rms. The radial gap to the outer bound is less than 0.66\% at every angle. The two markers have $|\mathbf a|=10$ mm. (b) Full retained rms on individual surfaces in finite VMEC++ calculations. The two shapes for $\aplus$ were chosen by minimizing the linear core and outer errors separately. Shading marks the core band. The lines connect sampled surfaces.}
+\label{fig:region}
+\end{figure}
+
+\section{Finite fixed-boundary equilibria}\label{sec:test}
+
+\subsection{Comparison at a common magnetic axis}
+
+To test the boundary choices, we use stored finite-amplitude equilibria with the same specified pressure and enclosed-current profiles and fixed toroidal flux. In each calculation the 24 shape coefficients are held fixed. A secant iteration uses only the axis error to adjust the mean major radius and the two translations at each of $n=3$ and $6$. The translation-only comparison sets all 24 shape coefficients to zero and undergoes the same calibration.
+We require the reconstructed axis to agree with its target to within $1\,\mu$m and allow 30 mm of total boundary motion after calibration. The finite outer-band test uses a 10 mT limit. The field norm now includes \emph{all} retained harmonics with nonzero toroidal mode number. Numerical details appear in \supp{sec:grids}.
+
+On the 301-node VMEC++ grid the design for $\aminus$ gives $(\RMS_c,\RMS_o)=(0.54,9.38)$ mT. Reversing the sign and choosing the core-minimizing shape gives $(2.29,25.73)$ mT. Choosing the outer-minimizing shape instead gives $(6.87,10.43)$ mT. Figure~\ref{fig:region}(b) shows where the two choices redistribute the error. Both miss the finite outer limit. These observations apply to two particular shapes. The exclusion in Sec.~\ref{sec:design} applies only to the linear family.
+
+Table~\ref{tab:design} holds the axis $\aminus$ fixed and compares the same non-translational shape with translations alone. On the 801-node grid, shaping reduces the core error by a factor of $8.71$ while lowering the outer error from $14.76$ to $9.40$ mT. The translation-only reference exceeds the outer limit. The shaped core rms of $0.606$ mT lies just above the $0.60$ mT level used to define the linear feasible set. Restricting the finite spectrum to the same $n=3$, $m\le8$ channels still gives $0.601$ mT. Higher toroidal harmonics alone therefore cannot account for the difference. Direct transfer to DESC missed the axis tolerance. Recalibrating the translations in DESC restored the target and gave an eightfold reduction.
+
+\begin{table}[tbp]
+\caption{Core and outer field-strength rms at the common axis $\aminus$. The gain is the ratio of the two core values using unrounded data. Both VMEC++ grids use three field periods. The DESC result includes its own translation adjustment.}
+\label{tab:design}
+\centering
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{Core rms (mT)}&&\multicolumn{2}{c}{Outer rms (mT)}\\
+\cmidrule(lr){2-3}\cmidrule(l){5-6}
+Calculation & Translations & Shaped & Gain & Translations & Shaped\\
+\midrule
+VMEC++ 301 &4.71&0.539&8.74&14.73&9.38\\
+VMEC++ 801 &5.28&0.606&8.71&14.76&9.40\\
+DESC       &4.39&0.543&8.08&14.81&9.20\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Current redistribution}
+
+On each stored layer we subtract the toroidal mean of the toroidal current density $J_\phi$ at fixed \emph{geometric} poloidal angle and take the angular rms of the remainder. Figure~\ref{fig:tradeoff} compares this diagnostic with the field-strength error. On the 801-node grid, the maximum over $0.30\le\rho\le0.95$ rises from $9.98$ to $38.8$ kA\,m$^{-2}$. The strongest peak for the shaped case occurs near $\rho=0.61$, where the recorded safety factor is close to unity.
+
+The size of the peaks is resolution sensitive. On the 301-node grid the corresponding maxima are $5.83$ and $23.7$ kA\,m$^{-2}$. These calculations cannot determine the limiting current structure at a rational surface~\cite{current}. An alternative boundary chosen with a linear current constraint brings the maximum down to $9.64$ kA\,m$^{-2}$ on the 801-node grid. Its core rms of $1.34$ mT and gain of $3.94$ miss the design targets of $1.30$ mT and a fourfold reduction. This trade-off illustrates why a field-strength objective alone is insufficient for boundary selection.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.97\linewidth]{figures/tradeoff.pdf}
+\caption{Field and current profiles at the same $\aminus$ target on the 801-node grid. (a) Surface rms in Boozer angles, with the core band shaded. (b) Toroidally varying part of $J_\phi$ in geometric angles on the stored outer layers. The vertical scales and angular coordinates differ. The alternative with a current constraint reduces the largest peaks but gives a smaller gain in core field quality.}
+\label{fig:tradeoff}
+\end{figure}
+
+\subsection{A test using the signed spectrum}\label{sec:diagnostic}
+
+Agreement of two scalar rms values can conceal disagreement of the underlying harmonics. For the boundary actually used in a finite calculation, let $z$ collect the signed core coefficients at $n=3$, $0\le m\le8$, with square roots of the angular and flux weights included. Let $z_i$ be the corresponding response of the $i$th linear model to the actual fundamental boundary coefficients. We keep the translations fixed at their applied values. A direct test of the response family is the distance
+\begin{equation}
+   \delta_B=\min_{\lambda_i\ge0,\;\sum_i\lambda_i=1}
+     \left\| z-\sum_i\lambda_i z_i\right\|_2 .
+   \label{distance}
+\end{equation}
+Any unit vector $v$ in the signed data space gives the lower bound
+$\delta_B\ge\min_i v^T(z-z_i)$. On the 801-node grid, the unit residual relative to the 601-node linear model attains equality in both comparisons. The distances are $201\,\mu$T for translations alone and $78\,\mu$T after shaping. Thus neither spectrum is reproduced by any mixture, even if the mixture can be chosen separately for each boundary.
+
+For a test with uncertain inputs one would compare $\delta_B$ with an independently justified tolerance in the same norm. Nonlinear response, changes in resolution, and errors in the representation of the reference could all contribute to the distances found here. These two values do not provide a uniform tolerance for new designs.
+
+The converse inference, from sparse radial observations to a necessary field error, also requires care. For example, in a conditional analytic continuation calculation the twelve core radii alone admit a radial profile with the same prescribed axis, zero signal at the sampled core radii, and a smaller analytic norm than a fit to the field. If both fields must also match the signed spectrum at $\rho=0.06$, suppressing the sampled core signal requires a much larger analytic norm than fitting it. Much of the distinction comes from radial interpolation alone. The test and its dependence on regularity are given in \supp{sec:samples}.
+
+\section{Implications for fusion design}\label{sec:end}
+
+\subsection{Choosing an axis and allocating boundary motion}
+
+QSR identifies an obstruction to exact strong quasisymmetry. The penalty calculation asks what the equilibrium equations require of a specific observable when the axis moves. For a circular reference satisfying the rank conditions, Eq.~\eqref{null} gives a starting direction for a search over axes. For a unit direction $\hat d$ with positive cost and a tube rms budget $B_{\rm tol}$, Eq.~\eqref{metric} gives the amplitude limit in the projected cubic model,
+\[
+ |\mathbf a|_{\max}(\hat d)=
+ \frac{\Rax B_{\rm tol}}{\Bax\sqrt{\hat d^{\,T}Q_R\hat d}} .
+\]
+The four local derivatives suffice to select the limiting direction as $R\to0$. Evaluating the amplitude at a specified radius requires the full matrix $Q_R$. If the two terms in Eq.~\eqref{geometricdrive} cancel, the leading cost falls by one power of the observation radius. The width in Eq.~\eqref{angle} describes how rapidly this benefit is lost as the axis direction changes. Transferring the limit to a finite displacement requires control of both corrections in Eq.~\eqref{correction}.
+
+For the three-period example, the local direction attains 99.07\% of the maximum axis amplitude in the constrained linear family. The local choice of direction uses no boundary response matrices. A practical search could start in that direction, vary the angle and reoptimize the boundary at each trial amplitude. Imposing an outer-band constraint during this search prevents a reduction in core error at the expense of an unacceptable outer field. The resulting angular interval describes freedom to redesign the boundary. Tolerances for errors in a chosen coil set require its own sensitivity calculation~\cite{shape}.
+
+\subsection{When does an exclusion survive model error?}
+
+The reflected 10 mm target illustrates how to turn a field budget into a test of the required model accuracy. Suppose every design under consideration has a representative in the linear model at the same target, with the boundary limit respected. For a common shape required to work across a family, the representative must also be common. Let $L$ be a lower bound on the minimum outer rms in this relaxed model. If the corresponding outer spectra differ by at most $\epsilon$ in the same weighted norm, uniformly over controls and responses, then
+\[
+    \inf_{\rm designs}\ \sup_{\rm responses}\RMS_o
+       \ \ge\ [L-\epsilon]_+ .
+\]
+Indeed, the reverse triangle inequality holds for each response, hence also after taking the supremum and then the infimum. The same argument applies to one specified response. Extra orthogonal harmonics in the field being tested can only strengthen this lower bound.
+
+With the 29 mm boundary limit, the common-shape lower bound exceeds 10.36 mT. An error bound of 0.86 mT would therefore suffice to preserve exclusion at 9.50 mT for that family. The seven separate optimizations in Sec.~\ref{sec:design} give a smaller sufficient allowance of 0.58 mT if the applicable model is one of the seven but its identity is unknown. This latter argument does not cover arbitrary interior mixtures. Neither allowance is an estimate of the actual error. The finite calculations permit additional boundary motion, and the two signed discrepancies in Sec.~\ref{sec:diagnostic} concern the core at particular applied inputs. They cannot justify a uniform outer-band bound.
+
+\subsection{From a field target to confinement}
+
+At the selected axis, the shaped equilibrium on the finest grid reduces the core rms by a factor of 8.71. The residual of 0.606 mT still exceeds the 0.60 mT linear design level. A simultaneous increase in the toroidally varying current density gives a separate reason to revisit the boundary. Before carrying such a candidate into a reactor study, the equilibrium calculation should include a self-consistent bootstrap current and a stability assessment. Optimization with bootstrap-current consistency and energetic-particle confinement has been demonstrated for quasisymmetric stellarators~\cite{bootstrap}.
+
+A device study must also restrict the controls to fields attainable with coils. Calculations with explicit electromagnetic coils~\cite{wechsung} and simultaneous optimization of coils and fixed-boundary equilibria~\cite{jorge} provide ways to address this step. The distinction between QA and the broader condition of omnigenity~\cite{Cary,LC} further limits what a QA penalty alone can say about particle orbits. If alpha-particle retention is the objective, direct fast-ion calculations~\cite{fast} should test the shortlisted configurations. The present result supplies a criterion for choosing and rejecting axis targets under stated magnetic constraints. It gives no quantitative prediction of fusion power or confinement time.
+
+\section*{Supplementary material}
+The supplementary material derives the local equations and the radius laws, describes the bounds for continuous mixtures of boundary responses, and gives the finite-displacement and radial-sampling estimates.
+
+\section*{Data availability}
+The numerical inputs, spectra, current profiles, figure data, and verification programs used here are collected in the
+\href{https://github.com/HengyuLi-Ozaki-lab/quasisymmetry-rigidity-theorem/tree/penalty-paper/penalty}{accompanying computational archive}.
+Verification starts from the deposited numerical records. It does not repeat the equilibrium solves.
+
+\section*{Use of computational tools}
+OpenAI Codex assisted with derivations, software implementation and testing, figure preparation, and drafting and editing the manuscript.

@@ -1,0 +1,697 @@
+{
+  "registration": "3a7ac4c4215a4019600b65178681f4dd3ffc058dcc515580076fe410af8c890f",
+  "input": "086e2944552b403af1f9e8bb788871dd9246e4fd733f1425aa6128cbd43be502",
+  "q": 1.7272727272727277,
+  "records": {
+    "2.5": {
+      "omega": 0.40352588173604553,
+      "power": 2.4781557894076305,
+      "values": [
+        {
+          "N": 4,
+          "basis": "Gauss",
+          "derivative_over_N": -3.1333122392709627,
+          "continuous_times_NqN": [
+            0.01796828396821262,
+            0.19293494071079775
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.040412700194135905,
+            0.3791590375553181
+          ],
+          "nodal_relative_error": 7.41165433331954e-16
+        },
+        {
+          "N": 4,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.656518263381377,
+          "continuous_times_NqN": [
+            0.02250397696483469,
+            0.23832183672806828
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04379576702784807,
+            0.4050674484695621
+          ],
+          "nodal_relative_error": 6.176378611099616e-16
+        },
+        {
+          "N": 8,
+          "basis": "Gauss",
+          "derivative_over_N": -3.484362174679143,
+          "continuous_times_NqN": [
+            0.01694576221165213,
+            0.1727015022873113
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.03760067748792843,
+            0.33421763682085864
+          ],
+          "nodal_relative_error": 4.398124920303881e-15
+        },
+        {
+          "N": 8,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.748805413970173,
+          "continuous_times_NqN": [
+            0.022495629184153255,
+            0.22859118267144174
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04351563115428374,
+            0.3856197963052025
+          ],
+          "nodal_relative_error": 5.222773342860858e-15
+        },
+        {
+          "N": 12,
+          "basis": "Gauss",
+          "derivative_over_N": -3.5809073783246155,
+          "continuous_times_NqN": [
+            0.016719393637595368,
+            0.167936907308209
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.03691834625811517,
+            0.3232493918733159
+          ],
+          "nodal_relative_error": 1.4068865757969083e-14
+        },
+        {
+          "N": 12,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.7499849201017494,
+          "continuous_times_NqN": [
+            0.022560781825314,
+            0.2263384157292792
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04359379396050422,
+            0.38122345222286697
+          ],
+          "nodal_relative_error": 9.78703704902197e-15
+        },
+        {
+          "N": 16,
+          "basis": "Gauss",
+          "derivative_over_N": -3.6256425463053237,
+          "continuous_times_NqN": [
+            0.01662261157930577,
+            0.16581891473025104
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.03661295632534679,
+            0.3182951774237013
+          ],
+          "nodal_relative_error": 9.187951507157508e-15
+        },
+        {
+          "N": 16,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.7499998096679397,
+          "continuous_times_NqN": [
+            0.022591421537562606,
+            0.22521430212592852
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04363628850720451,
+            0.37909695895852474
+          ],
+          "nodal_relative_error": 2.7223560021207433e-14
+        },
+        {
+          "N": 24,
+          "basis": "Gauss",
+          "derivative_over_N": -3.6685798994029626,
+          "continuous_times_NqN": [
+            0.01653453838260893,
+            0.16384372923229293
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.036326268045476985,
+            0.3136262766715988
+          ],
+          "nodal_relative_error": 4.886751689884978e-14
+        },
+        {
+          "N": 24,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.7499999999696807,
+          "continuous_times_NqN": [
+            0.022619688785505764,
+            0.2240800928192006
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04367894604411911,
+            0.3769973039428168
+          ],
+          "nodal_relative_error": 4.0442082950772227e-14
+        },
+        {
+          "N": 32,
+          "basis": "Gauss",
+          "derivative_over_N": -3.68945781100966,
+          "continuous_times_NqN": [
+            0.016493423299611964,
+            0.16290425977465958
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.03618913099178008,
+            0.31138767377981763
+          ],
+          "nodal_relative_error": 1.1473404782317818e-14
+        },
+        {
+          "N": 32,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.7499999999999925,
+          "continuous_times_NqN": [
+            0.022632917643050844,
+            0.22350910654717474
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.0437003047623654,
+            0.3759571050219873
+          ],
+          "nodal_relative_error": 2.5032883161420694e-14
+        },
+        {
+          "N": 48,
+          "basis": "Gauss",
+          "derivative_over_N": -3.7099742821614936,
+          "continuous_times_NqN": [
+            0.016454114617847144,
+            0.16199454667705937
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.03605579755967697,
+            0.3092081610396698
+          ],
+          "nodal_relative_error": 4.4918025285291756e-13
+        },
+        {
+          "N": 48,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.749999999999998,
+          "continuous_times_NqN": [
+            0.02264554320169265,
+            0.2229355648344204
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.043721683115623855,
+            0.37492324442793695
+          ],
+          "nodal_relative_error": 1.0230439922628728e-13
+        },
+        {
+          "N": 64,
+          "basis": "Gauss",
+          "derivative_over_N": -3.720103299299131,
+          "continuous_times_NqN": [
+            0.016435109384817816,
+            0.1615503719767795
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.03599048971715958,
+            0.30813957358984
+          ],
+          "nodal_relative_error": 3.993159378865006e-13
+        },
+        {
+          "N": 64,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.7499999999999973,
+          "continuous_times_NqN": [
+            0.022651629671599168,
+            0.22264784274376465
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.043732379663560764,
+            0.374408673103388
+          ],
+          "nodal_relative_error": 1.4698746179871188e-13
+        }
+      ]
+    },
+    "4.0": {
+      "omega": 0.6057520525968557,
+      "power": 1.6508404646967443,
+      "values": [
+        {
+          "N": 4,
+          "basis": "Gauss",
+          "derivative_over_N": -3.1333122392709627,
+          "continuous_times_NqN": [
+            0.01796828396821262,
+            0.19293494071079775
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04026965641670017,
+            0.37781697575988543
+          ],
+          "nodal_relative_error": 7.41165433331954e-16
+        },
+        {
+          "N": 4,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.656518263381377,
+          "continuous_times_NqN": [
+            0.02250397696483469,
+            0.23832183672806828
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04379576702784806,
+            0.40506744846956205
+          ],
+          "nodal_relative_error": 6.176378611099616e-16
+        },
+        {
+          "N": 8,
+          "basis": "Gauss",
+          "derivative_over_N": -3.484362174679143,
+          "continuous_times_NqN": [
+            0.01694576221165213,
+            0.1727015022873113
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.03748307100070287,
+            0.33317227900123025
+          ],
+          "nodal_relative_error": 4.398124920303881e-15
+        },
+        {
+          "N": 8,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.748805413970173,
+          "continuous_times_NqN": [
+            0.022495629184153255,
+            0.22859118267144174
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04351563115428374,
+            0.38561979630520216
+          ],
+          "nodal_relative_error": 5.222773342860858e-15
+        },
+        {
+          "N": 12,
+          "basis": "Gauss",
+          "derivative_over_N": -3.5809073783246155,
+          "continuous_times_NqN": [
+            0.016719393637595368,
+            0.167936907308209
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.03680792857725053,
+            0.3222825975336663
+          ],
+          "nodal_relative_error": 1.4068865757969083e-14
+        },
+        {
+          "N": 12,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.7499849201017494,
+          "continuous_times_NqN": [
+            0.022560781825314,
+            0.2263384157292792
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04359379396050415,
+            0.3812234522228668
+          ],
+          "nodal_relative_error": 9.78703704902197e-15
+        },
+        {
+          "N": 16,
+          "basis": "Gauss",
+          "derivative_over_N": -3.6256425463053237,
+          "continuous_times_NqN": [
+            0.01662261157930577,
+            0.16581891473025104
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.03650583126891797,
+            0.31736388445354236
+          ],
+          "nodal_relative_error": 9.187951507157508e-15
+        },
+        {
+          "N": 16,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.7499998096679397,
+          "continuous_times_NqN": [
+            0.022591421537562606,
+            0.22521430212592852
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04363628850720447,
+            0.37909695895852435
+          ],
+          "nodal_relative_error": 2.7223560021207433e-14
+        },
+        {
+          "N": 24,
+          "basis": "Gauss",
+          "derivative_over_N": -3.6685798994029626,
+          "continuous_times_NqN": [
+            0.01653453838260893,
+            0.16384372923229293
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.03622226362748165,
+            0.31272834467559985
+          ],
+          "nodal_relative_error": 4.886751689884978e-14
+        },
+        {
+          "N": 24,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.7499999999696807,
+          "continuous_times_NqN": [
+            0.022619688785505764,
+            0.2240800928192006
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.043678946044119024,
+            0.3769973039428162
+          ],
+          "nodal_relative_error": 4.0442082950772227e-14
+        },
+        {
+          "N": 32,
+          "basis": "Gauss",
+          "derivative_over_N": -3.68945781100966,
+          "continuous_times_NqN": [
+            0.016493423299611964,
+            0.16290425977465958
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.03608662756920567,
+            0.3105056879062922
+          ],
+          "nodal_relative_error": 1.1473404782317818e-14
+        },
+        {
+          "N": 32,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.7499999999999925,
+          "continuous_times_NqN": [
+            0.022632917643050844,
+            0.22350910654717474
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04370030476236531,
+            0.3759571050219867
+          ],
+          "nodal_relative_error": 2.5032883161420694e-14
+        },
+        {
+          "N": 48,
+          "basis": "Gauss",
+          "derivative_over_N": -3.7099742821614936,
+          "continuous_times_NqN": [
+            0.016454114617847144,
+            0.16199454667705937
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.035954757916265324,
+            0.3083416628772117
+          ],
+          "nodal_relative_error": 4.4918025285291756e-13
+        },
+        {
+          "N": 48,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.749999999999998,
+          "continuous_times_NqN": [
+            0.02264554320169265,
+            0.2229355648344204
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04372168311562373,
+            0.3749232444279358
+          ],
+          "nodal_relative_error": 1.0230439922628728e-13
+        },
+        {
+          "N": 64,
+          "basis": "Gauss",
+          "derivative_over_N": -3.720103299299131,
+          "continuous_times_NqN": [
+            0.016435109384817816,
+            0.1615503719767795
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.03589016850059677,
+            0.307280653993674
+          ],
+          "nodal_relative_error": 3.993159378865006e-13
+        },
+        {
+          "N": 64,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.7499999999999973,
+          "continuous_times_NqN": [
+            0.022651629671599168,
+            0.22264784274376465
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04373237966356059,
+            0.3744086731033863
+          ],
+          "nodal_relative_error": 1.4698746179871188e-13
+        }
+      ]
+    },
+    "8.0": {
+      "omega": 0.7371680350645704,
+      "power": 1.3565428130811552,
+      "values": [
+        {
+          "N": 4,
+          "basis": "Gauss",
+          "derivative_over_N": -3.1333122392709627,
+          "continuous_times_NqN": [
+            0.01796828396821262,
+            0.19293494071079775
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04024558266400214,
+            0.37759111159195125
+          ],
+          "nodal_relative_error": 7.41165433331954e-16
+        },
+        {
+          "N": 4,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.656518263381377,
+          "continuous_times_NqN": [
+            0.02250397696483469,
+            0.23832183672806828
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04379576702784806,
+            0.40506744846956205
+          ],
+          "nodal_relative_error": 6.176378611099616e-16
+        },
+        {
+          "N": 8,
+          "basis": "Gauss",
+          "derivative_over_N": -3.484362174679143,
+          "continuous_times_NqN": [
+            0.01694576221165213,
+            0.1727015022873113
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.03746351221690391,
+            0.3329984286629623
+          ],
+          "nodal_relative_error": 4.398124920303881e-15
+        },
+        {
+          "N": 8,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.748805413970173,
+          "continuous_times_NqN": [
+            0.022495629184153255,
+            0.22859118267144174
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04351563115428374,
+            0.38561979630520216
+          ],
+          "nodal_relative_error": 5.222773342860858e-15
+        },
+        {
+          "N": 12,
+          "basis": "Gauss",
+          "derivative_over_N": -3.5809073783246155,
+          "continuous_times_NqN": [
+            0.016719393637595368,
+            0.167936907308209
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.036789550080676456,
+            0.3221216792249324
+          ],
+          "nodal_relative_error": 1.4068865757969083e-14
+        },
+        {
+          "N": 12,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.7499849201017494,
+          "continuous_times_NqN": [
+            0.022560781825314,
+            0.2263384157292792
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04359379396050415,
+            0.3812234522228668
+          ],
+          "nodal_relative_error": 9.78703704902197e-15
+        },
+        {
+          "N": 16,
+          "basis": "Gauss",
+          "derivative_over_N": -3.6256425463053237,
+          "continuous_times_NqN": [
+            0.01662261157930577,
+            0.16581891473025104
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.03648799432872557,
+            0.3172088187988385
+          ],
+          "nodal_relative_error": 9.187951507157508e-15
+        },
+        {
+          "N": 16,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.7499998096679397,
+          "continuous_times_NqN": [
+            0.022591421537562606,
+            0.22521430212592852
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04363628850720447,
+            0.37909695895852435
+          ],
+          "nodal_relative_error": 2.7223560021207433e-14
+        },
+        {
+          "N": 24,
+          "basis": "Gauss",
+          "derivative_over_N": -3.6685798994029626,
+          "continuous_times_NqN": [
+            0.01653453838260893,
+            0.16384372923229293
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.03620494052872724,
+            0.312578784061337
+          ],
+          "nodal_relative_error": 4.886751689884978e-14
+        },
+        {
+          "N": 24,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.7499999999696807,
+          "continuous_times_NqN": [
+            0.022619688785505764,
+            0.2240800928192006
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.043678946044119024,
+            0.3769973039428162
+          ],
+          "nodal_relative_error": 4.0442082950772227e-14
+        },
+        {
+          "N": 32,
+          "basis": "Gauss",
+          "derivative_over_N": -3.68945781100966,
+          "continuous_times_NqN": [
+            0.016493423299611964,
+            0.16290425977465958
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.03606955181558894,
+            0.31035876038824955
+          ],
+          "nodal_relative_error": 1.1473404782317818e-14
+        },
+        {
+          "N": 32,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.7499999999999925,
+          "continuous_times_NqN": [
+            0.022632917643050844,
+            0.22350910654717474
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04370030476236531,
+            0.3759571050219867
+          ],
+          "nodal_relative_error": 2.5032883161420694e-14
+        },
+        {
+          "N": 48,
+          "basis": "Gauss",
+          "derivative_over_N": -3.7099742821614936,
+          "continuous_times_NqN": [
+            0.016454114617847144,
+            0.16199454667705937
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.035937923492470145,
+            0.30819729382767813
+          ],
+          "nodal_relative_error": 4.4918025285291756e-13
+        },
+        {
+          "N": 48,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.749999999999998,
+          "continuous_times_NqN": [
+            0.02264554320169265,
+            0.2229355648344204
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04372168311562373,
+            0.3749232444279358
+          ],
+          "nodal_relative_error": 1.0230439922628728e-13
+        },
+        {
+          "N": 64,
+          "basis": "Gauss",
+          "derivative_over_N": -3.720103299299131,
+          "continuous_times_NqN": [
+            0.016435109384817816,
+            0.1615503719767795
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.03587345256389194,
+            0.3071375372523108
+          ],
+          "nodal_relative_error": 3.993159378865006e-13
+        },
+        {
+          "N": 64,
+          "basis": "Chebyshev",
+          "derivative_over_N": -3.7499999999999973,
+          "continuous_times_NqN": [
+            0.022651629671599168,
+            0.22264784274376465
+          ],
+          "analytic_times_Nq_over_lambda_N": [
+            0.04373237966356059,
+            0.3744086731033863
+          ],
+          "nodal_relative_error": 1.4698746179871188e-13
+        }
+      ]
+    }
+  }
+}

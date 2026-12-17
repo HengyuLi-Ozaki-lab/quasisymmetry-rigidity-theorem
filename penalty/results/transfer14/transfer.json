@@ -1,0 +1,41 @@
+{
+  "label": "transfer14",
+  "arms": {
+    "shaped": {
+      "success": true,
+      "nested": true,
+      "first_mm": 0.1140264252142496,
+      "axis_hi_mm": 0.2832455173456466,
+      "force": 4.0639055342142654e-05,
+      "core_mT": 0.5351986840678822,
+      "outer_mT": 9.36887000198976,
+      "boundary_difference_m": [
+        1.865174681370263e-14,
+        2.6645352591003757e-15
+      ]
+    },
+    "rigid": {
+      "success": false,
+      "nested": true,
+      "first_mm": 0.08889156701218079,
+      "axis_hi_mm": 0.27011008457092156,
+      "force": 6.290180549664307e-06,
+      "core_mT": 4.35301625202186,
+      "outer_mT": 14.698163622362154,
+      "boundary_difference_m": [
+        1.1546319456101628e-14,
+        1.7763568394002505e-15
+      ]
+    }
+  },
+  "gain": 8.133458436287453,
+  "tests": {
+    "exit": false,
+    "force": true,
+    "axis": true,
+    "nested": true,
+    "core": true
+  },
+  "passed": false,
+  "same_axis": false
+}

@@ -1,0 +1,19 @@
+{
+  "name": "core301",
+  "checks": {
+    "axis": true,
+    "peak": true,
+    "force": true,
+    "core": true,
+    "outer": true,
+    "ratio": true
+  },
+  "passed": true,
+  "core_mT": 2.292594936214353,
+  "outer_mT": 25.73426626911502,
+  "ratio_to_original": 4.253232365148361,
+  "axis_hi_um": "0.06278521",
+  "cap_hi_mm": "29.25914721",
+  "geometry": 1496,
+  "input_sha256": "a0d20c5891e43589d766500e8b6881871c7cbb09fe09ee77af761f06e857cd19"
+}

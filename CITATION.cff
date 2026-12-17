@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "For the rigidity theorem cite the preprint below. For magnetic-axis design use penalty/CITATION.cff. Please report the Git revision used."
+type: software
+title: "Quasisymmetry rigidity and magnetic-axis design"
+authors:
+  - family-names: Li
+    given-names: Hengyu
+    affiliation: The University of Tokyo
+repository-code: "https://github.com/HengyuLi-Ozaki-lab/quasisymmetry-rigidity-theorem"
+preferred-citation:
+  type: article
+  title: "Quasisymmetry Rigidity Theorem: From strong quasisymmetry to axisymmetry in toroidal magnetohydrostatic equilibria"
+  authors:
+    - family-names: Li
+      given-names: Hengyu
+      affiliation: The University of Tokyo
+  journal: "arXiv preprint arXiv:2612.27180"
+  year: 2026
+  doi: "10.48550/arXiv.2612.27180"
+  url: "https://arxiv.org/abs/2612.27180"

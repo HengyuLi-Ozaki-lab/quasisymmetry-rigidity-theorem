@@ -1,0 +1,112 @@
+{
+  "compass_sha256": "47bc287e226886dd1062abf8c8ed5985737905f017c6789f1b24eec33be60649",
+  "nominal_lo_mm": "10.158563",
+  "reverse_lo_mm": "2.769652",
+  "reverse_hi_mm": "2.778392",
+  "ratio_lo": "3.656274",
+  "directional": {
+    "all_angles_mm_lo": "2.620491",
+    "all_angles_mm_hi": "2.626208",
+    "best_mm_lo": "10.238000",
+    "best_mm_hi": "10.304621"
+  },
+  "min_outer": [
+    {
+      "names": [
+        "vm601",
+        "vm401",
+        "vm201",
+        "jvp22",
+        "desc18",
+        "desc14",
+        "desc10"
+      ],
+      "outer_lo_mT": "10.3659053",
+      "outer_hi_mT": "10.3659515",
+      "excluded": true,
+      "feasible": false,
+      "width_hi_mT": "0.0000462",
+      "sha256": "a8aed478f09007f55ff791f5febbf1109e6e5ab4c29f848175f779eb41f48022"
+    },
+    {
+      "names": [
+        "vm601"
+      ],
+      "outer_lo_mT": "10.3624593",
+      "outer_hi_mT": "10.3625068",
+      "excluded": true,
+      "feasible": false,
+      "width_hi_mT": "0.0000475",
+      "sha256": "273fbd199ff378970df74765a360d3136708f276effb3a9c96e79d880209f94c"
+    },
+    {
+      "names": [
+        "vm401"
+      ],
+      "outer_lo_mT": "10.3486821",
+      "outer_hi_mT": "10.3487076",
+      "excluded": true,
+      "feasible": false,
+      "width_hi_mT": "0.0000254",
+      "sha256": "763a5fccb04badc11721f95342d43fbade169d394a6968fb4cda8c354f559fa9"
+    },
+    {
+      "names": [
+        "vm201"
+      ],
+      "outer_lo_mT": "10.3231035",
+      "outer_hi_mT": "10.3231115",
+      "excluded": true,
+      "feasible": false,
+      "width_hi_mT": "0.0000079",
+      "sha256": "d0da242487df5b5791218f43bc66bb94f88f562778dc27a703209c27012d4fa8"
+    },
+    {
+      "names": [
+        "jvp22"
+      ],
+      "outer_lo_mT": "10.3635927",
+      "outer_hi_mT": "10.3636033",
+      "excluded": true,
+      "feasible": false,
+      "width_hi_mT": "0.0000106",
+      "sha256": "94a22a78420bc87155f3e938838283a2e84891d0961436d29ce8309251c0f99b"
+    },
+    {
+      "names": [
+        "desc18"
+      ],
+      "outer_lo_mT": "10.3367033",
+      "outer_hi_mT": "10.3367258",
+      "excluded": true,
+      "feasible": false,
+      "width_hi_mT": "0.0000225",
+      "sha256": "ee6e64697b7d4f1049f0a46e5e42c3fadeef1ef1a6efdaf286093847daa07933"
+    },
+    {
+      "names": [
+        "desc14"
+      ],
+      "outer_lo_mT": "10.3194616",
+      "outer_hi_mT": "10.3195038",
+      "excluded": true,
+      "feasible": false,
+      "width_hi_mT": "0.0000422",
+      "sha256": "077fc5b88eda6348ce0da7d45863b8f3052b00b1e603ab323a281ddd54b89823"
+    },
+    {
+      "names": [
+        "desc10"
+      ],
+      "outer_lo_mT": "10.0875147",
+      "outer_hi_mT": "10.0875314",
+      "excluded": true,
+      "feasible": false,
+      "width_hi_mT": "0.0000167",
+      "sha256": "399fddfae8e9dfd65c9d86ce041d95f2c8531a3505907ce2548169f62ae8467b"
+    }
+  ],
+  "gate_individual": true,
+  "gate_joint": true,
+  "gate_width": true
+}

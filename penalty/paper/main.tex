@@ -1,0 +1,76 @@
+% Single-column preprint. The source archive includes main.bbl.
+\documentclass[11pt,a4paper,onecolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,graphicx,xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[final]{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\bibsep}{.42em plus .1em minus .1em}
+\renewcommand{\bibsection}{\section*{References}\addcontentsline{toc}{section}{References}}
+\renewcommand{\bibfont}{\small}
+\definecolor{ink}{RGB}{22,58,83}
+\usepackage[unicode,colorlinks,allcolors=ink,
+ pdftitle={From Quasisymmetry Rigidity to a Penalty Theory for Magnetic-Axis Design},
+ pdfauthor={Li Hengyu},pdfsubject={The cost of breaking quasi-axisymmetry in magnetohydrodynamic equilibria},
+ pdfkeywords={quasisymmetry rigidity, penalty theory, magnetic axis, stellarator design, near-axis expansion},
+ pdfdisplaydoctitle]{hyperref}
+\usepackage{bookmark}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\allowdisplaybreaks[1]
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\op}[1]{\operatorname{#1}}
+\newcommand{\bB}{\mathbf B}
+\newcommand{\bvecm}{\mathbf m}
+\newcommand{\bc}{\mathbf c}
+\newcommand{\bI}{\mathbf 1}
+\newcommand{\jet}{\mathcal J}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\key}[1]{\par\smallskip\noindent\textit{#1}\enspace}
+\newcommand{\aminus}{\mathbf a_{-}}
+\newcommand{\aplus}{\mathbf a_{+}}
+\newcommand{\Bax}{B_{\rm ax}}
+\newcommand{\Rax}{R_{\rm ax}}
+\newcommand{\RMS}{\mathcal B}
+\newcommand{\Ec}{E_R^{\star}}
+\newcommand{\supp}[1]{Sec.~\ref{#1} of the supplementary material}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+
+\title{From Quasisymmetry Rigidity\\to a Penalty Theory for Magnetic-Axis Design}
+\author{Li Hengyu\\[3pt]
+  \small\textit{The University of Tokyo}\\[-1pt]
+  \small\href{mailto:li-hengyu@g.ecc.u-tokyo.ac.jp}{li-hengyu@g.ecc.u-tokyo.ac.jp}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Quasisymmetry Rigidity Theorem excludes noncircular magnetic axes in a class of toroidal equilibria with exact strong quasisymmetry. We study the quantitative design problem that arises when a noncircular axis is prescribed and boundary shaping is limited.
+We define the penalty for breaking quasi-axisymmetry as the minimum root-mean-square variation of field strength in the toroidal Boozer angle over a specified radial region, with the axis held fixed.
+Near a circular axis, four equilibrium derivatives select a displacement for which the curvature and torsion contributions cancel at leading order.
+Under rank and nonresonance conditions, this cancellation raises the leading power of the observation radius from two to three in a cubic model of the first variation.
+For a three-period perturbation of a 15 MA axisymmetric tokamak equilibrium, the selected direction attains 99.07\% of the largest axis amplitude in a linear model with bounded shaping shared across radii and responses. Reversing only the vertical displacement reduces the attainable amplitude from 10.16 to 2.78 mm.
+At the selected 10 mm target, shaping reduces the core variation from 5.28 to 0.606 mT on the finest fixed-boundary grid, while the peak rms variation of the toroidal current density nearly quadruples.
+The penalty can therefore guide axis selection and test whether the available shaping suffices to meet a field budget. The linear responses fail to reproduce the signed spectra of the finite equilibria, so exclusions remain conditional on the model.
+\end{abstract}
+
+\input{article}
+\clearpage
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\clearpage
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}
+\input{supplement}
+\end{document}

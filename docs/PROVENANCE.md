@@ -1,5 +1,13 @@
 # Provenance and verification scope
 
+## Papers and AI assistance
+
+The [QSR preprint](https://arxiv.org/abs/2612.27180) and its formal verification materials are accompanied by a [second manuscript on magnetic-axis design](../penalty/README.md). The archived manuscripts and their sources are preserved from [the QSR revision](https://github.com/HengyuLi-Ozaki-lab/quasisymmetry-rigidity-theorem/tree/9b2ac23e9359471b53696f43d440c3665620d3bd/paper) and [the penalty revision](https://github.com/HengyuLi-Ozaki-lab/quasisymmetry-rigidity-theorem/tree/daa6ef50ebad419a3381e72c795e43ffc0ebb49f/penalty/paper).
+
+The author used OpenAI GPT-6.3 Astra through Codex to assist with mathematical derivations, computational checks and manuscript preparation. For QSR, this included developing Lean 4 proofs, diagnosing proof failures and running the verification procedures. The evidence for the formal result comes from the Lean kernel checks recorded below. Independent reproduction on a different machine remains open.
+
+The [penalty computations](../penalty/REPRODUCE.md) have their own [checksums](../penalty/SHA256SUMS) and [run record](../penalty/REPLAY.txt). The QSR kernel checks cover the formal rigidity theorem. The quantitative estimates and numerical design results in the second paper have a separate scope of verification.
+
 ## Source identity
 
 The source archive used to prepare the formal distribution was `qsr-a197-verification-1.tar.gz`. The archive itself is not required to rebuild the theorem from this checkout.

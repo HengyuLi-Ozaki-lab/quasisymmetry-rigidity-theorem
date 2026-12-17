@@ -1,0 +1,213 @@
+% The arXiv copy carries the supporting derivations in the same PDF.
+\setcounter{section}{0}
+\setcounter{equation}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theHsection}{supp.\arabic{section}}
+\renewcommand{\theHequation}{supp.\arabic{equation}}
+\renewcommand{\theHfigure}{supp.\arabic{figure}}
+\renewcommand{\theHtable}{supp.\arabic{table}}
+\pdfbookmark[0]{Supplementary material}{supplementstart}
+\begin{center}
+ \large\bfseries Supplementary material\\[4pt]
+ \normalsize From Quasisymmetry Rigidity to a Penalty Theory for Magnetic-Axis Design
+\end{center}
+\noindent
+Section~\ref{sec:proof} derives the two principal costs directly from the three compatibility equations.
+Sections~\ref{sec:hull} and \ref{sec:grids} give the design calculation and the tests on finite equilibria.
+Section~\ref{sec:geometryproof} gives the curvature and torsion formula. Section~\ref{sec:finite} obtains the three equations and bounds their residual.
+Sections~\ref{sec:tube}--\ref{sec:samples} treat higher radial orders and incomplete radial observations.
+
+\section{Radial moments and the two principal costs}\label{sec:proof}
+
+\subsection{Orthogonal radial profiles}
+
+The order of the ten scalar entries of $y$ in Eq.~\eqref{rows} is
+$0,11c,11s,20,22c,22s,31c,31s,33c,33s$, with $c,s$ denoting the two real components.
+For two entries in the same angular channel $m$, with radial powers $j$ and $k$, the Gram entry is $2w_m R^{j+k}/(j+k+2)$, where $w_0=1/2$ and $w_m=1/4$ for each component with $m>0$. All cross-channel entries vanish. The matrix is positive definite on a tube of nonzero radius. Minimizing the quadratic objective gives
+\[
+ y_{\rm opt}=-G_R^{-1}H^T S_R^{-1} Dd,\qquad S_R=HG_R^{-1}H^T .
+\]
+With a residual $e$ replace $Dd$ by $Dd-e$. The reverse triangle inequality, followed by integration of the remainder bound, gives Eq.~\eqref{correction}.
+
+The variable $x=(r/R)^2$ has unit weight on $[0,1]$. Completing the square in the two channels with more than one radial order gives
+\begin{align}
+ E_R(f^{(3)})^2={}&
+ \frac12\left(y_0+\frac{R^2}{2}y_{20}\right)^2
+ +\frac{R^4}{24}y_{20}^2+\frac{R^4}{12}|y_{22}|^2 \notag\\
+ &+\frac{R^2}{8}\left|y_{11}+\frac{2R^2}{3}y_{31}\right|^2
+ +\frac{R^6}{144}|y_{31}|^2+\frac{R^6}{16}|y_{33}|^2 .
+ \label{orth}
+\end{align}
+The two projections correspond to removing a constant from $x$ with weights $1$ and $x$, respectively. Equation~\eqref{orth} shows explicitly how the lower-order coefficients enter the minimization.
+
+\subsection{The direction with cubic cost}
+
+Write $[U]=UU^T$ for a column or block of columns in this subsection. The inverse of the diagonal form in Eq.~\eqref{orth} gives
+\begin{align}
+ R^6 S_R={}&144[H_{31}-2R^2H_{11}/3]+16[H_{33}]
+       +R^2\big(24[H_{20}-R^2H_0/2]+12[H_{22}]\big)\notag\\
+       &+8R^4[H_{11}]+2R^6[H_0].
+ \label{dualform}
+\end{align}
+Let $U_3=144[H_{31}]+16[H_{33}]$ and
+$\mathcal H=24+12|H_{22}^Tw_*|^2$. The constant part $U_3$ is positive definite on the cubic plane. In the remaining direction, $w_*^T(R^6S_R)w_*=\mathcal H R^2+O(R^4)$ and the mixed block is $O(R^2)$. In an orthonormal basis ending in $w_*/|w_*|$, the scalar Schur complement is $\mathcal H R^2/|w_*|^2+O(R^4)$. Thus
+\[
+ S_R^{-1}=R^4w_*w_*^T/\mathcal H+O(R^6),\qquad
+ Q_R=R^4 b_2b_2^T/\mathcal H+O(R^6).
+\]
+As $Dt$ lies in the cubic plane, inverting the block on that plane gives
+\[
+ t^TQ_Rt=R^6(Dt)^TU_3^+(Dt)+O(R^8),\qquad
+ c_2=\frac{|b_2|}{\sqrt{\mathcal H}},\qquad c_3=\sqrt{(Dt)^TU_3^+(Dt)} ,
+\]
+where $+$ denotes the Moore--Penrose inverse. Both constants are positive under the stated ranks. In the orthonormal basis $(b_2/|b_2|,t)$ the off-diagonal entry of $Q_R$ is $O(R^6)$. Its effect on the smaller eigenvalue is $O(R^8)$, and the angle of the minimizing eigenvector relative to $t$ is $O(R^2)$. These estimates prove Eqs.~\eqref{powers} and \eqref{angle} by substitution. For the 15 MA reference at $n=3$, $c_2\simeq7.41$ and $c_3\simeq6.71$. At leading order an angular error $(c_3/c_2)R\simeq0.91R$ radians increases the minimum rms by a factor $\sqrt{2}$.
+
+These statements take an exact limiting direction when $R\to0$. For any \emph{fixed} rounding of $t$ with nonzero $b_2^Tt_{\rm rounded}$, the quadratic term eventually dominates. The design calculation uses its stored finite decimals, while Fig.~\ref{fig:local}(b) evaluates Eq.~\eqref{metric} along the direction computed from the local rows.
+
+\subsection{One surface, several surfaces, and restricted shaping}
+
+A surface observation can cancel exactly in the cubic model. At a single positive $r$, cancellation requires $y_{22}=y_{33}=0$, $y_0=-r^2y_{20}$, and $y_{11}=-r^2y_{31}$. It is possible precisely when
+\[
+  -Dd\ \in\ \operatorname{range}[H_{20}-r^2H_0,\ H_{31}-r^2H_{11}] .
+\]
+The matrix is invertible at sufficiently small $r$ by hypothesis. At a zero of its determinant the direction matters. In the central example the matrix loses rank near $r=0.118$.
+Two distinct positive radii suffice to recover all ten coefficients of a cubic signal. Higher powers remove this uniqueness.
+
+More generally, let $F$ give the weighted observations at all radii, $y_p$ solve $Hy_p=-Dd$, and let the columns of $V$ span $\ker H$. Without other restrictions the minimum is the length of the component of $Fy_p$ orthogonal to the range of $FV$. For a common free vector in a nonempty compact convex set $K$ the exact formula is
+\[
+ \min_{u\in K}\norm{Fy_p+FVu}_2
+ =\max_{\norm v_2\le1}\left(v^TFy_p-h_K(-V^TF^Tv)\right),
+ \qquad h_K(z)=\max_{u\in K}z^Tu .
+\]
+Every test vector gives a lower bound. The unit direction of the closest point in the convex image attains it by the projection inequality, with $v=0$ sufficient if the origin is feasible. The observation matrices must be stacked before minimizing.
+
+\section{Bounds for boundary shaping over a family of responses}\label{sec:hull}
+
+\subsection{Fields, displacements, and calibration}
+
+Use 10 mm as the length unit and 10 mT as the field unit in this section. Thus the numerical entries of a field response in T/m need no conversion. Put $a=\mathbf a/(10\,{\rm mm})$ and let $u$ be the 26 boundary coefficients. At fixed boundary label $\vartheta$ (increasing downward) the displacement in these units is
+\[
+ \begin{pmatrix}\Delta R_b\\\Delta Z_b\end{pmatrix}\bigg/(10\,{\rm mm})
+ =P_\vartheta(u)\begin{pmatrix}\cos3\phi\\\sin3\phi\end{pmatrix},
+ \qquad g(u)=\max_\vartheta\|P_\vartheta(u)\|_2 .
+\]
+The diagonal entries of $P_\vartheta$ are cosine series of order six, including the two constant translations. The off-diagonal entries are sine series of order six. The matrix norm is its largest singular value. Parseval's identity over $\vartheta$ and $\phi$ gives $\|u\|_2\le2g(u)$, since each scalar coefficient has squared weight at least $1/4$.
+The test limits for core, outer band, and boundary are $(T,S,B_b)=(0.060,0.950,2.90)$ in these units.
+
+Each response has two axis rows $C_i$ and weighted core and outer matrices $Y_i,G_i$. The field matrices output 17 real coefficients per surface with the weights of Eq.~\eqref{tube}, extended to eight poloidal pairs. The VMEC++ matrices use $(n_s,m_{\rm pol},n_{\rm tor})=(201,14,1),(401,16,1),(601,18,1)$. The columns are the $n=3$ responses to single boundary coefficients divided by the imposed step, respectively 1, 2, and 2 mm. The DESC matrices have $(L,M)=(20,10),(28,14),(36,18),(44,22)$. The last uses direct differentiation of the spectral response. We take the supplied matrices as numerical inputs. Equal weights on the model indices are not assumed.
+
+For nonnegative $\lambda_i$ summing to one, mix each matrix with these weights. Partition $C(\lambda)=[A(\lambda),F(\lambda)]$ into translation and shape blocks, reordering coordinates here for clarity. The axis constraint gives
+\begin{equation}
+     u_\lambda=(A(\lambda)^{-1}(a-F(\lambda)x),x)=L_\lambda(a,x).
+     \label{calib}
+\end{equation}
+The common $x$ is chosen before the model is specified. The translations depend on that model. Mixing the already calibrated responses would describe a different problem.
+
+\subsection{A finite sufficient test for all mixtures}
+
+For a pair of indices let $\Delta_{ij}$ be the symmetric polarization of $\det A$, so that
+$\Delta_{ii}=\det A_i$ and $2\Delta_{ij}=\det(A_i+A_j)-\det A_i-\det A_j$.
+Set $q_i=a-F_i x$. Since the adjugate is linear for two by two matrices, define
+\[
+ N_{ij}=\tfrac12\big(\operatorname{adj}(A_i)q_j+\operatorname{adj}(A_j)q_i\big),
+ \qquad u_{ij}=(N_{ij}/\Delta_{ij},x).
+\]
+All 28 values $\Delta_{ij}$ are strictly positive in the supplied data. Equation~\eqref{calib} is a convex combination of $u_{ij}$ with weights proportional to $\lambda_i\lambda_j\Delta_{ij}$ over ordered pairs. A peak bound on every pair therefore suffices. To check $g(u_{ij})<B_b$ over the full angle range we test positivity of the first leading principal minor and the determinant of $B_b^2 I-P_\vartheta^T P_\vartheta$. Both are polynomials in $\cos\vartheta$ because the off-diagonal entries of $P_\vartheta$ have a common factor $\sin\vartheta$. Positive Bernstein coefficients on a subdivision of $[-1,1]$ certify positivity.
+
+For the core the analogous combinations are over triples, with vectors
+\begin{equation}
+ v_{ijk}=
+ \frac{\Delta_{ij}Y_k u_{ij}+\Delta_{ik}Y_j u_{ik}+\Delta_{jk}Y_i u_{jk}}
+      {\Delta_{ij}+\Delta_{ik}+\Delta_{jk}} .
+ \label{triples}
+\end{equation}
+Indeed, take weights proportional to $\lambda_i\lambda_j\lambda_k$ times the denominator and sum over ordered triples. Symmetry reduces the checks to 84 triples with repetition. The outer calculation replaces $Y$ by $G$. Upper bounds on the norms of all these vectors suffice by convexity. They need not be necessary.
+
+\subsection{Lower bounds from supporting planes}
+
+Write $L_i$ for the vertex map in Eq.~\eqref{calib}. Each unit-ball vector $v$ gives the linear lower support $v^T Y_i L_i$ of the core norm, and likewise for the outer norm. For the peak take $p^T P_\vartheta(L_i(\cdot))q$ with two unit vectors $p,q$ and any label $\vartheta$. Add such supports with nonnegative multipliers of total masses $\alpha,\beta,\gamma$, respectively. Denote the resulting row by $(l_a,l_x)$. For every feasible pair,
+\begin{equation}
+ l_a a\le \alpha T+\beta S+B_b\big(\gamma+2\|l_x\|_2\big).
+ \label{plane}
+\end{equation}
+The last allowance follows from $\|x\|\le2B_b$ and permits imperfect stationarity in the numerical search. At fixed $a$, solve this inequality for $T$ when $\alpha>0$ or for $S$ when $\beta>0$. An omitted constraint has zero multiplier. In particular, the exclusion of $\aplus$ uses $\alpha=0$, while its core-only comparison uses $\beta=0$.
+
+For the archived decimal matrices and directions these checks use rational arithmetic. Test vectors for field norms are normalized with upper bounds on their lengths. For peak supports, pairs of integers $(p,q)$ specify exact points $((p^2-q^2)/(p^2+q^2),2pq/(p^2+q^2))$ on the unit circle. This construction supplies the sines and cosines used in the linear functional. The optimization algorithm supplies candidate controls and multipliers. Acceptance depends only on the inequalities.
+
+\subsection{Comparison with the best axis direction}\label{sec:best}
+
+At fixed budgets, feasible points and their negatives give an inner polygon $K_{\rm in}$. Their normalized supporting planes from Eq.~\eqref{plane} and the opposite planes give an outer polygon $K_{\rm out}$. For the inner polygon shown in Fig.~\ref{fig:region}(a) we used 24 points and their negatives. To bound the relative error on an entire sector, let $z$ run along a chord joining two adjacent points. If the associated normalized rows are $l_1,l_2$, the ratio of the outer to inner radial distances is no greater than $1/\max(l_1z,l_2z)$. The minimum of the denominator occurs at an endpoint or where the two linear functions coincide. The resulting maximum ratio over all chords is below $1.00651$.
+
+Let $L(t)$ be the maximum physical amplitude in the direction used for $\aminus$ and $L_{\max}$ the largest amplitude over \emph{all} directions. The nominal ray intersects the inner and outer polygons at distances bounding $L(t)$. For the global comparison a convex norm has a maximum at a vertex of a bounded polygon. With lengths restored in mm,
+\begin{equation}
+  \max_{v\in{\rm vert}(K_{\rm in})}|v|
+  \ \le L_{\max}\le\
+  \max_{v\in{\rm vert}(K_{\rm out})}|v|.
+ \label{polygon}
+\end{equation}
+The outer polygon is bounded since two independent normals occur with both signs. Compute its vertices by intersecting every pair of nonparallel lines and retaining points satisfying every inequality. Add five more controls and supports successively along the current farthest outer vertex, keeping the budgets unchanged. This gives
+\[
+ \begin{aligned}
+ 10.1585 &< L(t)/{\rm mm} < 10.1587,\\
+ 10.2537 &< L_{\max}/{\rm mm} < 10.2538,\\
+ 0.99071 &< L(t)/L_{\max} < 0.99074 .
+ \end{aligned}
+\]
+For the reflected ray an additional support and feasible point give $2.7759<L(t_{\rm refl})/{\rm mm}<2.7761$. The ratios use unrounded enclosures. The calculations use the stored decimal direction. Its normalized distance from the limiting direction is less than $10^{-14}$ by interval evaluation of Eq.~\eqref{null}. The inner polygon contains a centered disk of radius 2.62 mm, by the minimum distance to its chords. The reciprocal length is a norm on directions extended by homogeneity. Its change under rounding is therefore less than $10^{-14}/(2.62\,{\rm mm})$ by the triangle inequality, leaving every displayed bound unchanged.
+
+To find the angular range at 10 mm, add four feasible points and their supports near the intersections with the unit circle in the scaled coordinates. By symmetry we need only $a_R\ge0$. Parametrize that semicircle by $q(u)=(1-u^2,2u)/(1+u^2)$ for $-1\le u\le1$. Each half-plane $l\cdot q\le1$ gives the quadratic inequality
+\[
+ (1+l_R)u^2-2l_Zu+1-l_R\ge0 .
+\]
+On the sufficient interval of angles in Sec.~\ref{sec:design}, every inequality for the convex hull of feasible points holds. Outside the necessary interval, four subintervals suffice, each violating at least one outer inequality throughout. It suffices to check the two endpoints and any interior stationary point of each quadratic. We enclose the angle $2\arctan u$ at the rational endpoints by alternating series.
+
+An independent numerical implementation evaluates the homogeneous mixture polynomials by finite differences and obtains the outer radius as the reciprocal inradius of the polar polygon. The additional supports refine the global length comparison. The coarser certified polygon is retained in Fig.~\ref{fig:region}(a).
+
+\section{Numerical records and tests on finite equilibria}\label{sec:grids}
+
+\subsection{Reference boundary and profiles}
+
+In metres, the unperturbed boundary is
+\[
+ R_b^{(0)}(\vartheta)=6.2+2.0\cos(\vartheta+0.33\sin\vartheta),
+ \qquad Z_b^{(0)}(\vartheta)=-3.4\sin\vartheta .
+\]
+The boundary label $\vartheta$ increases downward from the outboard midplane, as in Sec.~\ref{sec:hull}. The midplane radii are 4.2 and 8.2 m. At the top, $R_{\rm top}=6.2-2.0\sin(0.33)$ in metres, so the geometric triangularity is $\sin(0.33)$.
+
+At each radial resolution the VMEC++ calculations use common tables of pressure and enclosed toroidal current versus $\rho^2$. The pressure vanishes at the boundary. The reference scales in Eq.~\eqref{flux} use the DESC representation at $(L,M)=(36,18)$. The 10 MA variant enters only the local calculations.
+
+\subsection{Boundary, axis, and field strength}
+
+The VMEC++ version is 0.9.4 and the Boozer transform uses \texttt{booz\_xform} version 0.1.0~\cite{vmec,booz}.
+The finite calculations have $(n_s,m_{\rm pol},n_{\rm tor})=(301,15,4)$ and $(801,20,4)$ with three field periods. Their Boozer truncation parameters are $(32,8)$. These grids differ in angular as well as radial resolution. Both are distinct from the three grids used to form the linear boundary responses. For the DESC calculation the equilibrium resolution is $(L,M,N)=(28,14,2)$ and the computational grid uses $(56,28,5)$. The main and comparison Boozer truncations are $(24,6)$ and $(32,8)$.
+
+The target mean radius is the reference $\Rax$. The five calibrated degrees of freedom are the mean radius of the boundary, the $n=3$ radial and vertical translations, and the corresponding $n=6$ translations. At each step with five-component axis error $e_k$ solve $J_k h=-e_k$ and update
+\[
+ J_{k+1}=J_k+(e_{k+1}-e_k-J_k h)h^T/(h^Th).
+\]
+The stopping criterion for a stored Fourier axis uses the sum of the absolute mean error and, at each positive harmonic, the larger absolute error in its two components. This bounds the pointwise Euclidean error by the triangle inequality. For the 301-node calculations in Fig.~\ref{fig:region}(b) this bound is below $0.13\,\mu$m. With additional mean and second-harmonic translations $(c,u,v)$, the peak displacement is bounded by the fundamental peak plus $|c|+\max(|u|,|v|)$. These checks apply to the respective retained series.
+
+In the VMEC++ spectra the convention is $b_{m,N}\cos(mu-N\zeta)$, $u=-\alpha$. For $m>0$ the two coefficients at $n=3$ in our convention are
+\[
+ (b_{m,-3}+b_{m,3},\ b_{m,-3}-b_{m,3}),
+\]
+and the unpaired coefficient is $b_{0,3}$. For the full angular mean square we sum $b_{m,N}^2/2$ over the nonduplicated modes with $N\ne0$. For interpolation on the positive half-grid, first divide each coefficient by $\rho^{\min(m,3)}$, fit a not-a-knot cubic spline in $\rho^2$, then restore the power. No value is extrapolated to the axis. A second implementation solves the spline continuity equations and synthesizes the field on an angular grid before averaging. The DESC data use the real product basis and are evaluated directly at the specified radii. The weights are $1/2$ at $m=0$ and $1/4$ for the other nonaxisymmetric components.
+
+\subsection{Current comparison and model discrepancy}
+
+The toroidal-current profiles in Fig.~\ref{fig:tradeoff} were obtained after alignment at the geometric poloidal angle about the local axis. The 801-node angular sampling uses $384$ poloidal and $48$ toroidal positions. The reported maximum is over the stored radial layers. The current-limited shape was selected separately by controlling the largest layer rms relative to translations alone on two discrete current responses, at 201 and 401 nodes. This auxiliary design used a 1.20 mT linear core limit, a 10 mT outer limit, and a 29 mm boundary limit. The 801-node comparison uses that fixed shape with new translations. The archive verifies the resulting profiles and field spectra. It does not derive the current response from the field-strength matrices.
+
+For Eq.~\eqref{distance}, put $r_i=z-z_i$ using precisely the applied fundamental input. For $j$ the 601-node response, the archived numbers satisfy
+\[
+ r_j^T(r_i-r_j)\ge0 \quad\text{for every }i,\qquad r_j\ne0 .
+\]
+The scalar products use the angular and radial weights before taking square roots, so they can be evaluated as rationals. For any mixture the scalar projection along $r_j/\|r_j\|$ is at least $\|r_j\|$, and the vertex $j$ attains it. This proves the two distances for the recorded spectra. An independent numerical check reconstructs the applied displacement from the boundary Fourier series, synthesizes the field on an angular grid, and minimizes the residual on the affine span of each nonempty subset of the seven predictions. It retains the solutions with nonnegative mixture weights. Both minima agree with the rational calculation.
+
+\input{geometry}
+\input{regularity}
+\input{samples}

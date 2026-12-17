@@ -1,0 +1,71 @@
+{
+  "name": "blind801",
+  "config": {
+    "ns": 801,
+    "mpol": 20,
+    "ntor": 4,
+    "ftol": 1e-15
+  },
+  "design_sha256": "822e02c2f13c947af33dfec2670fe7107cb56e22057328b70baa4ccc52d98edb",
+  "rigid": {
+    "axis_um": 0.01377717,
+    "cap_mm": 14.60546156,
+    "core_mT": 5.2806633483331895,
+    "outer_mT": 14.75815883768243,
+    "n3_mT": 5.280650560712026,
+    "higher_mT": 0.01162127709230701,
+    "max_fsq": 9.989634124114393e-16,
+    "steps": 3,
+    "channels": [
+      17,
+      30
+    ]
+  },
+  "shaped": {
+    "axis_um": 0.10842603,
+    "cap_mm": 29.12407348,
+    "core_mT": 0.6062478777782022,
+    "outer_mT": 9.397332248755545,
+    "n3_mT": 0.6014220757575248,
+    "higher_mT": 0.0763411822156562,
+    "max_fsq": 9.988851278254992e-16,
+    "steps": 3,
+    "channels": [
+      17,
+      30
+    ]
+  },
+  "gain": {
+    "core": 8.71040302472636,
+    "outer": 1.5704626001317343
+  },
+  "dense_max_relative": 0.0038073944591467956,
+  "profile_core_lo": "6.444891",
+  "profile_all_lo": "1.418073",
+  "geometry": {
+    "rigid": 3996,
+    "shaped": 3996
+  },
+  "booz_change": {
+    "rigid": {
+      "core": 3.3306690738754696e-16,
+      "outer": 1.8242740651430722e-11
+    },
+    "shaped": {
+      "core": 5.573319583618286e-14,
+      "outer": 3.239271051391768e-08
+    }
+  },
+  "checks": {
+    "axis": true,
+    "shape": true,
+    "force": true,
+    "core": true,
+    "outer": true,
+    "profile_core": true,
+    "profile_all": true,
+    "dense_agrees": true,
+    "boozer": true
+  },
+  "passed": true
+}

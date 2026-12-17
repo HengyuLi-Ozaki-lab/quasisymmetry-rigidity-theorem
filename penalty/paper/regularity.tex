@@ -1,0 +1,500 @@
+\section{Derivation from two magnetohydrostatic equilibria}\label{sec:finite}
+We now justify Eq.~\eqref{rows} and a bound $\|e\|_2\le\chi$ without differentiating a solution branch.
+Use $\Rax$ and $\Bax$ as units and absorb $\mu_0$ into the pressure normalization.
+In this section $x,z$ are transverse cylindrical coordinates and $t$ is a scalar covariant variable.
+\subsection{A common flux chart}
+Let $X_0,X_1$ be regular, consistently oriented disk charts for two smooth ideal
+isotropic magnetohydrostatic equilibria satisfying
+$\nabla\cdot\bB_i=0$ and $(\nabla\times\bB_i)\times\bB_i=\nabla p_i$.
+We use a common toroidal flux $\psi=\Phi_t/(2\pi)$ and Boozer
+angles, with consistent choices of the angle origins. The pressure in each
+equilibrium is a flux function. The reference is axisymmetric and up-down symmetric. Require the geometric map
+$F=X_1\circ X_0^{-1}=\Id+\xi$ to be smooth through the axis, with the regular
+extensions of the flux functions and projected covariant quantities used below.
+
+Let $R_c=1+x$, $z=Z$ be cylindrical coordinates and write the reference as
+\[
+ \bB_0=I(W)\bvecm/R_c,\quad \bvecm=(W_z,1,-W_x),\quad
+ W=(hx^2+az^2)/2+O(3),\quad Q=p_{0,W}/I^2,
+\]
+where $h,a>0$, $I(0)=1$ and $\psi_W\ne0$. For either equilibrium write
+$\bB_i^\flat=\beta_i\dd\psi+I_{b,i}\dd\alpha+G_i\dd\zeta$ and
+$\bB_i\cdot\nabla=(\partial_\zeta+\iota_i\partial_\alpha)/\sqrt{g_i}$ on scalars.
+Set $P=\nabla\xi$, $S=P+P^T$, $J=\det(\bI+P)$, $a_J=J^{-1}$ and define
+\[
+ \begin{aligned}
+ 1+v&=(|\bB_1|\circ F)/|\bB_0|,&
+ \kappa&=(G_1+\iota_1 I_{b,1})/(G_0+\iota_0 I_{b,0}),\\
+ \bc&=\frac{R_c(\iota_1-\iota_0)}{I\sqrt{g_0}}\partial_\alpha X_0,&
+ t&=\psi_W(\beta_1-\beta_0)/I,\quad
+ \Delta Q=\psi_W(p_{1,\psi}-p_{0,\psi})/I^2 .
+ \end{aligned}
+\]
+All entries of $P$ are in the physical reference frame including rotation of the
+cylindrical unit vectors. The components of $\bc$ are axisymmetric and $\bc(0)=0$.
+
+Let $|U|_{[j]}$ be the sum over components and monomials in $x,z$ of degree at most
+$j$ of the supremum in $\phi$ of the absolute ordinary Taylor coefficient. Assume
+\begin{equation}
+ \max\{|P|_{[3]},|\kappa-1|_{[3]},|\bc|_{[3]},|\Delta Q|_{[2]},
+                 \sup_{\rm axis}|\xi|\}\le\eta\le 1/10 .                 \label{hyp}
+\end{equation}
+\begin{theorem}[Two equilibria]\label{finite}
+Suppose the reduced Taylor system has the left factor and zero pressure columns
+specified below. In the chosen sector of the two equilibria,
+\[
+ \norm{Hy+Dd}_2\le C_3\eta^2,\qquad |w_*^T(Hy+Dd)|\le C_2\eta^2 .
+\]
+The constants use only the reference jets, frequency and row normalization. No
+existence assumption about intermediate equilibria enters the estimate.
+\end{theorem}
+\begin{proof}
+Denote twice the positive Fourier coefficient in $\phi$ by $[\,\cdot\,]_n$.
+Conservation of the contravariant flux density and the Boozer volume element give
+\[
+ J(1+v)^2=\kappa,\qquad \bB_1\circ F=(\bI+P)\frac{I}{R_cJ}(\bvecm+\bc).
+\]
+Pulling back the magnetic one-form and subtracting the axisymmetric terms gives
+\[
+ [R_ca_J(\bI+S+P^TP)(\bvecm+\bc)]_n=R_c^2 t_n\nabla W .
+\]
+The covariant radial force equation is
+\[
+ (\partial_\zeta+\iota_i\partial_\alpha)\beta_i
+ =G_{i,\psi}+\iota_i I_{b,i,\psi}+\sqrt{g_i}\,p_{i,\psi}.
+\]
+Subtract the two equations, multiply by $\psi_W R_c^2/(I^2\sqrt{g_0})$ and take
+mode $n$. The left side becomes $[R_c(\bvecm+\bc)\cdot\nabla t]_n$ and the right side
+$[R_c^2(Q+\Delta Q)J]_n$. Define
+\[
+ \begin{aligned}
+ X&=-2(J-1)v-Jv^2,& N&=J-1-\op{tr}P,\\
+ U&=v^2-(\kappa-1)(a_J-1),& V&=(a_J-1)S+a_JP^TP,\\
+ L&=\big[(a_J-1)\bI+a_J(S+P^TP)\big]\bc .
+ \end{aligned}
+\]
+Exact cancellation of flux-only terms now yields the residual equations
+\begin{equation}\label{res}
+ \begin{aligned}
+ {}[R_c(\op{div}\xi+2v)]_n&=[R_c(X-N)]_n,\\
+ {}[R_c(S+2v\bI)\bvecm-R_c^2t\nabla W]_n
+   &=-[R_c(U\bvecm+V\bvecm+L)]_n,\\
+ {}[R_c\bvecm\cdot\nabla t+2R_c^2Qv]_n
+   &=[R_c^2(QX+\Delta Q(J-1))-R_c\bc\cdot\nabla t]_n .
+ \end{aligned}
+\end{equation}
+The last term retains changes of rotational transform. Products precede projection.
+\key{Finite factorization.}
+Take the first left side through degree two and the others through three.
+Retain radial and vertical displacements through degree three, azimuthal displacement
+through four and $v,t$ through three. The transverse derivatives of the discarded
+displacements in the strain multiply $W_x$ or $W_z$ of positive degree. This yields
+a $46\times55$ matrix $\mathcal A$ with 43 hidden columns. The last twelve
+are the ten coefficients of $v_n$ and the two axis amplitudes in reference labels.
+Map the latter twelve to $(y,d^\circ)$ by the reference change of variables
+$\mathcal C$. In particular, evaluate $|\bB_0|\exp(in(\phi-\zeta))v_n$ at fixed
+Boozer labels, and multiply the vertical complex amplitude by $i$ before taking the
+real part. More explicitly, if $p_m$ denotes the coefficient of
+$\exp(im\alpha)$ at a given radial order in the transformed complex amplitude,
+the selected field components are $\Re p_0$ and
+$\Re(p_{-m}+p_m),\Re(p_{-m}-p_m)$ for $m>0$. This projection permits other
+sectors at the perturbed endpoint. The factorization required is
+\[
+ T\mathcal A=[0_{3\times43}\ \ [H\ D]\mathcal C],
+ \qquad T_{\text{degree-three pressure columns}}=0 .
+\]
+One can form $T$ from a left kernel of the hidden block by matching the remaining
+columns. This also specifies the rows using any nonsingular left normalization.
+Multiplying \eqref{res} by $T$ thus recovers $Hy+Dd^\circ$ after taking real parts.
+\key{The radial covariant term.}
+Only $t_n$ through degree two is needed in the last product since $\bc(0)=0$.
+Multiplication by $R_c^2\nabla W$ from scalar degree two to vector degree three
+is injective by the Hessian condition. Apply a fixed left inverse to the exact
+covariant equation after dropping mode-zero terms. Its right-hand data are
+\[
+ [R_c\{(a_J-1)\bvecm+a_J(S+P^TP)\bvecm+L\}]_n .
+\]
+Hence $|(t_n)_{\le2}|_{[2]}\le C_t\eta$ with a computable $C_t$. Differentiating in
+$\phi$ costs $n$ on this mode. All remaining maps act on finite polynomials.
+\key{Bounds and relabeling.}
+The Taylor norm is submultiplicative. Absolute determinant and binomial series bounds
+give $|J-1|_{[3]}\le1.06\eta$, $|a_J-1|_{[3]}\le1.2\eta$ and
+$|v|_{[3]}\le1.25\eta$. Indeed the quadratic and cubic minors contribute at most
+$\eta^2/2+\eta^3/6$. The square-root series has absolute majorant
+$1-\sqrt{1-s}$ for its nonconstant part at
+$s=(1+1.06)\eta/(1-1.06\eta)$. Every right side used by $T$ is consequently
+$O(\eta^2)$, including the last product. Column norms after multiplication by $T$ or
+$w_*^TT$ give the two constants for the label axis.
+
+On the reference circle write $\xi=(u_1,f_1,z_1)$. The new angle is
+$\phi+\arctan(f_1/(1+u_1))$, with positive angular derivative since its numerator
+is at least $(1-\eta)^2-\eta^2$. The new radius differs from $1+u_1$ by at most
+$\eta^2/(2(1-\eta))$. Since $|\partial_\phi u_1|\le2\eta$ and
+$|\partial_\phi z_1|\le\eta$, the two angular shifts add at most
+$2\eta^2/(1-\eta)$ and $\eta^2/(1-\eta)$. Taking real Fourier amplitudes costs
+at most a factor two. Thus $\norm{d-d^\circ}\le\sqrt{29}\eta^2/(1-\eta)\le6\eta^2$.
+Add $6\norm{D}_F$ and $6\norm{w_*^TD}_2$ respectively to finish.
+\end{proof}
+
+\subsection{Obtaining the three rows from a numerical reference}
+
+For an upright reflection-symmetric axis take
+\[
+ W=(h x^2+a z^2)/2+C x^3+D' xz^2+E x^4+F'x^2z^2+G'z^4+O(5),
+ \qquad I'=I L,\qquad p'=I^2 Q ,
+\]
+where the primes on $I,p$ mean differentiation with respect to $W$. The seven inputs to this calculation are the two Hessian entries $h,a$, the radial coefficients $C,E$, the on-axis value $Q_0$, and the linear coefficients $L_1,Q_1$ in the profile expansions in $W$. The numerical data guide lists the seven inputs for both the 15 MA reference and the 10 MA variant. The variant has central pressure $(10/15)^2$ times that of the reference, approximately 284 kPa.
+The Grad--Shafranov equation
+$\Delta W=W_x/R_c-L(1+|\nabla W|^2)-R_c^2Q$ gives $L_0=-h-a-Q_0$ and determines
+$D',F',G'$ successively by comparing the $x,x^2,z^2$ coefficients.
+On a clockwise contour parametrized by $\theta$ define
+$\ell=(\bB_0\cdot\nabla\theta)/(\bB_0\cdot\nabla\phi)$ and
+$b_\theta=\bB_0\cdot\partial_\theta X_0$ at fixed $\phi$. With
+$\iota^{-1}=\langle1/\ell\rangle$, $I_b=\langle b_\theta\rangle$, integrate
+\[
+ (\zeta-\phi)'=\frac{b_\theta-I_b\iota/\ell}{I+\iota I_b},\qquad
+ \alpha'=\iota\big(1/\ell+(\zeta-\phi)'\big)
+\]
+from the outboard point, where both shifts vanish. The flux follows by integrating
+the toroidal field over the cross-section. Series inversion starts at
+$x=e_0r\cos\alpha,\ z=-r\sin\alpha/e_0$ with $e_0^4=a/h$, $e_0>0$.
+
+For the six cases of Sec.~\ref{sec:rows}, the reduced hidden rank is 43, the total rank 46,
+and all $6\cdot165$ factor entries and the zero pressure columns were checked
+over the algebraic extension of the rational inputs. The cylindrical equations
+also give a nine-dimensional space of observable coefficients annihilated by
+the supplied Boozer rows. Equality of dimensions identifies the two spaces.
+An independent numerical calculation using contour quadrature reproduced the
+endpoint constants to within $5\cdot10^{-11}$ in absolute value.
+Section~\ref{app:constants} specifies the majorants.
+This comparison does not bound errors in the supplied reference equilibria.
+\key{A rigid tilt.} The geometric norm in \eqref{hyp} cannot in general be replaced by a single Fourier amplitude. Tilt a circular equilibrium rigidly
+through angle $\delta$ about a horizontal axis, keeping the original frame for this comparison. Its new radial graph is
+$(1+\tan^2\delta\,\sin^2\phi)^{-1/2}$. A radial second harmonic
+$\delta^2/4+O(\delta^4)$ appears with unchanged field strength in transported
+coordinates. Here $\eta$ is of order $|\delta|$.
+
+\subsection{Explicit residual bounds}\label{app:constants}
+Use the equation order in \eqref{res} and the same degree cutoffs. Let $G$ map
+the coefficients of a scalar polynomial $b$ through degree two to the covariant
+block $R_c^2\nabla W b$ through degree three, filling the other rows with zeros.
+Set $E=(G^*G)^{-1}G^*$. Define the following maps on ordinary monomial
+coefficients. Here $a$ is scalar, $U$ is a matrix and $z$ a vector.
+\[
+\begin{array}{c|ccc}
+ &\text{divergence}&\text{covariant}&\text{pressure}\\ \hline
+ O_1(a)&R_ca&0&R_c^2Qa\\
+ O_2(a)&R_ca&0&0\\
+ O_3(a)&0&0&R_c^2a\\
+ O_4(a)&0&R_ca\bvecm&0\\
+ O_5(U)&0&R_cU\bvecm&0\\
+ O_6(z)&0&R_cz&0\\
+ O_7(\bc\otimes b)&0&0&R_c\bc\cdot\nabla b
+\end{array}
+\]
+The first three maps take degrees zero through two and the next three take
+degrees zero through three. In $O_7$ use degrees one and two of $\bc$ paired
+with degrees zero through two of $b$. Its toroidal derivative acts as $in$.
+The degree-three pressure rows may be discarded after applying the factor,
+since their columns in $T$ vanish. In $O_1$ the same coefficient of $X$
+contributes to both blocks.
+
+Write $j=1.06$, $a_*=1.2$, $v_*=1.25$, $\eta_0=1/10$,
+$h_*=(1+a_*\eta_0)(2+\eta_0)$ and $g_i=\norm{EO_i}_{1\to1}$ for $i=4,5,6$.
+For the seven input coefficient vectors in \eqref{res} the respective
+$\ell^1$ bounds are $\eta^2$ times
+\[
+\begin{aligned}
+ d_1&=2[2jv_*+(1+j\eta_0)v_*^2],&
+ d_2&=2[1/2+\eta_0/6],& d_3&=2j,\\
+ d_4&=2[v_*^2+a_*],&
+ d_5&=2[2a_*+1+a_*\eta_0],& d_6&=2[a_*+h_*],
+\end{aligned}
+\]
+\[
+ d_7=2[a_*g_4+h_*g_5+(a_*+h_*)\eta_0g_6].
+\]
+In the first six bounds the factor two converts Fourier coefficients to complex
+amplitudes. In the last one, apply $E$ to the covariant equation to obtain
+$\norm{(t_n)_{\le2}}_1\le d_7\eta$, then multiply by the axisymmetric $\bc$.
+No second Fourier factor occurs. Thus for $T_3=T$ and $T_2=w_*^TT$ the
+label-axis constants and the final constants are
+\[
+ C_k^\circ=\sum_{i=1}^7d_i\norm{T_kO_i}_{1\to2},\qquad
+ C_3=C_3^\circ+6\norm{D}_F,\qquad
+ C_2=C_2^\circ+6\norm{w_*^TD}_2.
+\]
+Each operator norm in the sum is the largest Euclidean column length.
+
+\section{Higher radial orders on a tube containing the axis}\label{sec:tube}
+The small-$R$ laws in the article concern a cubic field. Here the radius stays fixed while the deformation decreases. Use Eq.~\eqref{rows} with $\norm{e}_2\le\chi$ and the same rank hypotheses. Write
+\[
+  u=|b_2^Td|,\qquad \sigma=\sigma_{\min}(D),\qquad A=|d|.
+\]
+Index individual angular channels by $m=0,+1,-1,+2,-2,+3,-3$, where a positive or negative sign denotes the cosine or sine component. Put $l=|m|$.
+The value of $\sigma$ and the bound $\chi$ depend on the row normalization. The metric in Eq.~\eqref{metric} does not. Fix $0<R\le1$. First suppose $f=P+e_p$,
+where $P$ is the Taylor polynomial containing all allowed powers below the integer $p\ge4$ and
+$|e_p(r)|_w\le Mr^p$. Let $\mathcal F$ be the class of disk-regular signals
+satisfying these data and the three rows, with no further equilibrium equations.
+Disk regularity means that the angular harmonics extend smoothly in the two
+Cartesian coordinates of the flux disk, with the indicated parity of their jets.
+Write $X\asymp Y$ for two-sided bounds by fixed positive multiples of $Y$.
+\begin{theorem}[Direction-dependent rates]\label{rates}
+For $\chi=0$ and $M>0$, fix all regularity parameters. As $A\to0$, uniformly in the
+direction of $d$, one has
+\begin{align}
+ \inf_{\mathcal F} E_R&\asymp
+ \max\{u^{(p+1)/(p-2)}, A^{(p+1)/(p-3)}\} .                            \label{smooth}\\
+ \intertext{If instead $f=\sum_{j\ge0}a_jr^j$ with $|a_j|_w\le ML^{-j}$ and $L>R$, then}
+ \inf_{\mathcal F} E_R&\asymp
+ \max\left\{\frac{u}{(1+\log(1/u))^3},\frac{A}{(1+\log(1/A))^4}\right\}. \label{analytic}
+\end{align}
+The zero terms are defined by continuity. Constants may depend on the background,
+frequency, tube radius and fixed regularity parameters. The upper examples are disk functions. Transfer of the lower estimates
+to finite equilibria is subject to the hypotheses of Sec.~\ref{sec:transfer}.
+\end{theorem}
+\begin{proof}
+For $0<s\le R$,
+\begin{equation}
+ E_R(f)\ \ge\ \frac{s}{R}\left[E_s(P)-Ms^p/\sqrt{p+1}\right]_+ .      \label{remainder}
+\end{equation}
+In the variable $t=(r/s)^2$ each channel has Gram matrix
+$w_m\,\op{diag}(s^{l+2i})\,C\,\op{diag}(s^{l+2i})$ with
+$C_{ij}=1/(l+1+i+j)$, $0\le i,j\le b=\lfloor(p-1-l)/2\rfloor$. The inverse is
+\[
+ (C^{-1})_{ij}=\frac{(-1)^{i+j}A_i A_j}{l+1+i+j},\qquad
+ A_i=\frac{(l+1+i+b)!}{(l+i)!\,i!\,(b-i)!}.
+\]
+Indeed the $j$th inverse column consists of the residues at $-l-1-i$ of the
+rational function with these poles, values $\delta_{hj}$ at $h=0,\ldots,b$ and
+zero limit at infinity. The numerator follows by scalar Lagrange interpolation.
+Take the principal block $J_p(s)$ of the \emph{full inverse} on the ten low
+coefficients. With $S_s=HJ_p(s)H^T$, minimum-norm projection gives
+\[
+ E_s(P)\ge \norm{S_s^{-1/2}Dd}_2-\chi\sqrt{\op{tr}(S_s^{-1})}.
+\]
+At $\chi=0$ equality is attained by the polynomial optimizer. Simply discarding the
+other columns would generally overestimate the minimum.
+
+For an extraction matrix $F$ supported in degrees at most $k$, define
+\[
+ M_k(F)^2= R^{2k}\sum_{a,i,j}|F_{ai}F_{aj}(J_p(R))_{ij}| .
+\]
+Scaling each term
+shows $s^{2k}\op{tr}(FJ_p(s)F^T)\le M_k(F)^2$. Use $F=w_*^TH,H$ for
+$k=2,3$ and abbreviate their constants by $M_2,M_3$. In particular
+\begin{equation}
+ E_R(f)\ge\max_{k=2,3}\sup_{0<s\le R}
+ \frac{s}{R}\left[\frac{v_k s^k}{M_k}-\frac{Ms^p}{\sqrt{p+1}}\right]_+,
+ \quad v_2=[u-\chi\norm{w_*}]_+,\quad v_3=[\sigma A-\chi]_+ .           \label{lower}
+\end{equation}
+For positive $v_k$ the optimizing radius is the smaller of $R$ and
+$[(k+1)v_k/(M_k M\sqrt{p+1})]^{1/(p-k)}$. This proves the lower side of
+\eqref{smooth}.
+
+For the upper side use only coefficients $20,31c,31s$. The first is $b_2^Td$,
+the others have size $O(A)$. Replace each nonzero term $v r^k$ by
+$v r^k\varphi(r^2/\delta^2)$ with a fixed smooth cutoff equal to one up to $1/4$
+and zero from one onward. Its $p$th derivative is bounded by $C|v|\delta^{k-p}$.
+Taking $\delta=c(|v|/M)^{1/(p-k)}$ with sufficiently large fixed $c$ respects the
+combined Taylor budget. Its contribution is at most $C|v|\delta^{k+1}/R$.
+Without a uniform budget $\delta$ can tend to zero for fixed $d$.
+
+Under the analytic coefficient constraint the remainder constant in
+\eqref{remainder} can be taken as $ML^{-p}/(1-R/L)$. From the inverse formula
+the extraction norm of degree $j\le3$ at $R$ grows at most as $C_Rp^{j+1}$.
+Apply \eqref{lower} at $s=R$ separately for $v=u,A$, with
+$p=\max(4,\lceil 2\log(1/v)/\log(L/R)\rceil)$. The tail is $O(v^2)$.
+
+For matching examples replace the cutoff by the minimum-norm polynomial $Q_N$
+of degree at most $N$ with $Q_N(0)=1$ in $L^2([0,1],t^k\dd t)$, evaluated at
+$t=(r/R)^2$. The same inverse gives
+\[
+ \int_0^1 t^k Q_N(t)^2\dd t=\frac{1}{(k+1)\binom{N+k+1}{k+1}^2},\qquad
+ |[t^i]Q_N|=\frac{\binom{N}{i}\binom{N+k+1+i}{i}}{\binom{k+1+i}{i}}.
+\]
+Thus $|v|L^k 2^{k+1}[4(1+(L/R)^2)]^N$ bounds the absolute coefficient sum
+at $L$. For a sufficiently small positive multiple of $\log(1/|v|)$ as $N$
+rounded down, this sum tends to zero. The cost is $O(|v|/(1+N)^{k+1})$.
+All added powers lie above degree three and preserve disk parity.
+\end{proof}
+\subsection{Consequences for actual endpoints}\label{sec:transfer}
+If $\eta\le K A$, Theorem \ref{finite} gives $\chi=O(A^2)$.
+At directions with $u$ at most a fixed multiple of $A^2$, the second term in each
+maximum already controls the first since $2/(p-2)\ge1/(p-3)$.
+Elsewhere use the projected residual $C_2\eta^2$ and take the multiple sufficiently
+large. The lower rates of Theorem \ref{rates} therefore hold uniformly for such
+endpoints when their regularity budgets are known.
+
+For a stronger conditional conclusion define
+$|U|_{p,R}=\sum_{j=0}^p (R^j/j!)\sup|\partial_r^j U|$ after composition with $X_0$,
+summing components. Suppose $\max\{|P_{\rm geom}|_{p,R},|\kappa-1|_{p,R}\}
+\le\nu\le1/10$ where $P_{\rm geom}=\nabla\xi$, and
+$\big||\bB_0|\big|_{p,R}\le B_p$. Submultiplicativity, the square-root estimate
+and orthogonal projection give the Taylor bound $M=1.25 B_p\nu/R^p$. If both
+$\eta,\nu\le K A$ and $0<A\le\min\{1/(10K),\sigma/(2C_3 K^2)\}$ then
+\[
+ 0<c A\le E_R(f)\le 1.25 B_p K A,\qquad
+ c=\sup_{0<s\le R}\frac{s}{R}
+ \left[\frac{\sigma s^3}{2M_3}-\frac{1.25B_p K}{\sqrt{p+1}}(s/R)^p\right]_+ .
+\]
+Positivity follows by taking $s$ small. The constants can be conservative. For
+the illustrative choices $R=0.1$, $K=100$, $B_p=2$, and $p=6$ for the 15 MA reference at $n=3$, the sufficient range reaches only $A\simeq9.9\times10^{-7}$. The 10 mm example has $A\simeq1.6\times10^{-3}$, well outside that range. None of the assumed derivative budgets has been inferred from the spectra.
+\section{An annulus and a finite set of flux surfaces}\label{sec:annulus}
+Continuation toward an unobserved axis is ill conditioned. Related high-order reconstruction problems occur even in vacuum~\cite{ruth}. Analytic continuation from an interval to a point in a Bernstein ellipse has a classical power law~\cite{dt,gh}. For the sup-norm problem see Theorem~2.6 of Ref.~\cite{gh}. We include the argument for a flux rms with simultaneous derivative conditions and discrete zeros. The symbol $\lambda$ will now denote a scalar analytic scale, independent of the response weights in Sec.~\ref{sec:hull}.
+
+
+Fix $0<r_-<r_+$. With $\gamma=r/r_+$, $t=\gamma^2$, $a=(r_-/r_+)^2$, put
+\[
+ x=x_0+\beta t,\quad x_0=-\frac{1+a}{1-a},\quad \beta=\frac{2}{1-a},\quad
+ q=|x_0|+\sqrt{x_0^2-1}=\frac{1+\sqrt a}{1-\sqrt a}.
+\]
+Here $q$ is an extrapolation factor, unrelated to the safety factor. On this band the
+flux rms is $E^2=(1-a)^{-1}\int_a^1 |f|_w^2\dd t$. With a fixed finite derivative
+budget, the cutoff in Theorem \ref{rates} can be supported entirely below $r_-$
+for small $A$. Hence the minimum can be zero on the whole band.
+
+Use a different analytic regularity class adapted to this interval. With $T_j$
+the Chebyshev polynomial of the first kind, assume
+\begin{equation}
+ f_m(r)=\gamma^{|m|}g_m(x),\qquad
+ g_m(x)=\sum_{j\ge0} c_{mj} T_j(x),\qquad
+ \N_\lambda^2=\sum_m w_m\sum_{j\ge0}\lambda^{2j}c_{mj}^2\le M^2,\quad \lambda>q .
+ \label{N}
+\end{equation}
+The ellipse $x=(z+z^{-1})/2$, $|z|=\lambda$ encloses the axis point. Parseval on
+that circle gives coefficient weights $(\lambda^{2j}+\lambda^{-2j})/4$ for $j>0$
+and one at zero, equivalent to \eqref{N}. Define
+$\jet g_m=(g_m(x_0),\beta g'_m(x_0))^T$. Column $i=0,1$ of $C_m$ is the
+corresponding column of $H$ divided by $r_+^{|m|+2i}$, or zero for degrees above
+three. Thus $Cg=\sum C_m\jet g_m=Hy$. The three derivative columns for $0,+1,-1$
+form an invertible matrix.
+\begin{theorem}[Annulus and Gauss threshold]\label{band}
+Let $\omega=1-\log q/\log\lambda$ and $L=\log(M/A)$. Uniformly in axis direction
+as $A/M\to0$, for the class \eqref{N} with $Cg=-Dd$,
+\begin{equation}
+ \inf E \asymp M\left(\frac{A}{M(1+L)}\right)^{1/\omega},\qquad
+ n_*=\frac{L+\log(1+L)}{\log(\lambda/q)} .                              \label{bandrate}
+\end{equation}
+For normalized Gauss--Legendre sampling in $t$, the same bounds hold if the
+number $N$ of nodes is at least $n_*+C_0$. If $N\le n_*-C_1$, exact zeros at
+every node are possible. $C_0,C_1$ are fixed constants. For arbitrary placements
+in the band, order $\log(M/A)$ samples are necessary to exclude exact zeros.
+All constants here may depend on the fixed band, scale and matrices. The positive lower bounds persist for $\chi\le cA$ with fixed $c<\sigma$.
+\end{theorem}
+\begin{proof}
+In this proof $n$ denotes a polynomial cutoff, independent of the fixed toroidal harmonic. Truncate $g$ below degree $n$. The uniform remainder on $[-1,1]$ is at most
+$CM\lambda^{-n}$ and its first jet at $x_0$ is at most $CMn(q/\lambda)^n$
+by the Chebyshev formulas. For any polynomial $P$ of degree below $n$,
+$\norm{\jet P}\le Cnq^n\norm P_{L^2(-1,1)}$. To see this, write for $z=|x_0|>1$
+the Legendre polynomial
+\[
+ P_j(z)=\pi^{-1}\int_0^\pi(z+\sqrt{z^2-1}\cos\theta)^j\dd\theta .
+\]
+The integrand after division by $q^j$ is $(1-c_0\sin^2(\theta/2))^j$ for some
+$0<c_0<1$. Integrating on $[0,1/\sqrt{j+1}]$ gives a lower bound. A Gaussian
+majorant on the full interval gives the reverse estimate. Thus
+$P_j(z)\asymp q^j/\sqrt{j+1}$, and differentiation costs at most a factor
+$C(j+1)$. The orthonormalization removes the square root. Apply Cauchy--Schwarz
+to the coefficients and sum the geometric bound.
+Since $\gamma^{|m|}$ is bounded away from zero on the band,
+\[
+ \sigma A-\chi\le C n q^n(E+M\lambda^{-n}).
+\]
+For $N\ge n$, Gauss quadrature integrates the square of the truncated, divided
+polynomial exactly. Positivity of its weights handles the remainder. The inequality
+therefore holds for either observation rule. Take $n=\lceil n_*+C_0\rceil$.
+A sufficiently large shift absorbs the tail, leaving $E\gtrsim A/(nq^n)$, which is
+the claimed lower scale.
+
+For the upper bound in channels $0,+1,-1$ choose $g_m$ proportional to $P(x)=T_n(x)/T_n(x_0)$. At the axis
+\[
+ \left.\frac{\mathrm d}{\mathrm dt}P(x(t))\right|_{t=0}=-\frac{\beta n\tanh(n\log q)}{\sqrt{x_0^2-1}} .
+\]
+The matrix of the three constraints is a bounded matrix plus this slope times an invertible one. Amplitudes of order $A/n$ suffice.
+The norm is at most $C(A/n)(\lambda/q)^n$ and the signal is at most
+$CA/(nq^n)$ on the band. Take $n=\lfloor n_*-C_2'\rfloor$ for a large fixed shift.
+
+To hide at all Gauss points use $P_N(x)/P_N(x_0)$ instead. The logarithmic
+$t$ derivative at the axis is $-\sum_i 1/t_i$, of magnitude between $N$ and
+$N/a$. On the ellipse the integral formula has the factor
+$z\cos^2(\theta/2)+z^{-1}\sin^2(\theta/2)$ for $|z|=\lambda$. The same Gaussian
+estimate bounds the polynomial by $C\lambda^N/\sqrt{N+1}$. Dividing by
+$P_N(x_0)$ costs at most $C\sqrt{N+1}/q^N$, giving the required norm for
+$N\le n_*-C_1$. At finitely many small $N$ an extra affine factor equal to one
+at the axis can set a sufficiently large fixed slope. Finally,
+$\prod_i(1-t/t_i)$ vanishes on any prescribed nodes and has logarithmic
+derivative $-\sum_i1/t_i$ at $t=0$. Its ellipse bound is at most $C^N$.
+With the same possible affine correction this gives zero data whenever
+$N\le c_1\log(M/A)$ for sufficiently small fixed $c_1>0$.
+\end{proof}
+The two analytic rates use different norms. Sending $r_-$ to zero in
+\eqref{bandrate} does not recover Theorem \ref{rates}, since its constants are
+not uniform in the gap. For the band used below $q=19/11$. A finite spectrum cannot determine an upper bound on all unobserved radial coefficients.
+\section{Minimum analytic norm for signed field data}\label{sec:kernel}
+A finite answer for an infinite series is possible using the kernel of \eqref{N}.
+Let $B$ evaluate $g_m$ at distinct positive radii, and set
+$z_{mi}=b_{im}/\gamma_i^{|m|}$ for signed normalized field coefficients $b_{im}$.
+All nodes lie in $(0,r_+]$. Some may be additional inner observations. The objective over the original
+core is $E_c^2=\sum_{i\in c}v_i|f(r_i)|_w^2$ with positive weights summing to one.
+Inner observations carry zero objective weight and leave the ellipse unchanged.
+The scalar evaluation kernel with $s=\lambda^{-2}$ is
+\[
+ K(x,y)=\sum_{j\ge0}s^jT_j(x)T_j(y)
+ =\frac{(1-sxy)h-2s^2u_0}{h^2-4s^2u_0},\quad
+ h=1+s^2-2sxy,\quad u_0=(1-x^2)(1-y^2).
+\]
+This follows by summing the two geometric series from a cosine product, then
+continuing analytically. Use the notation $K=BB^*$, $Z=\jet B^*$,
+$K_0=\jet\jet^*$, with scalar adjoints in the weighted coefficient space before
+multiplication by $w_m$. Hermite interpolation at distinct nodes and the axis
+shows that the joint Gram matrix is positive definite.
+\begin{prop}[Minimum norm with prescribed samples]\label{price}
+For $\tau=0$ minimize $\N_\lambda^2$ with all observations fixed. For $\tau>0$
+impose just the inner data, fill core targets with zero and minimize
+$\N_\lambda^2+E_c^2/\tau$. In both cases impose $Cg=-Dd$. Put
+\[
+ \begin{aligned}
+ L_m&=(K+\tau\op{diag}(0_{\rm inner},(v_i\gamma_i^{2|m|})^{-1}_{i\in c}))^{-1},&
+ S&=\sum_m w_m^{-1} C_m(K_0-ZL_mZ^T)C_m^T,\\
+ h_d&=Dd+\sum_m C_m ZL_m z_m,&\alpha&=S^{-1}h_d.
+ \end{aligned}
+\]
+The minimum $\Omega$ and the unique optimizer are
+\begin{align*}
+ \Omega&=\sum_m w_m z_m^TL_m z_m+h_d^T\alpha,\\
+ g_m&=B^*L_m z_m-w_m^{-1}(\jet^*-B^*L_mZ^T)C_m^T\alpha .
+\end{align*}
+\end{prop}
+\begin{proof}
+At the soft nodes add residuals with squared norm
+$\sum_{i,m} w_m v_i\gamma_i^{2|m|}|\delta_{mi}|^2/\tau$ and constrain
+$Bg_m+\delta_m=z_m$. This adds the diagonal term in $L_m^{-1}$ to the Gram
+matrix. The first orthogonal projection matches these data. Its remaining jet Gram
+matrix is the Schur complement $K_0-ZL_mZ^T$. A second orthogonal projection
+enforces the three rows. Positivity and full row rank imply $S>0$. The squared
+lengths add, and restricting back to the original coordinates gives the stated $g_m$.
+\end{proof}
+Define $p_m=w_m L_mz_m+L_mZ^TC_m^T\alpha$ and
+$g_i^\#=(\sum_m p_{mi}^2/(w_m\gamma_i^{2|m|}))^{1/2}$.
+If the row error is bounded by $\chi$ and angular errors on prescribed data by
+$\epsilon_i$, write $U=\chi\norm{\alpha}+\sum_i g_i^\#\epsilon_i$.
+For $\tau=0$ the fixed supporting direction of the minimum norm gives
+$\N_\lambda\ge[\sqrt\Omega-U/\sqrt\Omega]_+$ if $\Omega>0$.
+To test a zero-core prediction against an unknown core of size $E_c$, add
+$E_c(\sum_{i\in c}(g_i^\#)^2/v_i)^{1/2}$ to $U$ in place of individual core errors.
+For $\tau>0$ charge errors only on inner data. Since $p_m,\alpha$ are the
+half-gradients with respect to the target vectors and drive, the tangent plane
+of the quadratic objective and direct substitution give
+\[
+ E_c^2\ge \tau[\Omega-M^2-2U]_+,\quad
+ E_\tau^2=\tau^2\sum_{i\in c}(g_i^\#)^2/v_i,\quad
+ \N_\tau^2=\Omega-E_\tau^2/\tau .
+\]
+The last two quantities belong to the nominal optimizer. If $\N_\tau\le M$ and
+the nominal data are allowed, this supplies a feasible upper bound. Any rational
+trial $\tau$ can certify both inequalities without certifying a numerical search.
+
+A drive uncertainty $\norm{\Delta d}\le\delta$ costs an additional
+$\delta\norm{D^T\alpha}$. Changes in the background matrices require a separate
+bound such as $\norm{\Delta H}\norm y+\norm{\Delta D}A$ in $\chi$.

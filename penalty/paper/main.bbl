@@ -1,0 +1,274 @@
+\begin{thebibliography}{40}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Li Hengyu}(2026)]{qsr}
+{Li Hengyu}.
+\newblock {Quasisymmetry Rigidity Theorem: From strong quasisymmetry to
+  axisymmetry in toroidal magnetohydrostatic equilibria}.
+\newblock \href{https://arxiv.org/abs/2612.27180}{arXiv:2612.27180} (v1), 2026.
+
+\bibitem[Burby et~al.(2020)Burby, Kallinikos, and MacKay]{bkm}
+J.~W. Burby, N.~Kallinikos, and R.~S. MacKay.
+\newblock Some mathematics for quasi-symmetry.
+\newblock \emph{J. Math. Phys.}, 61:\penalty0 093503, 2020.
+\newblock \doi{10.1063/1.5142487}.
+
+\bibitem[Rodr{\'i}guez et~al.(2020)Rodr{\'i}guez, Helander, and
+  Bhattacharjee]{rhb}
+E.~Rodr{\'i}guez, P.~Helander, and A.~Bhattacharjee.
+\newblock Necessary and sufficient conditions for quasisymmetry.
+\newblock \emph{Phys. Plasmas}, 27:\penalty0 062501, 2020.
+\newblock \doi{10.1063/5.0008551}.
+
+\bibitem[Burby et~al.(2025)Burby, Kallinikos, MacKay, Perrella, and
+  Pfefferl{\'e}]{BKMPP}
+J.~W. Burby, N.~Kallinikos, R.~S. MacKay, D.~Perrella, and D.~Pfefferl{\'e}.
+\newblock Characterization of admissible quasisymmetries.
+\newblock \emph{J. Plasma Phys.}, 91:\penalty0 E33, 2025.
+\newblock \doi{10.1017/s0022377824001478}.
+
+\bibitem[Boozer(1981)]{boozer}
+A.~H. Boozer.
+\newblock Plasma equilibrium with rational magnetic surfaces.
+\newblock \emph{Phys. Fluids}, 24:\penalty0 1999--2003, 1981.
+\newblock \doi{10.1063/1.863297}.
+
+\bibitem[Boozer(1983)]{Boozer83}
+A.~H. Boozer.
+\newblock Transport and isomorphic equilibria.
+\newblock \emph{Phys. Fluids}, 26:\penalty0 496--499, 1983.
+\newblock \doi{10.1063/1.864166}.
+
+\bibitem[Garren and Boozer(1991{\natexlab{a}})]{gb}
+D.~A. Garren and A.~H. Boozer.
+\newblock Existence of quasihelically symmetric stellarators.
+\newblock \emph{Phys. Fluids B}, 3:\penalty0 2822--2834, 1991{\natexlab{a}}.
+\newblock \doi{10.1063/1.859916}.
+
+\bibitem[N{\"u}hrenberg and Zille(1988)]{NZ}
+J.~N{\"u}hrenberg and R.~Zille.
+\newblock Quasi-helically symmetric toroidal stellarators.
+\newblock \emph{Phys. Lett. A}, 129:\penalty0 113--117, 1988.
+\newblock \doi{10.1016/0375-9601(88)90080-1}.
+
+\bibitem[Landreman and Paul(2022)]{lp}
+M.~Landreman and E.~Paul.
+\newblock Magnetic fields with precise quasisymmetry for plasma confinement.
+\newblock \emph{Phys. Rev. Lett.}, 128:\penalty0 035001, 2022.
+\newblock \doi{10.1103/PhysRevLett.128.035001}.
+
+\bibitem[Schuett and Henneberg(2025)]{compact}
+T.~M. Schuett and S.~A. Henneberg.
+\newblock Optimization of compact quasi-axisymmetric stellarators.
+\newblock \emph{Plasma Phys. Control. Fusion}, 67:\penalty0 065024, 2025.
+\newblock \doi{10.1088/1361-6587/add598}.
+
+\bibitem[Rodr{\'i}guez et~al.(2022)Rodr{\'i}guez, Paul, and
+  Bhattacharjee]{metrics}
+E.~Rodr{\'i}guez, E.~J. Paul, and A.~Bhattacharjee.
+\newblock Measures of quasisymmetry for stellarators.
+\newblock \emph{J. Plasma Phys.}, 88:\penalty0 905880109, 2022.
+\newblock \doi{10.1017/S0022377821001331}.
+
+\bibitem[Helander and Simakov(2008)]{helander}
+P.~Helander and A.~N. Simakov.
+\newblock Intrinsic ambipolarity and rotation in stellarators.
+\newblock \emph{Phys. Rev. Lett.}, 101:\penalty0 145003, 2008.
+\newblock \doi{10.1103/physrevlett.101.145003}.
+
+\bibitem[Calvo et~al.(2014)Calvo, Parra, Alonso, and Velasco]{calvo}
+I.~Calvo, F.~I. Parra, J.~A. Alonso, and J.~L. Velasco.
+\newblock Optimizing stellarators for large flows.
+\newblock \emph{Plasma Phys. Control. Fusion}, 56:\penalty0 094003, 2014.
+\newblock \doi{10.1088/0741-3335/56/9/094003}.
+
+\bibitem[Calvo et~al.(2015)Calvo, Parra, Velasco, and Alonso]{large}
+I.~Calvo, F.~I. Parra, J.~L. Velasco, and J.~A. Alonso.
+\newblock Flow damping in stellarators close to quasisymmetry.
+\newblock \emph{Plasma Phys. Control. Fusion}, 57:\penalty0 014014, 2015.
+\newblock \doi{10.1088/0741-3335/57/1/014014}.
+
+\bibitem[Garren and Boozer(1991{\natexlab{b}})]{GBA}
+D.~A. Garren and A.~H. Boozer.
+\newblock Magnetic field strength of toroidal plasma equilibria.
+\newblock \emph{Phys. Fluids B}, 3:\penalty0 2805--2821, 1991{\natexlab{b}}.
+\newblock \doi{10.1063/1.859915}.
+
+\bibitem[Landreman and Sengupta(2018)]{LSI}
+M.~Landreman and W.~Sengupta.
+\newblock Direct construction of optimized stellarator shapes. {Part 1}.
+  {Theory} in cylindrical coordinates.
+\newblock \emph{J. Plasma Phys.}, 84:\penalty0 905840616, 2018.
+\newblock \doi{10.1017/s0022377818001289}.
+
+\bibitem[Landreman et~al.(2019)Landreman, Sengupta, and Plunk]{LSPII}
+M.~Landreman, W.~Sengupta, and G.~G. Plunk.
+\newblock Direct construction of optimized stellarator shapes. {Part 2}.
+  {Numerical} quasisymmetric solutions.
+\newblock \emph{J. Plasma Phys.}, 85:\penalty0 905850103, 2019.
+\newblock \doi{10.1017/s0022377818001344}.
+
+\bibitem[Landreman and Sengupta(2019)]{ls}
+M.~Landreman and W.~Sengupta.
+\newblock Constructing stellarators with quasisymmetry to high order.
+\newblock \emph{J. Plasma Phys.}, 85:\penalty0 815850601, 2019.
+\newblock \doi{10.1017/S0022377819000783}.
+
+\bibitem[Jorge et~al.(2020)Jorge, Sengupta, and Landreman]{direct}
+R.~Jorge, W.~Sengupta, and M.~Landreman.
+\newblock Construction of quasisymmetric stellarators using a direct coordinate
+  approach.
+\newblock \emph{Nucl. Fusion}, 60:\penalty0 076021, 2020.
+\newblock \doi{10.1088/1741-4326/ab90ca}.
+
+\bibitem[Landreman(2019)]{fit}
+M.~Landreman.
+\newblock Optimized quasisymmetric stellarators are consistent with the
+  {Garren--Boozer} construction.
+\newblock \emph{Plasma Phys. Control. Fusion}, 61:\penalty0 075001, 2019.
+\newblock \doi{10.1088/1361-6587/ab19f6}.
+
+\bibitem[Landreman(2022)]{map}
+M.~Landreman.
+\newblock Mapping the space of quasisymmetric stellarators using optimized
+  near-axis expansion.
+\newblock \emph{J. Plasma Phys.}, 88:\penalty0 905880616, 2022.
+\newblock \doi{10.1017/s0022377822001258}.
+
+\bibitem[Plunk and Helander(2018)]{ph}
+G.~G. Plunk and P.~Helander.
+\newblock Quasi-axisymmetric magnetic fields: weakly non-axisymmetric case in a
+  vacuum.
+\newblock \emph{J. Plasma Phys.}, 84:\penalty0 905840205, 2018.
+\newblock \doi{10.1017/S0022377818000259}.
+
+\bibitem[Plunk(2020)]{plunk}
+G.~G. Plunk.
+\newblock Perturbing an axisymmetric magnetic equilibrium to obtain a
+  quasi-axisymmetric stellarator.
+\newblock \emph{J. Plasma Phys.}, 86:\penalty0 905860409, 2020.
+\newblock \doi{10.1017/S0022377820000902}.
+
+\bibitem[Dai et~al.(2026)Dai, Zhang, and Wu]{dzw}
+X.~Dai, H.~Zhang, and T.~Wu.
+\newblock Local nonlinear rigidity of quasi-axisymmetric magnetohydrostatic
+  equilibria near a circular axis.
+\newblock \href{https://arxiv.org/abs/2612.03976v1}{arXiv:2612.03976v1}, 2026.
+
+\bibitem[{TASK}()]{task}
+{TASK}.
+\newblock {User Manual of the TASK Code}.
+\newblock
+  \href{https://bpsi.nucleng.kyoto-u.ac.jp/TASK/task-2407/task-e.pdf}{Sec.~1.2,
+  module structure}, 2021.
+
+\bibitem[Hirshman and Whitson(1983)]{hw}
+S.~P. Hirshman and J.~C. Whitson.
+\newblock Steepest-descent moment method for three-dimensional
+  magnetohydrodynamic equilibria.
+\newblock \emph{Phys. Fluids}, 26:\penalty0 3553--3568, 1983.
+\newblock \doi{10.1063/1.864116}.
+
+\bibitem[{VMEC++ contributors}(2026)]{vmec}
+{VMEC++ contributors}.
+\newblock {VMEC++}.
+\newblock \href{https://pypi.org/project/vmecpp/0.9.4/}{Version 0.9.4},
+  software, 2026.
+
+\bibitem[Panici et~al.(2023)Panici, Conlin, Dudt, Unalmis, and Kolemen]{desc}
+D.~Panici, R.~Conlin, D.~W. Dudt, K.~Unalmis, and E.~Kolemen.
+\newblock The {DESC} stellarator code suite. {Part 1}. {Quick} and accurate
+  equilibria computations.
+\newblock \emph{J. Plasma Phys.}, 89:\penalty0 955890303, 2023.
+\newblock \doi{10.1017/S0022377823000272}.
+\newblock \href{https://pypi.org/project/desc-opt/0.17.4/}{DESC version
+  0.17.4}.
+
+\bibitem[Rodr{\'i}guez and Bhattacharjee(2021)]{current}
+E.~Rodr{\'i}guez and A.~Bhattacharjee.
+\newblock Islands and current singularities in quasisymmetric toroidal plasmas.
+\newblock \emph{Phys. Plasmas}, 28:\penalty0 092506, 2021.
+\newblock \doi{10.1063/5.0057186}.
+
+\bibitem[Landreman and Paul(2018)]{shape}
+M.~Landreman and E.~Paul.
+\newblock Computing local sensitivity and tolerances for stellarator physics
+  properties using shape gradients.
+\newblock \emph{Nucl. Fusion}, 58:\penalty0 076023, 2018.
+\newblock \doi{10.1088/1741-4326/aac197}.
+
+\bibitem[Landreman et~al.(2022)Landreman, Buller, and Drevlak]{bootstrap}
+M.~Landreman, S.~Buller, and M.~Drevlak.
+\newblock Optimization of quasi-symmetric stellarators with self-consistent
+  bootstrap current and energetic particle confinement.
+\newblock \emph{Phys. Plasmas}, 29:\penalty0 082501, 2022.
+\newblock \doi{10.1063/5.0098166}.
+
+\bibitem[Wechsung et~al.(2022)Wechsung, Landreman, Giuliani, Cerfon, and
+  Stadler]{wechsung}
+F.~Wechsung, M.~Landreman, A.~Giuliani, A.~Cerfon, and G.~Stadler.
+\newblock Precise stellarator quasi-symmetry can be achieved with
+  electromagnetic coils.
+\newblock \emph{Proc. Natl. Acad. Sci. U.S.A.}, 119:\penalty0 e2202084119,
+  2022.
+\newblock \doi{10.1073/pnas.2202084119}.
+
+\bibitem[Jorge et~al.(2023)Jorge, Goodman, Landreman, Rodrigues, and
+  Wechsung]{jorge}
+R.~Jorge, A.~Goodman, M.~Landreman, J.~Rodrigues, and F.~Wechsung.
+\newblock Single-stage stellarator optimization: combining coils with fixed
+  boundary equilibria.
+\newblock \emph{Plasma Phys. Control. Fusion}, 65:\penalty0 074003, 2023.
+\newblock \doi{10.1088/1361-6587/acd957}.
+
+\bibitem[Cary and Shasharina(1997)]{Cary}
+J.~R. Cary and S.~G. Shasharina.
+\newblock Omnigenity and quasihelicity in helical plasma confinement systems.
+\newblock \emph{Phys. Plasmas}, 4:\penalty0 3323--3333, 1997.
+\newblock \doi{10.1063/1.872473}.
+
+\bibitem[Landreman and Catto(2012)]{LC}
+M.~Landreman and P.~J. Catto.
+\newblock Omnigenity as generalized quasisymmetry.
+\newblock \emph{Phys. Plasmas}, 19:\penalty0 056103, 2012.
+\newblock \doi{10.1063/1.3693187}.
+
+\bibitem[Bindel et~al.(2023)Bindel, Landreman, and Padidar]{fast}
+D.~Bindel, M.~Landreman, and M.~Padidar.
+\newblock Direct optimization of fast-ion confinement in stellarators.
+\newblock \emph{Plasma Phys. Control. Fusion}, 65:\penalty0 065012, 2023.
+\newblock \doi{10.1088/1361-6587/acd141}.
+
+\bibitem[{booz\_xform contributors}(2026)]{booz}
+{booz\_xform contributors}.
+\newblock {booz\_xform}.
+\newblock \href{https://pypi.org/project/booz-xform/0.1.0/}{Version 0.1.0},
+  software, 2026.
+
+\bibitem[Ruth et~al.(2025)Ruth, Jorge, and Bindel]{ruth}
+M.~Ruth, R.~Jorge, and D.~Bindel.
+\newblock High-order magnetic near-axis expansion: ill-posedness and
+  regularisation.
+\newblock \emph{J. Plasma Phys.}, 91:\penalty0 E73, 2025.
+\newblock \doi{10.1017/S0022377825000388}.
+
+\bibitem[Demanet and Townsend(2019)]{dt}
+L.~Demanet and A.~Townsend.
+\newblock Stable extrapolation of analytic functions.
+\newblock \emph{Found. Comput. Math.}, 19:\penalty0 297--331, 2019.
+\newblock \doi{10.1007/s10208-018-9384-1}.
+
+\bibitem[Grabovsky and Hovsepyan(2020)]{gh}
+Y.~Grabovsky and N.~Hovsepyan.
+\newblock Explicit power laws in analytic continuation problems via reproducing
+  kernel {Hilbert} spaces.
+\newblock \emph{Inverse Problems}, 36:\penalty0 035001, 2020.
+\newblock \doi{10.1088/1361-6420/ab5314}.
+\newblock Numbering follows
+  \href{https://arxiv.org/abs/1907.13325v2}{arXiv:1907.13325v2}.
+
+\end{thebibliography}

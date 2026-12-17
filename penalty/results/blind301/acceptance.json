@@ -1,0 +1,61 @@
+{
+  "name": "blind301",
+  "config": {
+    "ns": 301,
+    "mpol": 15,
+    "ntor": 4,
+    "ftol": 1e-15
+  },
+  "design_sha256": "822e02c2f13c947af33dfec2670fe7107cb56e22057328b70baa4ccc52d98edb",
+  "rigid": {
+    "axis_um": 0.03346269,
+    "cap_mm": 14.66412675,
+    "core_mT": 4.7112150889965365,
+    "outer_mT": 14.730523845785758,
+    "n3_mT": 4.71120116259427,
+    "higher_mT": 0.011455145526869586,
+    "max_fsq": 9.837799157811855e-16,
+    "steps": 3,
+    "channels": [
+      17,
+      29
+    ]
+  },
+  "shaped": {
+    "axis_um": 0.12981169,
+    "cap_mm": 29.12276651,
+    "core_mT": 0.5390241443190896,
+    "outer_mT": 9.376946360682233,
+    "n3_mT": 0.5335839858662281,
+    "higher_mT": 0.076388207113635,
+    "max_fsq": 9.993052739124384e-16,
+    "steps": 3,
+    "channels": [
+      17,
+      29
+    ]
+  },
+  "gain": {
+    "core": 8.740267274943454,
+    "outer": 1.5709297333246148
+  },
+  "dense_max_relative": 0.003442690476976873,
+  "profile_core_lo": "6.710182",
+  "profile_all_lo": "1.407610",
+  "geometry": {
+    "rigid": 1496,
+    "shaped": 1496
+  },
+  "booz_change": null,
+  "checks": {
+    "axis": true,
+    "shape": true,
+    "force": true,
+    "core": true,
+    "outer": true,
+    "profile_core": true,
+    "profile_all": true,
+    "dense_agrees": true
+  },
+  "passed": true
+}
