@@ -30,8 +30,8 @@ class Paper(unittest.TestCase):
         self.assertEqual(x, v.quantize(x), f"{printed} vs {value}")
 
     def test_front_matter_and_figures(self):
-        self.assertIn("aip,pop,reprint,onecolumn", self.first)
-        title = re.search(r"\\title\{(.+?)\}", self.first).group(1)
+        self.assertIn("11pt,a4paper,onecolumn]{article}", self.first)
+        title = re.search(r"\\title\{(.+?)\}", self.first).group(1).replace(r"\\", " ")
         self.assertIn("pdftitle={"+title+"}",self.first)
         self.assertIn('title: "'+title+'"',(HERE/"CITATION.cff").read_text())
         figures = re.findall(r"\\includegraphics\[.*?\]\{(.+?)\}", self.tex)
@@ -44,8 +44,9 @@ class Paper(unittest.TestCase):
         keys = set(re.findall(r"@\w+\{([^,]+),",(self.paper/"references.bib").read_text()))
         self.assertEqual(cites, keys)
         bbl = (self.paper/"main.bbl").read_text()
-        for key in cites:
-            self.assertIn("]{"+key+"}",bbl)
+        labels = re.findall(r"\\bibitem(?:\[.*?\])?\s*\{([^{}]+)\}",bbl,re.S)
+        self.assertCountEqual(labels,keys)
+        self.assertEqual(len(keys),40)
         self.assertIn("9b2ac23e9359471b53696f43d440c3665620d3bd",bbl)
 
     def test_design(self):
@@ -108,6 +109,32 @@ class Paper(unittest.TestCase):
             self.assertIn(printed,self.article)
         for printed in ("10.254","-37.3","-30.7","-37.5","-30.6"):
             self.assertIn(printed,self.article)
+
+    def test_inverse_budget(self):
+        z = rows()
+        t, _, _ = asymptotic(z)
+        # Synthetic budgets in tesla, using rounded scales from Sec. 3.
+        r_axis, b_axis = 6.34, 5.66
+        for radius in (.05,.1):
+            q = metric(z,radius)
+            for direction in (t,t*[1,-1]):
+                for budget in (1.e-6,1.e-5):
+                    limit = r_axis*budget/(b_axis*penalty(q,direction))
+                    def field(factor):
+                        return b_axis*penalty(q,direction*(factor*limit/r_axis))
+                    self.assertAlmostEqual(field(1)/budget,1,places=11)
+                    self.assertLess(field(.999),budget)
+                    self.assertGreater(field(1.001),budget)
+
+    def test_exclusion_margins(self):
+        joint, *separate = read(OUT/"handedness.json")["min_outer"]
+        self.assertCountEqual([p["names"] for p in separate],[[k] for k in joint["names"]])
+        for rows, lo, margin in (([joint],"10.36","0.86"),(separate,"10.08","0.58")):
+            self.assertTrue(all(p["excluded"] for p in rows))
+            self.assertGreater(min(D(p["outer_lo_mT"]) for p in rows), D(lo))
+            self.assertEqual(D(lo)-D("9.50"),D(margin))
+            for text in (lo,margin):
+                self.assertIn(text+" mT",self.article)
 
     def test_spectrum_distance(self):
         cert=exact(OUT/"fixed7.proof.json")

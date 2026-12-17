@@ -276,8 +276,11 @@ coefficients. With $S_s=HJ_p(s)H^T$, minimum-norm projection gives
 At $\chi=0$ equality is attained by the polynomial optimizer. Simply discarding the
 other columns would generally overestimate the minimum.
 
-For an extraction matrix $F$ supported in degrees at most $k$, put
-$M_k(F)^2= R^{2k}\sum_{a,i,j}|F_{ai}F_{aj}(J_p(R))_{ij}|$. Scaling each term
+For an extraction matrix $F$ supported in degrees at most $k$, define
+\[
+ M_k(F)^2= R^{2k}\sum_{a,i,j}|F_{ai}F_{aj}(J_p(R))_{ij}| .
+\]
+Scaling each term
 shows $s^{2k}\op{tr}(FJ_p(s)F^T)\le M_k(F)^2$. Use $F=w_*^TH,H$ for
 $k=2,3$ and abbreviate their constants by $M_2,M_3$. In particular
 \begin{equation}
@@ -338,7 +341,7 @@ $\eta,\nu\le K A$ and $0<A\le\min\{1/(10K),\sigma/(2C_3 K^2)\}$ then
 Positivity follows by taking $s$ small. The constants can be conservative. For
 the illustrative choices $R=0.1$, $K=100$, $B_p=2$, and $p=6$ on ITER01 at $n=3$, the sufficient range reaches only $A\simeq9.9\times10^{-7}$. The 10 mm example has $A\simeq1.6\times10^{-3}$, well outside that range. None of the assumed derivative budgets has been inferred from the spectra.
 \section{An annulus and a finite set of flux surfaces}\label{sec:annulus}
-Continuation toward an unobserved axis is ill conditioned. Related high-order reconstruction problems occur even in vacuum.\cite{ruth} Analytic continuation from an interval to a point in a Bernstein ellipse has a classical power law.\cite{dt,gh} For the sup-norm problem see Theorem~2.6 of Ref.~\onlinecite{gh}. We include the argument for a flux rms with simultaneous derivative conditions and discrete zeros. The symbol $\lambda$ will now denote a scalar analytic scale, independent of the response weights in Sec.~\ref{sec:hull}.
+Continuation toward an unobserved axis is ill conditioned. Related high-order reconstruction problems occur even in vacuum~\cite{ruth}. Analytic continuation from an interval to a point in a Bernstein ellipse has a classical power law~\cite{dt,gh}. For the sup-norm problem see Theorem~2.6 of Ref.~\cite{gh}. We include the argument for a flux rms with simultaneous derivative conditions and discrete zeros. The symbol $\lambda$ will now denote a scalar analytic scale, independent of the response weights in Sec.~\ref{sec:hull}.
 
 
 Fix $0<r_-<r_+$. With $\gamma=r/r_+$, $t=\gamma^2$, $a=(r_-/r_+)^2$, put
@@ -464,7 +467,7 @@ The minimum $\Omega$ and the unique optimizer are
 \end{align*}
 \end{prop}
 \begin{proof}
-Append independent residual variables on the soft nodes with squared norm
+At the soft nodes add residuals with squared norm
 $\sum_{i,m} w_m v_i\gamma_i^{2|m|}|\delta_{mi}|^2/\tau$ and constrain
 $Bg_m+\delta_m=z_m$. This adds the diagonal term in $L_m^{-1}$ to the Gram
 matrix. The first orthogonal projection matches these data. Its remaining jet Gram
@@ -472,7 +475,6 @@ matrix is the Schur complement $K_0-ZL_mZ^T$. A second orthogonal projection
 enforces the three rows. Positivity and full row rank imply $S>0$. The squared
 lengths add, and restricting back to the original coordinates gives the stated $g_m$.
 \end{proof}
-\pagebreak[4]
 Define $p_m=w_m L_mz_m+L_mZ^TC_m^T\alpha$ and
 $g_i^\#=(\sum_m p_{mi}^2/(w_m\gamma_i^{2|m|}))^{1/2}$.
 If the row error is bounded by $\chi$ and angular errors on prescribed data by

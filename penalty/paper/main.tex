@@ -1,20 +1,26 @@
-% AIP REVTeX 4.2, Physics of Plasmas, single column. Run pdfLaTeX to convergence.
-\documentclass[aip,pop,reprint,onecolumn,amsmath,amssymb,longbibliography,floatfix]{revtex4-2}
+% Single-column preprint. The source archive includes main.bbl.
+\documentclass[11pt,a4paper,onecolumn]{article}
 \usepackage[T1]{fontenc}
-\usepackage{mathtools,amsthm}
-\usepackage{newtxtext,newtxmath}
-\usepackage[final]{microtype}
+\usepackage{lmodern}
+\usepackage[margin=25mm,top=23mm,bottom=25mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
 \usepackage{booktabs,array,graphicx,xcolor}
-\definecolor{refblue}{RGB}{20,66,90}
-\definecolor{refgreen}{RGB}{0,90,86}
-\usepackage[unicode,colorlinks,linkcolor=refblue,citecolor=refgreen,urlcolor=refgreen,
- pdftitle={Quasi-axisymmetry breaking by changes in magnetic-axis curvature and torsion},
- pdfauthor={Li Hengyu},pdfsubject={Magnetohydrodynamic equilibrium and magnetic surface shaping},
- pdfkeywords={quasi-axisymmetry, magnetic axis, stellarator, near-axis expansion, boundary shaping},
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[final]{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\setlength{\bibsep}{.42em plus .1em minus .1em}
+\renewcommand{\bibsection}{\section*{References}\addcontentsline{toc}{section}{References}}
+\renewcommand{\bibfont}{\small}
+\definecolor{ink}{RGB}{22,58,83}
+\usepackage[unicode,colorlinks,allcolors=ink,
+ pdftitle={From Quasisymmetry Rigidity to a Penalty Theory for Magnetic-Axis Design},
+ pdfauthor={Li Hengyu},pdfsubject={The cost of breaking quasi-axisymmetry in magnetohydrodynamic equilibria},
+ pdfkeywords={quasisymmetry rigidity, penalty theory, magnetic axis, stellarator design, near-axis expansion},
  pdfdisplaydoctitle]{hyperref}
 \usepackage{bookmark}
-\setlength{\emergencystretch}{1.8em}
-\linespread{1.10}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
 \raggedbottom
 \widowpenalty=8000
 \clubpenalty=8000
@@ -42,29 +48,29 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{prop}[theorem]{Proposition}
 
+\title{From Quasisymmetry Rigidity\\to a Penalty Theory for Magnetic-Axis Design}
+\author{Li Hengyu\\[3pt]
+  \small\textit{The University of Tokyo}\\[-1pt]
+  \small\href{mailto:li-hengyu@g.ecc.u-tokyo.ac.jp}{li-hengyu@g.ecc.u-tokyo.ac.jp}}
+\date{}
 \begin{document}
-\title{Quasi-axisymmetry breaking by changes in magnetic-axis curvature and torsion}
-\author{Li Hengyu}
-\email{li-hengyu@g.ecc.u-tokyo.ac.jp}
-\affiliation{The University of Tokyo}
-
-\begin{abstract}
-Two magnetic axes can trace the same ellipse in a poloidal projection but traverse it in opposite senses.
-We determine how the sense of traversal affects the minimum toroidal variation of the magnetic field strength in Boozer coordinates.
-Near a circular axis, linearized magnetohydrodynamic equilibrium selects a combination of curvature and torsion perturbations determined by four on-axis derivatives of the reference field and pressure.
-Under explicit rank conditions, the cubic near-axis equations require a minimum root-mean-square variation proportional to the square of the observation radius for generic displacements. When the two contributions cancel, the leading power increases to three.
-For a three-period deformation of a 15 MA numerical reference, the direction selected locally attains 99.07\% of the largest axis amplitude over all directions in a separate linear model with bounded boundary shaping.
-Reversing only the vertical displacement reduces the attainable amplitude from 10.16 to 2.78 mm.
-For the selected 10 mm axis, shaping reduces the core variation from 5.28 to 0.61 mT relative to translations alone in finite fixed-boundary calculations on the finest grid.
-The peak rms variation of the toroidal current density increases almost fourfold.
-Neither signed field spectrum is reproduced by any mixture of the seven linear responses.
-\end{abstract}
 \maketitle
+\begin{abstract}
+The Quasisymmetry Rigidity Theorem excludes noncircular magnetic axes in a class of toroidal equilibria with exact strong quasisymmetry. We study the quantitative design problem that arises when a noncircular axis is prescribed and boundary shaping is limited.
+We define the penalty for breaking quasi-axisymmetry as the minimum root-mean-square variation of field strength in the toroidal Boozer angle over a specified radial region, with the axis held fixed.
+Near a circular axis, four equilibrium derivatives select a displacement for which the curvature and torsion contributions cancel at leading order.
+Under rank and nonresonance conditions, this cancellation raises the leading power of the observation radius from two to three in a cubic model of the first variation.
+For a three-period perturbation of a 15 MA numerical reference, the selected direction attains 99.07\% of the largest axis amplitude in a linear model with bounded shaping shared across radii and responses. Reversing only the vertical displacement reduces the attainable amplitude from 10.16 to 2.78 mm.
+At the selected 10 mm target, shaping reduces the core variation from 5.28 to 0.606 mT on the finest fixed-boundary grid, while the peak rms variation of the toroidal current density nearly quadruples.
+The penalty can therefore guide axis selection and test whether the available shaping suffices to meet a field budget. The linear responses fail to reproduce the signed spectra of the finite equilibria, so exclusions remain conditional on the model.
+\end{abstract}
 
 \input{article}
-\section*{References}
+\clearpage
+\bibliographystyle{unsrtnat}
 \bibliography{references}
 \clearpage
-\linespread{1.08}\selectfont
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
 \input{supplement}
 \end{document}

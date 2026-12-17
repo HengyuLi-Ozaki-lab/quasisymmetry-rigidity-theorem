@@ -1,6 +1,6 @@
 # Reproducing the paper
 
-Use a fresh copy of `penalty/`. The numerical checks were run with CPython 3.12.2, NumPy 2.4.6, SciPy 1.17.1, SymPy 1.14.0, mpmath 1.3.0 and gmpy2 2.3.2. [The README](README.md) shows installation in an isolated environment. Keep assertions enabled. All checks work offline after installing the dependencies.
+Use a fresh copy of `penalty/`. The numerical checks were run with CPython 3.12.7, NumPy 2.4.6, SciPy 1.17.1, SymPy 1.14.0, mpmath 1.3.0 and gmpy2 2.3.2. [The README](README.md) shows installation in an isolated environment. Keep assertions enabled. All checks work offline after installing the dependencies.
 
 ## Verification
 
@@ -54,9 +54,9 @@ The reflected result uses a separate support. [window.py](window.py) checks the 
 
 | Paper | Primary route | Independent calculation or scope |
 |---|---|---|
-| Sec. II and S1, Fig. 1 | [Moment matrix](direction.py), [interval constants](local_bounds.py) | [Direct angular and radial least squares](direction_reference.py). [Tests](checks/test_direction.py) cover six cases, three radii, equivalent equations and rank failures. |
-| Sec. III and S2, Fig. 2(a) | [Mixtures](envelope.py), [initial polygon](compass.py), [global length](reach.py), [reversal](reverse.py), [angles](window.py) | [Finite differences and the polar polygon](reach_reference.py) check the global comparison numerically. The tighter reflected radius and angle windows are rational checks only. |
-| Sec. IV and S3, Figs. 2(b) and 3, Table I | [Spline interpolation and angular weights](spectra.py), [boundary and signed support](finite.py) | [Spline continuity and angular synthesis](spectra_reference.py) and [Fourier reconstruction, all nonempty subsets of responses, and DESC synthesis](finite_reference.py). The current comparison starts from supplied aligned profiles. |
+| Sec. 2 and S1, Fig. 1 | [Moment matrix](direction.py), [interval constants](local_bounds.py) | [Direct angular and radial least squares](direction_reference.py). [Tests](checks/test_direction.py) cover six cases, three radii, equivalent equations and rank failures. |
+| Sec. 3 and S2, Fig. 2(a) | [Mixtures](envelope.py), [initial polygon](compass.py), [global length](reach.py), [reversal](reverse.py), [angles](window.py) | [Finite differences and the polar polygon](reach_reference.py) check the global comparison numerically. The tighter reflected radius and angle windows are rational checks only. |
+| Sec. 4 and S3, Figs. 2(b) and 3, Table 1 | [Spline interpolation and angular weights](spectra.py), [boundary and signed support](finite.py) | [Spline continuity and angular synthesis](spectra_reference.py) and [Fourier reconstruction, all nonempty subsets of responses, and DESC synthesis](finite_reference.py). The current comparison starts from supplied aligned profiles. |
 | Sec. S4 and S5 | [Mixed derivative identity](rule_proof.py), [factor and constants](endpoints.py) | [Cylindrical subspace](exact_cylinder.py) checks the rows and their dimensions. [Contour quadrature](endpoint_reference.py) independently computes endpoint constants. The general proofs remain in the paper. |
 | Sec. S6 and S7 | [Inverse Gram calculation](tube.py), [illustrations](geometry_bound.py), [polynomial estimates](annulus_rates.py) | [Independent projection](tube_reference.py) compares 42 case/order pairs. [Tests](checks/test_tube.py) include smooth signals invisible on an annulus. |
 | Sec. S8 and S9, Fig. S1 | [Rational kernel](analytic_price.py), [scale comparison](analytic_cover.py), [two polynomials](analytic_joint.py), [inner data](anchored.py) | [Series calculation](analytic_reference.py), [suffix sums](joint_reference.py) and [inner comparison](anchor_reference.py) |
@@ -111,4 +111,4 @@ python -B figures.py --out ../regenerated-figures
 sh paper/build.sh
 ```
 
-The first command reconstructs all eight CSV files in memory and compares their headers and entries with the [deposited data](data/figures). The optional renderer uses Matplotlib 3.11.2. The LaTeX build uses the four archived vector PDFs and [main.bbl](paper/main.bbl), so it works without Python. It prints the path to a clean three-pass pdfLaTeX build. The source uses the single-column Physics of Plasmas options of REVTeX 4.2 with New TX fonts. After editing citations, run pdfLaTeX, BibTeX on `main` and pdfLaTeX twice more in a working copy to regenerate the bibliography from [references.bib](paper/references.bib).
+The first command reconstructs all eight CSV files in memory and compares their headers and entries with the [deposited data](data/figures). The optional renderer uses Matplotlib 3.11.2. The LaTeX build uses the four archived vector PDFs and [main.bbl](paper/main.bbl), so it works without Python. It prints the path to a clean three-pass pdfLaTeX build. The source uses the standard single-column `article` class (A4, 11 pt), Latin Modern fonts and `natbib` with `unsrtnat`. After editing citations, run pdfLaTeX, BibTeX on `main` and pdfLaTeX twice more in a working copy to regenerate the bibliography from [references.bib](paper/references.bib).

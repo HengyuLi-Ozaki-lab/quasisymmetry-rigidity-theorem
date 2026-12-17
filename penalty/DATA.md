@@ -20,7 +20,7 @@ Use the major radius of the reference axis and its field strength as units. Let 
 | L₁ | 62.5043 | 67.6093681 | −306575/126 |
 | Q₁ | 1.9346 | 2.77188258 | 281531/126 |
 
-The full input rows are in [cylindrical.py](witness/cylindrical.py) and [rule_proof.py](rule_proof.py). Reflection symmetry sets the three omitted coefficients to zero. The Grad–Shafranov equation gives `k = 2D′ = h − 6C − 2Q₀` and `p₂ = a Q₀`. The direction in Sec. II uses only h, a, k and p₂. The cubic prefactor also depends on higher data. In the last column, k = 3. For n = 2 the vertical axis column is in the span of the hidden columns, giving zero cost through cubic order. This column is a formal local example.
+The full input rows are in [cylindrical.py](witness/cylindrical.py) and [rule_proof.py](rule_proof.py). Reflection symmetry sets the three omitted coefficients to zero. The Grad–Shafranov equation gives `k = 2D′ = h − 6C − 2Q₀` and `p₂ = a Q₀`. The direction in Sec. 2 uses only h, a, k and p₂. The cubic prefactor also depends on higher data. In the last column, k = 3. For n = 2 the vertical axis column is in the span of the hidden columns, giving zero cost through cubic order. This column is a formal local example.
 
 The [algebraic rows](witness/algebra.json) use the positive fourth root of a/h. Each entry lists coefficients of powers 0 through 3. The [alternative records](witness/primitive.json) represent the same row constraints. The ten field columns correspond to `0, 11c, 11s, 20, 22c, 22s, 31c, 31s, 33c, 33s`, followed by two axis columns. The [graded records](data/graded.json) give 24 comparisons at six combinations of background and harmonic and four choices of degree weight. A missing radius in that file denotes weight parameter one.
 

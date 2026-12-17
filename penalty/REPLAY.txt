@@ -26,8 +26,10 @@ test_thresholds (test_endpoints.FiniteJets.test_thresholds) ... ok
 test_current_and_limit (test_paper.Paper.test_current_and_limit) ... ok
 test_design (test_paper.Paper.test_design) ... ok
 test_directional_design (test_paper.Paper.test_directional_design) ... ok
+test_exclusion_margins (test_paper.Paper.test_exclusion_margins) ... ok
 test_fixed_budget (test_paper.Paper.test_fixed_budget) ... ok
 test_front_matter_and_figures (test_paper.Paper.test_front_matter_and_figures) ... ok
+test_inverse_budget (test_paper.Paper.test_inverse_budget) ... ok
 test_local_rule (test_paper.Paper.test_local_rule) ... ok
 test_spectrum_distance (test_paper.Paper.test_spectrum_distance) ... ok
 test_chart_and_resonances (test_rule.Rule.test_chart_and_resonances) ... ok
@@ -42,7 +44,7 @@ test_power_optimum_and_unresolved (test_tube.Tube.test_power_optimum_and_unresol
 test_small_angle_and_bound (test_tube.Tube.test_small_angle_and_bound) ... ok
 
 ----------------------------------------------------------------------
-Ran 39 tests in 3.078s
+Ran 41 tests in 2.813s
 
 OK
 

@@ -1,21 +1,16 @@
 \section{Introduction}\label{sec:intro}
 
-Suppose that the magnetic axis of an initially axisymmetric equilibrium is displaced by a few millimeters. How much of the resulting toroidal variation of the magnetic field strength can be removed by shaping the surrounding flux surfaces while keeping the new axis fixed? Specifying only the magnitude of the displacement discards a potentially important degree of freedom. One can reverse the vertical motion of the axis without changing either its peak excursion or its radial motion.
+A designer of a quasi-axisymmetric stellarator can vary the magnetic axis as well as the shapes of the surrounding flux surfaces. Suppose two candidate axes trace the same ellipse in a poloidal projection, but in opposite senses as the toroidal angle increases. They have identical radial excursions and opposite vertical displacements. If the boundary can move only a prescribed distance, can both designs meet the same field-quality requirement? Answering this question before optimizing a boundary would help determine which axes merit a full equilibrium and coil calculation.
 
-In a quasi-axisymmetric field, the magnetic field strength $B=|\bB|$ is independent of the toroidal Boozer angle at fixed flux and poloidal Boozer angle.\cite{boozer,gb,rhb}
-This symmetry of $B$ is central to the guiding-center dynamics of stellarators. Very small departures from it have been obtained by numerical optimization over a plasma volume.\cite{lp}
-Our observable is the root-mean-square (rms) amplitude of the toroidally varying part of $B$.
-This choice specifies which harmonics and radial cancellations count toward a reduction in the error. Converting that error to a transport coefficient would require additional physics.\cite{metrics}
+The motivation comes from the distinction between exact and approximate quasisymmetry. In the companion Quasisymmetry Rigidity Theorem (QSR), Theorem~1.2 of Ref.~\cite{qsr}, a smooth isotropic magnetohydrostatic equilibrium on a solid torus admits a Euclidean rotation preserving its flux surfaces. The hypotheses include a nowhere vanishing magnetic field, a global strong quasisymmetry pair with a single normally nondegenerate magnetic axis, and pressure constant on the labeled surfaces. The rotation may differ from the given symmetry generator. In particular, the axis must be a circle. Prescribing a noncircular axis therefore excludes this exact class. QSR gives no scale for the residual field error. The strong symmetry conditions involve the magnetic field and the symmetry generator~\cite{bkm,rhb,BKMPP}. A small set of field-strength harmonics alone cannot test them.
 
-Two distinct perturbations enter the problem. The near-axis expansion of Garren and Boozer\cite{gb} and its higher-order extensions\cite{ls} order the field in distance from the magnetic axis. Perturbations of an axisymmetric equilibrium instead order the change in the configuration. In the latter setting, quasi-axisymmetry can be imposed on a selected surface under suitable conditions.\cite{ph,plunk}
-We ask how much of the error one set of surface displacements can remove \emph{over a range of radii}. We vary the axis amplitude and the size of the observed region independently.
+For design we focus on quasi-axisymmetry (QA). In Boozer coordinates, QA requires the magnetic field strength $B=|\bB|$ to be independent of the toroidal angle at fixed flux and poloidal angle~\cite{boozer,Boozer83,gb}. Symmetry of $B$ can constrain guiding-center motion even in a three-dimensional device. The pursuit of this property extends from early quasi-helically symmetric configurations~\cite{NZ} to fields with very small symmetry errors throughout a volume~\cite{lp}. In compact QA designs the attainable accuracy depends on the other physics constraints imposed during optimization~\cite{compact}. A small error in one configuration leaves open how much further shaping could reduce it at the same axis.
 
-The companion Quasisymmetry Rigidity Theorem (QSR), Theorem~1.2 of Ref.~\onlinecite{qsr}, concerns exact strong quasisymmetry.\cite{bkm}
-For a smooth isotropic magnetohydrostatic equilibrium with a nowhere vanishing field on a solid torus, it assumes a global strong pair with a single normally nondegenerate axis and pressure constant on the labeled surfaces. The equilibrium then admits a rotational generator preserving those surfaces, and the axis is a circle. The rotation may differ from the given symmetry generator. The theorem supplies no quantitative modulus for a field-strength error. Vanishing of one measured sector would not establish its strong-pair hypothesis.
+We call the least remaining root-mean-square (rms) field variation the \emph{penalty} for the prescribed axis. Its units are those of magnetic field. Its value depends on which surfaces are sampled, how the harmonics are weighted and which controls may vary. A penalty above the specified field budget rules out that target within the model, regardless of how the optimization is performed. A small lower bound alone leaves feasibility open. In a fusion design this distinction matters because a reduction in a magnetic symmetry metric has no universal conversion to a reduction in particle losses~\cite{metrics}. Even the damping of plasma flow near quasisymmetry depends on the spatial scales of the perturbation and on collisionality~\cite{helander,calvo,large}.
 
-A closer local comparison is furnished by Dai, Zhang, and Wu.\cite{dzw} On a pressure branch with lower-order quasi-axisymmetry, they obtain a second-order obstruction in the \emph{displacement amplitude} at twice a resonant driving frequency. They also derive a first-order cost in a toroidal vacuum with restrictions on the lower coefficients. Here we retain the driven frequency, allow the lower field coefficients to vary together, and work at backgrounds satisfying a rank test. The different powers found below refer to the \emph{observation radius}.
+Two expansions help separate the geometric and engineering questions. Near-axis constructions order equilibrium quantities in distance from the magnetic axis~\cite{GBA,gb,LSI,LSPII,ls,direct}. They can reproduce the core geometry of numerically optimized configurations~\cite{fit} and allow broad searches over axis shapes~\cite{map}. Perturbation about axisymmetry instead orders the change in the equilibrium. In that setting QA can be imposed on a selected surface under suitable conditions~\cite{ph,plunk}. Dai, Zhang, and Wu~\cite{dzw} find a second-order obstruction in the \emph{displacement amplitude} at twice a resonant driving frequency on a pressure branch with lower-order QA. They also obtain a first-order cost in a toroidal vacuum under restrictions on the lower coefficients. We retain the driven frequency, let the lower coefficients adjust together and require a single solution over a range of radii.
 
-We first determine how curvature and torsion enter the field-strength constraint and when their effects can cancel. We then test the two orientations in a boundary design problem with explicit displacement and field limits. Finite equilibria provide a separate test of the reductions in field strength, their current cost, and the accuracy of the linear response model.
+The calculation leads to two decisions at different stages of design. First, four derivatives on a circular axis fix the relative sign and magnitude of the displacements in Fig.~\ref{fig:local} that cancel the leading field error. Second, a separate boundary model determines how far the axis can move under simultaneous limits on boundary motion and field errors in two radial bands. In a retrospective study of a three-period perturbation, the selected orientation admits a 10 mm axis amplitude. Its reflection fails even when the core field limit is removed. Finite fixed-boundary equilibria at the selected axis show why the current distribution and the signed field spectrum must be checked before accepting the resulting shape.
 
 \begin{figure}[tbp]
 \centering
@@ -24,7 +19,7 @@ We first determine how curvature and torsion enter the field-strength constraint
 \label{fig:local}
 \end{figure}
 
-\section{Field variation at a prescribed axis}\label{sec:rows}
+\section{The penalty for breaking quasi-axisymmetry}\label{sec:rows}
 
 \subsection{Two signed components and one field observable}
 
@@ -56,6 +51,19 @@ The surface diagnostic in tesla is
  \label{surface}
 \end{equation}
 Brackets denote uniform angular averages. For a radial band we average $\RMS^2$ uniformly in enclosed flux, then take the square root. This convention assigns no volume Jacobian to a sample.
+
+\subsection{The penalty at fixed axis}
+
+Let $\mathcal A(\mathbf a)$ be the set of admissible configurations realizing the prescribed axis coefficients $\mathbf a$. This set specifies the equilibrium model, the allowed shaping and the operating constraints. Let $\mathcal O$ extract the toroidally varying field coefficients on the chosen surfaces, including the square roots of their angular and radial weights. For a configuration $s$, write $B_s$ for its field strength. We define the QA penalty by
+\[
+ \mathcal P_{\mathcal A,\mathcal O}(\mathbf a)
+      =\inf_{s\in\mathcal A(\mathbf a)}\|\mathcal O B_s\|_2 .
+\]
+For a continuous band the norm includes the corresponding flux integral. For a family of responses we take the supremum of the norms at fixed controls before minimizing. We set the penalty to infinity for an unattainable axis. Otherwise it is a field amplitude, which may be zero. A weight assigned to QA in an optimization objective is a separate choice.
+
+Restricting the allowed shapes can only raise the infimum. Retaining fewer orthogonal harmonics with unchanged weights can only lower it. These observations permit a relaxed calculation to rule out a field budget and a feasible configuration to supply an upper bound. Both comparisons require the same target and compatible observations. In particular, omitting an inner flux region and renormalizing the remaining weights can change the rms in either direction.
+
+\subsection{A near-axis projection}
 
 To isolate the part constrained near the axis, project $B/\Bax$ onto $\cos n\zeta$ and the three pairs
 $\cos(m\alpha)\cos(n\zeta)$, $\sin(m\alpha)\sin(n\zeta)$, $1\le m\le3$.
@@ -143,7 +151,7 @@ Its entries are radial moments. The minimum field variation compatible with the 
   Q_R=D^T\big(HG_R^{-1}H^T\big)^{-1}D .}
  \label{metric}
 \end{equation}
-This reduction to a $2\times2$ matrix follows by minimizing $y^TG_Ry$ with three Lagrange multipliers. The matrix $Q_R$ is unchanged by any nonsingular recombination of the equations. Its two principal values, the square roots of the eigenvalues of $Q_R$, measure rms field change per unit normalized axis displacement. This minimum allows every set of field coefficients obeying the retained equations. A prescribed family of boundaries may offer less freedom.
+Thus $\Bax\Ec$ is the penalty in field units for the projected cubic first variation, with $\mathbf a=\Rax d$. This reduction to a $2\times2$ matrix follows by minimizing $y^TG_Ry$ with three Lagrange multipliers. The matrix $Q_R$ is unchanged by any nonsingular recombination of the equations. Its two principal values, the square roots of the eigenvalues of $Q_R$, measure rms field change per unit normalized axis displacement. This minimum allows every set of field coefficients obeying the retained equations. A prescribed family of boundaries may offer less freedom.
 
 For small $R$ the two principal values obey
 \begin{equation}
@@ -182,9 +190,9 @@ An axis measurement alone cannot bound $\eta$ or $M$. With a fixed remainder bud
 
 \subsection{Reference equilibrium and design constraints}
 
-Our numerical example uses an axisymmetric equilibrium supplied for the ITER01 test case of the TASK/EQ fixed-boundary code.\cite{task} It has a plasma current of 15 MA, a central pressure of 640 kPa, and a toroidal flux of approximately 119.5 Wb. The reference has $\Rax\simeq6.34$ m and $\Bax\simeq5.66$ T, giving $r\simeq0.409\rho$. The local expansion and the fixed-boundary calculations use separate numerical representations of this background. Their difference has no assigned error bound. The calculation uses no experimental data from ITER.
+Our numerical example uses an axisymmetric equilibrium supplied for the ITER01 test case of the TASK/EQ fixed-boundary code~\cite{task}. It has a plasma current of 15 MA, a central pressure of 640 kPa, and a toroidal flux of approximately 119.5 Wb. The reference has $\Rax\simeq6.34$ m and $\Bax\simeq5.66$ T, giving $r\simeq0.409\rho$. The local expansion and the fixed-boundary calculations use separate numerical representations of this background. Their difference has no assigned error bound. The calculation uses no experimental data from ITER.
 
-The four dimensionless derivatives in Eq.~\eqref{localinputs} are approximately $(h,a,k,p_2)=(2.3174,1.3610,1.1506,-0.7054)$. At $n=3$ both $C_\kappa$ and $C_\tau$ are negative. Equations~\eqref{null} and \eqref{rule} therefore select $a_Z/a_R\simeq-0.701$, or $-35.05^\circ$ from the positive radial-amplitude axis. Choose the two targets in Fig.~\ref{fig:local}(a),
+Equation~\eqref{localinputs} gives $h\simeq2.3174$, $a\simeq1.3610$, $k\simeq1.1506$ and $p_2\simeq-0.7054$. At $n=3$ both $C_\kappa$ and $C_\tau$ are negative. Equations~\eqref{null} and \eqref{rule} therefore select $a_Z/a_R\simeq-0.701$, or $-35.05^\circ$ from the positive radial-amplitude axis. Choose the two targets in Fig.~\ref{fig:local}(a),
 \begin{equation}
   \aminus\simeq(8.187,-5.742)\ {\rm mm},\qquad
   \aplus\simeq(8.187,+5.742)\ {\rm mm}.
@@ -196,15 +204,17 @@ Let $\RMS_c$ and $\RMS_o$ be the rms values over core and outer bands, respectiv
 
 Consider a boundary displacement at $n=3$ with poloidal mode numbers up to six. There are 24 shape coefficients and two translations of the poloidal cross section. For a given model, the translations are adjusted to produce the prescribed axis. The same 24 shape coefficients act on both field bands and are used for every model. We limit the maximum displacement of corresponding boundary points to 29 mm. This metric includes tangential motion. It is sensitive to the chosen surface labels and has no direct interpretation as a coil clearance.
 
-The response family consists of all convex combinations of seven numerical linearizations, three from VMEC++ and four from DESC.\cite{hw,vmec,desc}
+The response family consists of all convex combinations of seven numerical linearizations, three from VMEC++ and four from DESC~\cite{hw,vmec,desc}.
 We mix the axis and field responses with the same weights \emph{before} determining the translations. The linear field norm uses the real $n=3$ channels with $0\le m\le8$.
-Let $\lambda$ denote the mixture and $x$ the common shape vector. For a feasible target $\mathbf a$ the design minimizes
+Let $\lambda$ denote the mixture and $x$ the common shape vector. For a feasible target $\mathbf a$ the core penalty is
 \begin{equation}
- \min_x\ \max_\lambda\ \RMS_c(\mathbf a,x;\lambda)
- \quad\text{subject to}\quad
- \RMS_o(\mathbf a,x;\lambda)\le9.50\ {\rm mT},\qquad
- g(\mathbf a,x;\lambda)\le29\ {\rm mm}
- \quad\text{for all }\lambda ,
+ \begin{aligned}
+  \mathcal P_c(\mathbf a)&=\min_x\ \max_\lambda\ \RMS_c(\mathbf a,x;\lambda)\\
+  \text{subject to}\quad
+  \RMS_o(\mathbf a,x;\lambda)&\le9.50\ {\rm mT},\qquad
+  g(\mathbf a,x;\lambda)\le29\ {\rm mm}
+  \quad\text{for all }\lambda ,
+ \end{aligned}
  \label{design}
 \end{equation}
 where $g$ denotes the peak displacement after translation. The limits are design choices for this example. The family represents a specified range of discrete models, with no probabilistic interpretation.
@@ -219,6 +229,8 @@ Maximizing over all axis directions gives a limiting amplitude of $10.254$ mm. T
 At a fixed amplitude of 10 mm the admissible directions occupy a narrow interval. With angles measured from the positive $a_R$ axis modulo $180^\circ$, all orientations from $-37.3^\circ$ to $-30.7^\circ$ are feasible. No direction outside $(-37.5^\circ,-30.6^\circ)$ is feasible. The shape can be reoptimized at each angle. The intervals describe the design freedom in choosing the axis. They give no tolerance for manufacturing errors at a fixed boundary.
 
 At $\aminus$ the minimum worst-case core rms lies between $0.570$ and $0.571$ mT. At $\aplus$, even removing the core requirement entirely leaves a minimum worst-case outer rms above $10.36$ mT, exceeding the $9.50$ mT limit. The problem is infeasible. Conversely, dropping the outer limit and reoptimizing for the core gives a minimum above $2.29$ mT, more than four times the feasible core value for $\aminus$. The two relaxed minima use different shapes.
+
+Does the exclusion arise because a single shape must work across different linearizations? With only the 29 mm boundary limit imposed, we repeated the outer-band minimization for each of the seven responses separately. Each response could use its own optimal shape. Even the smallest of the seven minima exceeds 10.08 mT. Thus the reflected target fails the outer requirement in each individual calculation as well.
 Section~\ref{sec:hull} of the supplementary material derives bounds over the whole response family and the continuous boundary. A failure of an optimization algorithm to find a feasible point would by itself be insufficient to exclude a target.
 
 \begin{figure}[tbp]
@@ -260,7 +272,7 @@ DESC       &4.39&0.543&8.08&14.81&9.20\\
 
 On each stored layer we subtract the toroidal mean of the toroidal current density $J_\phi$ at fixed \emph{geometric} poloidal angle and take the angular rms of the remainder. Figure~\ref{fig:tradeoff} compares this diagnostic with the field-strength error. On the 801-node grid, the maximum over $0.30\le\rho\le0.95$ rises from $9.98$ to $38.8$ kA\,m$^{-2}$. The strongest peak for the shaped case occurs near $\rho=0.61$, where the recorded safety factor is close to unity.
 
-The size of the peaks is resolution sensitive. On the 301-node grid the corresponding maxima are $5.83$ and $23.7$ kA\,m$^{-2}$. These calculations cannot determine the limiting current structure at a rational surface.\cite{current} An alternative boundary chosen with a linear current constraint brings the maximum down to $9.64$ kA\,m$^{-2}$ on the 801-node grid. Its core rms of $1.34$ mT and gain of $3.94$ miss the design targets of $1.30$ mT and a fourfold reduction. This trade-off illustrates why a field-strength objective alone is insufficient for boundary selection.
+The size of the peaks is resolution sensitive. On the 301-node grid the corresponding maxima are $5.83$ and $23.7$ kA\,m$^{-2}$. These calculations cannot determine the limiting current structure at a rational surface~\cite{current}. An alternative boundary chosen with a linear current constraint brings the maximum down to $9.64$ kA\,m$^{-2}$ on the 801-node grid. Its core rms of $1.34$ mT and gain of $3.94$ miss the design targets of $1.30$ mT and a fourfold reduction. This trade-off illustrates why a field-strength objective alone is insufficient for boundary selection.
 
 \begin{figure}[tbp]
 \centering
@@ -284,16 +296,39 @@ For a test with uncertain inputs one would compare $\delta_B$ with an independen
 
 The converse inference, from sparse radial observations to a necessary field error, also requires care. For example, in a conditional analytic continuation calculation the twelve core radii alone admit a radial profile with the same prescribed axis, zero signal at the sampled core radii, and a smaller analytic norm than a fit to the field. If both fields must also match the signed spectrum at $\rho=0.06$, suppressing the sampled core signal requires a much larger analytic norm than fitting it. Much of the distinction comes from radial interpolation alone. The test and its dependence on regularity are given in \supp{sec:samples}.
 
-\section{Discussion and conclusions}\label{sec:end}
+\section{Implications for fusion design}\label{sec:end}
 
-For an axis harmonic with a fixed relative phase, the two signed amplitudes carry information that is lost when the displacement is specified by its magnitude. Four local derivatives of the circular reference determine the balance of curvature and torsion for which cubic field terms can carry the entire drive. Away from that direction, a change in at least one field coefficient of order two or lower is unavoidable. The two principal costs and the width of the low-cost angular range follow from the radial moments and the three equilibrium constraints. This construction allows all lower-order coefficients to adjust and gives a direct way of ranking axis directions from a reference equilibrium.
+\subsection{Choosing an axis and allocating boundary motion}
 
-In the three-period example, reversing only the vertical component changes a feasible 10 mm target into an infeasible one in the prescribed linear family. The locally selected direction achieves over 99\% of the global amplitude limit in that family. At this orientation, the same boundary shape substantially reduces the core error on two VMEC++ grids and after a separate axis calibration in DESC. The increase in the current diagnostic and the signed residuals identify two limitations of that design. The response family would need an independent error estimate before its exclusion bounds could be transferred to finite equilibria. A device application would also require a realizable coil response and constraints on the current and stability of the resulting equilibrium.
+QSR identifies an obstruction to exact strong quasisymmetry. The penalty calculation asks what the equilibrium equations require of a specific observable when the axis moves. For a circular reference satisfying the rank conditions, Eq.~\eqref{null} gives a starting direction for a search over axes. For a unit direction $\hat d$ with positive cost and a tube rms budget $B_{\rm tol}$, Eq.~\eqref{metric} gives the amplitude limit in the projected cubic model,
+\[
+ |\mathbf a|_{\max}(\hat d)=
+ \frac{\Rax B_{\rm tol}}{\Bax\sqrt{\hat d^{\,T}Q_R\hat d}} .
+\]
+The four local derivatives suffice to select the limiting direction as $R\to0$. Evaluating the amplitude at a specified radius requires the full matrix $Q_R$. If the two terms in Eq.~\eqref{geometricdrive} cancel, the leading cost falls by one power of the observation radius. The width in Eq.~\eqref{angle} describes how rapidly this benefit is lost as the axis direction changes. Transferring the limit to a finite displacement requires control of both corrections in Eq.~\eqref{correction}.
+
+For the three-period example, the local direction attains 99.07\% of the maximum axis amplitude in the constrained linear family. The local choice of direction uses no boundary response matrices. A practical search could start in that direction, vary the angle and reoptimize the boundary at each trial amplitude. Imposing an outer-band constraint during this search prevents a reduction in core error at the expense of an unacceptable outer field. The resulting angular interval describes freedom to redesign the boundary. Tolerances for errors in a chosen coil set require its own sensitivity calculation~\cite{shape}.
+
+\subsection{When does an exclusion survive model error?}
+
+The reflected 10 mm target illustrates how to turn a field budget into a test of the required model accuracy. Suppose every design under consideration has a representative in the linear model at the same target, with the boundary limit respected. For a common shape required to work across a family, the representative must also be common. Let $L$ be a lower bound on the minimum outer rms in this relaxed model. If the corresponding outer spectra differ by at most $\epsilon$ in the same weighted norm, uniformly over controls and responses, then
+\[
+    \inf_{\rm designs}\ \sup_{\rm responses}\RMS_o
+       \ \ge\ [L-\epsilon]_+ .
+\]
+Indeed, the reverse triangle inequality holds for each response, hence also after taking the supremum and then the infimum. The same argument applies to one specified response. Extra orthogonal harmonics in the field being tested can only strengthen this lower bound.
+
+With the 29 mm boundary limit, the common-shape lower bound exceeds 10.36 mT. An error bound of 0.86 mT would therefore suffice to preserve exclusion at 9.50 mT for that family. The seven separate optimizations in Sec.~\ref{sec:design} give a smaller sufficient allowance of 0.58 mT if the applicable model is one of the seven but its identity is unknown. This latter argument does not cover arbitrary interior mixtures. Neither allowance is an estimate of the actual error. The finite calculations permit additional boundary motion, and the two signed discrepancies in Sec.~\ref{sec:diagnostic} concern the core at particular applied inputs. They cannot justify a uniform outer-band bound.
+
+\subsection{From a field target to confinement}
+
+At the selected axis, the shaped equilibrium on the finest grid reduces the core rms by a factor of 8.71. The residual of 0.606 mT still exceeds the 0.60 mT linear design level. A simultaneous increase in the toroidally varying current density gives a separate reason to revisit the boundary. Before carrying such a candidate into a reactor study, the equilibrium calculation should include a self-consistent bootstrap current and a stability assessment. Optimization with bootstrap-current consistency and energetic-particle confinement has been demonstrated for quasisymmetric stellarators~\cite{bootstrap}.
+
+A device study must also restrict the controls to fields attainable with coils. Calculations with explicit electromagnetic coils~\cite{wechsung} and simultaneous optimization of coils and fixed-boundary equilibria~\cite{jorge} provide ways to address this step. The distinction between QA and the broader condition of omnigenity~\cite{Cary,LC} further limits what a QA penalty alone can say about particle orbits. If alpha-particle retention is the objective, direct fast-ion calculations~\cite{fast} should test the shortlisted configurations. The present result supplies a criterion for choosing and rejecting axis targets under stated magnetic constraints. It gives no quantitative prediction of fusion power or confinement time.
 
 \section*{Supplementary material}
 The supplementary material derives the local equations and the radius laws, describes the bounds for continuous mixtures of boundary responses, and gives the finite-displacement and radial-sampling estimates.
 
-\clearpage
 \section*{Data availability}
 The numerical inputs, spectra, current profiles, figure data, and verification programs used here are collected in the
 \href{https://github.com/HengyuLi-Ozaki-lab/quasisymmetry-rigidity-theorem/tree/penalty-paper/penalty}{accompanying computational archive}.

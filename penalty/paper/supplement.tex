@@ -14,7 +14,7 @@
 \pdfbookmark[0]{Supplementary material}{supplementstart}
 \begin{center}
  \large\bfseries Supplementary material\\[4pt]
- \normalsize Quasi-axisymmetry breaking by changes in magnetic-axis curvature and torsion
+ \normalsize From Quasisymmetry Rigidity to a Penalty Theory for Magnetic-Axis Design
 \end{center}
 \noindent
 Section~\ref{sec:proof} derives the two principal costs directly from the three compatibility equations.
@@ -152,9 +152,11 @@ Let $L(t)$ be the maximum physical amplitude in the direction used for $\aminus$
 \end{equation}
 The outer polygon is bounded since two independent normals occur with both signs. Compute its vertices by intersecting every pair of nonparallel lines and retaining points satisfying every inequality. Add five more controls and supports successively along the current farthest outer vertex, keeping the budgets unchanged. This gives
 \[
- 10.1585 < L(t)/{\rm mm}<10.1587,\qquad
- 10.2537 < L_{\max}/{\rm mm}<10.2538,\qquad
- 0.99071 < L(t)/L_{\max}<0.99074 .
+ \begin{aligned}
+ 10.1585 &< L(t)/{\rm mm} < 10.1587,\\
+ 10.2537 &< L_{\max}/{\rm mm} < 10.2538,\\
+ 0.99071 &< L(t)/L_{\max} < 0.99074 .
+ \end{aligned}
 \]
 For the reflected ray an additional support and feasible point give $2.7759<L(t_{\rm refl})/{\rm mm}<2.7761$. The ratios use unrounded enclosures. The calculations use the stored decimal direction. Its normalized distance from the limiting direction is less than $10^{-14}$ by interval evaluation of Eq.~\eqref{null}. The inner polygon contains a centered disk of radius 2.62 mm, by the minimum distance to its chords. The reciprocal length is a norm on directions extended by homogeneity. Its change under rounding is therefore less than $10^{-14}/(2.62\,{\rm mm})$ by the triangle inequality, leaving every displayed bound unchanged.
 
@@ -170,7 +172,7 @@ An independent numerical implementation evaluates the homogeneous mixture polyno
 
 \subsection{Boundary, axis, and field strength}
 
-The VMEC++ version is 0.9.4 and the Boozer transform uses \texttt{booz\_xform} version 0.1.0.\cite{vmec,booz}
+The VMEC++ version is 0.9.4 and the Boozer transform uses \texttt{booz\_xform} version 0.1.0~\cite{vmec,booz}.
 The finite calculations have $(n_s,m_{\rm pol},n_{\rm tor})=(301,15,4)$ and $(801,20,4)$ with three field periods. Their Boozer truncation parameters are $(32,8)$. These grids differ in angular as well as radial resolution. Both are distinct from the three grids used to form the linear boundary responses. For the DESC calculation the equilibrium resolution is $(L,M,N)=(28,14,2)$ and the computational grid uses $(56,28,5)$. The main and comparison Boozer truncations are $(24,6)$ and $(32,8)$.
 
 The target mean radius is the reference $\Rax$. The five calibrated degrees of freedom are the mean radius of the boundary, the $n=3$ radial and vertical translations, and the corresponding $n=6$ translations. At each step with five-component axis error $e_k$ solve $J_k h=-e_k$ and update

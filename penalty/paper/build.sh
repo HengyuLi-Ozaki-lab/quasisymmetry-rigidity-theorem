@@ -1,5 +1,5 @@
 #!/bin/sh
-# Compile a fresh copy with the archived AIP bibliography and vector figures.
+# Compile a fresh copy with the archived BibTeX bibliography and vector figures.
 set -eu
 cd "$(dirname "$0")"
 out=$(mktemp -d "${TMPDIR:-/tmp}/penalty-tex.XXXXXXXX")
