@@ -2,7 +2,15 @@
 
 ## Provenance
 
-The case labeled ITER01 is an axisymmetric 15 MA test configuration with nominal central pressure 640 kPa, associated with the [TASK/EQ](https://bpsi.nucleng.kyoto-u.ac.jp/TASK/task-2407/task-e.pdf) specification. The 10 MA variant scales the pressure by (10/15)². The manual describes the software. The numerical inputs for these particular cases were supplied to the project. They include neither experimental traces from ITER nor coil operating data.
+The **15 MA axisymmetric reference equilibrium** is a numerical tokamak test case supplied to this project. The [TASK manual, Sec. 1.2](https://bpsi.nucleng.kyoto-u.ac.jp/TASK/task-2407/task-e.pdf) identifies TASK/EQ as a two-dimensional fixed-boundary equilibrium module. The parameters here come from the supplied numerical records. No ITER discharge measurements or coil operating data enter the calculation.
+
+The archive uses `ITER01` as an internal case label. In the Taylor data, `ITER01-3` denotes the 15 MA reference at toroidal harmonic n = 3. The suffix gives the harmonic, not a discharge number. The separate 10 MA variant has nominal central pressure 640 × (10/15)² kPa and is used only for the local comparison.
+
+### Reference geometry and profiles
+
+In metres the unperturbed boundary is `R = 6.2 + 2.0 cos(ϑ + 0.33 sin ϑ)` and `Z = −3.4 sin ϑ`. The label increases downward from the outboard midplane. Its horizontal minor radius is 2.0 m, the elongation is 1.7 and the geometric triangularity is sin(0.33) ≈ 0.324. The midplane midpoint at 6.2 m and the magnetic-axis radius near 6.34 m are distinct. The [M18 response](data/e4_response_n3_M18.json) gives the [normalization](data/normalization.json) used to convert between r and ρ.
+
+The [301-node](results/blind301/rigid/input.json) and [801-node](results/blind801/rigid/input.json) VMEC++ inputs tabulate pressure in Pa (`am_aux_f`) and enclosed current in A (`ac_aux_f`) against normalized toroidal flux s = ρ² (`am_aux_s` and `ac_aux_s`). Use 0 ≤ s ≤ 1 for the physical interval. The nominal on-axis pressure is 640 kPa. The edge values are zero pressure, 15 MA and 119.51 Wb (`phiedge`). The same tables are used across shapes at each resolution. To recover the reference geometry, retain the toroidally constant terms of `rbc` and `zbs`, remove the applied mean radial correction (`final.trim_m[0]` in the associated `summary.json`), and use the VMEC angle u = −ϑ. The [manuscript tests](checks/test_paper.py) check these conventions against all seven finite inputs.
 
 The local Taylor expansion, the numerical representations of the global background, the linear response matrices and the finite equilibrium calculations predate this analysis. They are treated as **NUMERICAL** inputs. No error bounds relating the local and global representations are available. File digests inside some records identify upstream calculations or historical analysis notes. These hashes provide no independent timestamps. The [local manifest](SHA256SUMS) covers the actual distributed inputs.
 
@@ -10,7 +18,7 @@ The local Taylor expansion, the numerical representations of the global backgrou
 
 Use the major radius of the reference axis and its field strength as units. Let `x = R_cyl/R_ax − 1` and `z = Z/R_ax`. The pressure is `μ₀p/B_ax²`. The magnetic field in the reference is `I(W) (W_z, 1, −W_x)/(1+x)` in the cylindrical orthonormal basis. Near the axis, `W = (h x² + a z²)/2 + C x³ + D′ x z² + E x⁴ + F′ x² z² + G′ z⁴ + …`. Set `L = I′/I` and `Q = p′/I²` with primes denoting derivatives with respect to W. Subscripts 0 and 1 on L and Q give the constant and linear coefficients.
 
-| Input | ITER01 | 10 MA | Formal rank-loss example |
+| Input | 15 MA | 10 MA | Formal rank-loss example |
 |---|---:|---:|---:|
 | h | 2.31744 | 1.62025238 | 2 |
 | a | 1.36096 | 0.951473691 | 1 |
@@ -30,7 +38,7 @@ The axis pair comprises a radial cosine and a vertical sine in the geometric tor
 
 | Quantity | How it is measured |
 |---|---|
-| Graded coefficient norm | Each Taylor degree j carries weight s^(2j) in the square, times 1/2 for m ≠ 0. Different degrees are squared separately. For ITER01 at n = 3 and s = 1 its minimum singular value is 4.639070539. The unscaled two-column drive in the archived row convention has minimum singular value 4.758075268. |
+| Graded coefficient norm | Each Taylor degree j carries weight s^(2j) in the square, times 1/2 for m ≠ 0. Different degrees are squared separately. For the 15 MA reference at n = 3 and s = 1 its minimum singular value is 4.639070539. The unscaled two-column drive in the archived row convention has minimum singular value 4.758075268. |
 | Cubic tube rms | Add all powers of the same channel, then square. Angular weights are 1/2 for m = 0 and 1/4 otherwise. The radial measure is uniform in squared radius. At R = 0.1 the smaller principal value is 0.006270486. Along the limiting direction the value is 0.006281714. Both are per unit dimensionless axis displacement. |
 | Linear boundary response | The field rows are in T/m with signed m running from −8 to 8 at n = 3. The axis rows are in m/m. The common shape, translations and axes use 10 mm as the unit in the certificates. The field unit is 10 mT. |
 | Finite comparison | Include all retained nonaxisymmetric toroidal harmonics. Profiles use ρ, the square root of toroidal flux divided by its edge value. Core nodes are 0.08 through 0.30 by 0.02. The outer band uses 0.30 through 0.40 by 0.02, then 0.45 through 0.95 by 0.05. Trapezoidal weights in ρ² are normalized within each band. |

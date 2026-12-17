@@ -12,7 +12,7 @@ In one reflection sector, the equilibrium equations select a signed combination 
 
 ## A three-period example
 
-The example uses a 15 MA numerical equilibrium. The signed pair consists of the cosine amplitude of major radius and sine amplitude of height in geometric toroidal angle. Its Euclidean length is 10 mm. Reversing just the vertical component changes the design outcome.
+The reference is a numerical 15 MA axisymmetric tokamak equilibrium with an up-down symmetric boundary. The boundary has major radius 6.2 m, horizontal minor radius 2.0 m and elongation 1.7. The magnetic axis lies at approximately 6.34 m. The [data guide](DATA.md) gives the shape, profiles, normalization and mapping to archived case names. The signed pair consists of the cosine amplitude of major radius and sine amplitude of height in geometric toroidal angle. Its Euclidean length is 10 mm. Reversing just the vertical component changes the design outcome.
 
 | Target direction | Largest axis amplitude in the linear family | Finite calculations at 10 mm, 301 radial nodes |
 |---|---:|---|
@@ -50,6 +50,6 @@ The verification starts from the distributed numerical inputs. It performs no eq
 
 ## Scope and citation
 
-The [companion rigidity manuscript, Theorem 1.2](https://github.com/HengyuLi-Ozaki-lab/quasisymmetry-rigidity-theorem/blob/9b2ac23e9359471b53696f43d440c3665620d3bd/paper/main.pdf) concerns exact strong quasisymmetry under global assumptions. The quantitative estimates here use a separate local calculation. The numerical example is retrospective. It uses no experimental measurements and makes no claim about transport, coil feasibility or stability.
+The [Quasisymmetry Rigidity Theorem, Theorem 1.2 (arXiv:2612.27180)](https://arxiv.org/abs/2612.27180) concerns exact strong quasisymmetry under global assumptions. The quantitative estimates here use a separate local calculation. The numerical example is retrospective. It uses no experimental measurements and makes no claim about transport, coil feasibility or stability.
 
 Please cite the manuscript by title and author and identify the revision used. The data, scope of independent reimplementation and physical conventions are described in [DATA.md](DATA.md) and [REPRODUCE.md](REPRODUCE.md).

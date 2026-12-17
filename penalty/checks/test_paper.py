@@ -47,7 +47,60 @@ class Paper(unittest.TestCase):
         labels = re.findall(r"\\bibitem(?:\[.*?\])?\s*\{([^{}]+)\}",bbl,re.S)
         self.assertCountEqual(labels,keys)
         self.assertEqual(len(keys),40)
-        self.assertIn("9b2ac23e9359471b53696f43d440c3665620d3bd",bbl)
+        self.assertIn(r"\href{https://arxiv.org/abs/2612.27180}{arXiv:2612.27180}",bbl)
+        self.assertIn(r"Theorem~1.2 of Ref.~\cite{qsr}",self.article)
+        self.assertNotIn("ITER01",self.tex)
+        self.assertNotIn("/blob/",bbl)
+
+    def test_reference_boundary_and_profiles(self):
+        """Check the unperturbed shape, common profile tables and dimensional scales."""
+        import math
+        import numpy as np
+        scales = read(HERE/"data/normalization.json")
+        response = read(HERE/"data/e4_response_n3_M18.json")
+        self.assertEqual((response["L"],response["M"]), (36,18))
+        for key,printed in (("Psi","119.5"),("R_ax","6.34"),("B_ax","5.66")):
+            self.assertEqual(scales[key],response[key])
+            self.compare(printed, scales[key])
+            self.assertIn(printed,self.article)
+        scale = math.sqrt(scales["Psi"]/(math.pi*scales["B_ax"]))/scales["R_ax"]
+        self.compare("0.409",scale)
+        self.compare("0.324",math.sin(.33))
+        for item in ("0.324", "0.409", "6.2 m", "2.0 m", "640 kPa", "15 MA"):
+            self.assertIn(item,self.article)
+        for item in (r"6.2+2.0\cos(\vartheta+0.33\sin\vartheta)",r"-3.4\sin\vartheta"):
+            self.assertIn(item,self.tex)
+
+        # The clockwise label is the negative of the VMEC poloidal angle.
+        t = np.arange(1024)*2*np.pi/1024
+        tables = {}
+        paths = sorted(OUT.glob("**/input.json"))
+        self.assertEqual(len(paths),7)
+        for path in paths:
+            with self.subTest(case=path.relative_to(OUT)):
+                inp = read(path)
+                meta = read(path.parent/"summary.json")
+                trim = meta["final"]["trim_m"][0]
+                def series(terms, trig):
+                    return sum(c["value"]*trig(-c["m"]*t)
+                               for c in inp[terms] if c["n"] == 0)
+                r = series("rbc",np.cos)-trim
+                z = series("zbs",np.sin)
+                np.testing.assert_allclose(r,6.2+2*np.cos(t+.33*np.sin(t)),rtol=0,atol=1e-11)
+                np.testing.assert_allclose(z,-3.4*np.sin(t),rtol=0,atol=1e-11)
+                self.compare("1.7",(z.max()-z.min())/(r.max()-r.min()))
+                self.compare("0.324",(r.max()+r.min()-2*r[z.argmax()])/(r.max()-r.min()))
+                self.assertEqual(inp["phiedge"],scales["Psi"])
+                self.assertEqual(inp["curtor"],15e6)
+                self.assertEqual(inp["pres_scale"],1)
+                self.assertAlmostEqual(inp["am_aux_f"][inp["am_aux_s"].index(0)],640e3,delta=0.01)
+                self.assertEqual(inp["am_aux_f"][inp["am_aux_s"].index(1)],0)
+                self.assertEqual(inp["ac_aux_f"][inp["ac_aux_s"].index(1)],15e6)
+                grid = inp["ns_array"][-1]
+                profile = [inp[k] for k in ("am_aux_s","am_aux_f","ac_aux_s","ac_aux_f")]
+                self.assertEqual(tables.setdefault(grid,profile),profile)
+        self.assertEqual(set(tables),{301,801})
+
 
     def test_design(self):
         for folder, row in zip(("blind301", "blind801", "feedback14"), self.cells(1), strict=True):

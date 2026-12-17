@@ -143,7 +143,7 @@ For an upright reflection-symmetric axis take
  W=(h x^2+a z^2)/2+C x^3+D' xz^2+E x^4+F'x^2z^2+G'z^4+O(5),
  \qquad I'=I L,\qquad p'=I^2 Q ,
 \]
-where the primes on $I,p$ mean differentiation with respect to $W$. The seven inputs to this calculation are the two Hessian entries $h,a$, the radial coefficients $C,E$, the on-axis value $Q_0$, and the linear coefficients $L_1,Q_1$ in the profile expansions in $W$. The archived values for ITER01 and the 10 MA variant are listed in the numerical data guide. The latter scales the central pressure as the square of the plasma current.
+where the primes on $I,p$ mean differentiation with respect to $W$. The seven inputs to this calculation are the two Hessian entries $h,a$, the radial coefficients $C,E$, the on-axis value $Q_0$, and the linear coefficients $L_1,Q_1$ in the profile expansions in $W$. The numerical data guide lists the seven inputs for both the 15 MA reference and the 10 MA variant. The variant has central pressure $(10/15)^2$ times that of the reference, approximately 284 kPa.
 The Grad--Shafranov equation
 $\Delta W=W_x/R_c-L(1+|\nabla W|^2)-R_c^2Q$ gives $L_0=-h-a-Q_0$ and determines
 $D',F',G'$ successively by comparing the $x,x^2,z^2$ coefficients.
@@ -339,7 +339,7 @@ $\eta,\nu\le K A$ and $0<A\le\min\{1/(10K),\sigma/(2C_3 K^2)\}$ then
  \left[\frac{\sigma s^3}{2M_3}-\frac{1.25B_p K}{\sqrt{p+1}}(s/R)^p\right]_+ .
 \]
 Positivity follows by taking $s$ small. The constants can be conservative. For
-the illustrative choices $R=0.1$, $K=100$, $B_p=2$, and $p=6$ on ITER01 at $n=3$, the sufficient range reaches only $A\simeq9.9\times10^{-7}$. The 10 mm example has $A\simeq1.6\times10^{-3}$, well outside that range. None of the assumed derivative budgets has been inferred from the spectra.
+the illustrative choices $R=0.1$, $K=100$, $B_p=2$, and $p=6$ for the 15 MA reference at $n=3$, the sufficient range reaches only $A\simeq9.9\times10^{-7}$. The 10 mm example has $A\simeq1.6\times10^{-3}$, well outside that range. None of the assumed derivative budgets has been inferred from the spectra.
 \section{An annulus and a finite set of flux surfaces}\label{sec:annulus}
 Continuation toward an unobserved axis is ill conditioned. Related high-order reconstruction problems occur even in vacuum~\cite{ruth}. Analytic continuation from an interval to a point in a Bernstein ellipse has a classical power law~\cite{dt,gh}. For the sup-norm problem see Theorem~2.6 of Ref.~\cite{gh}. We include the argument for a flux rms with simultaneous derivative conditions and discrete zeros. The symbol $\lambda$ will now denote a scalar analytic scale, independent of the response weights in Sec.~\ref{sec:hull}.
 

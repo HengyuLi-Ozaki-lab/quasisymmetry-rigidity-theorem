@@ -65,7 +65,7 @@ As $Dt$ lies in the cubic plane, inverting the block on that plane gives
  t^TQ_Rt=R^6(Dt)^TU_3^+(Dt)+O(R^8),\qquad
  c_2=\frac{|b_2|}{\sqrt{\mathcal H}},\qquad c_3=\sqrt{(Dt)^TU_3^+(Dt)} ,
 \]
-where $+$ denotes the Moore--Penrose inverse. Both constants are positive under the stated ranks. In the orthonormal basis $(b_2/|b_2|,t)$ the off-diagonal entry of $Q_R$ is $O(R^6)$. Its effect on the smaller eigenvalue is $O(R^8)$, and the angle of the minimizing eigenvector relative to $t$ is $O(R^2)$. These estimates prove Eqs.~\eqref{powers} and \eqref{angle} by substitution. For ITER01 at $n=3$, $c_2\simeq7.41$ and $c_3\simeq6.71$. At leading order an angular error $(c_3/c_2)R\simeq0.91R$ radians increases the minimum rms by a factor $\sqrt{2}$.
+where $+$ denotes the Moore--Penrose inverse. Both constants are positive under the stated ranks. In the orthonormal basis $(b_2/|b_2|,t)$ the off-diagonal entry of $Q_R$ is $O(R^6)$. Its effect on the smaller eigenvalue is $O(R^8)$, and the angle of the minimizing eigenvector relative to $t$ is $O(R^2)$. These estimates prove Eqs.~\eqref{powers} and \eqref{angle} by substitution. For the 15 MA reference at $n=3$, $c_2\simeq7.41$ and $c_3\simeq6.71$. At leading order an angular error $(c_3/c_2)R\simeq0.91R$ radians increases the minimum rms by a factor $\sqrt{2}$.
 
 These statements take an exact limiting direction when $R\to0$. For any \emph{fixed} rounding of $t$ with nonzero $b_2^Tt_{\rm rounded}$, the quadratic term eventually dominates. The design calculation uses its stored finite decimals, while Fig.~\ref{fig:local}(b) evaluates Eq.~\eqref{metric} along the direction computed from the local rows.
 
@@ -169,6 +169,17 @@ On the sufficient interval of angles in Sec.~\ref{sec:design}, every inequality 
 An independent numerical implementation evaluates the homogeneous mixture polynomials by finite differences and obtains the outer radius as the reciprocal inradius of the polar polygon. The additional supports refine the global length comparison. The coarser certified polygon is retained in Fig.~\ref{fig:region}(a).
 
 \section{Numerical records and tests on finite equilibria}\label{sec:grids}
+
+\subsection{Reference boundary and profiles}
+
+In metres, the unperturbed boundary is
+\[
+ R_b^{(0)}(\vartheta)=6.2+2.0\cos(\vartheta+0.33\sin\vartheta),
+ \qquad Z_b^{(0)}(\vartheta)=-3.4\sin\vartheta .
+\]
+The boundary label $\vartheta$ increases downward from the outboard midplane, as in Sec.~\ref{sec:hull}. The midplane radii are 4.2 and 8.2 m. At the top, $R_{\rm top}=6.2-2.0\sin(0.33)$ in metres, so the geometric triangularity is $\sin(0.33)$.
+
+At each radial resolution the VMEC++ calculations use common tables of pressure and enclosed toroidal current versus $\rho^2$. The pressure vanishes at the boundary. The reference scales in Eq.~\eqref{flux} use the DESC representation at $(L,M)=(36,18)$. The 10 MA variant enters only the local calculations.
 
 \subsection{Boundary, axis, and field strength}
 

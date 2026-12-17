@@ -31,6 +31,8 @@ test_fixed_budget (test_paper.Paper.test_fixed_budget) ... ok
 test_front_matter_and_figures (test_paper.Paper.test_front_matter_and_figures) ... ok
 test_inverse_budget (test_paper.Paper.test_inverse_budget) ... ok
 test_local_rule (test_paper.Paper.test_local_rule) ... ok
+test_reference_boundary_and_profiles (test_paper.Paper.test_reference_boundary_and_profiles)
+Check the unperturbed shape, common profile tables and dimensional scales. ... ok
 test_spectrum_distance (test_paper.Paper.test_spectrum_distance) ... ok
 test_chart_and_resonances (test_rule.Rule.test_chart_and_resonances) ... ok
 test_derivatives (test_rule.Rule.test_derivatives) ... ok
@@ -44,7 +46,7 @@ test_power_optimum_and_unresolved (test_tube.Tube.test_power_optimum_and_unresol
 test_small_angle_and_bound (test_tube.Tube.test_small_angle_and_bound) ... ok
 
 ----------------------------------------------------------------------
-Ran 41 tests in 2.813s
+Ran 42 tests in 2.964s
 
 OK
 

@@ -76,7 +76,7 @@ The shaped 801-node core rms is 0.606248 mT over all retained modes and 0.601422
 
 ## Conditional regularity calculations
 
-A synthetic endpoint query in normalized units is
+In the following synthetic query, `ITER01-3` selects the archived 15 MA axisymmetric reference at toroidal harmonic n = 3. Inputs use the normalization in the [data guide](DATA.md).
 
 ```sh
 python -B endpoints.py --case ITER01-3 --axis 1/1000000 0 \
@@ -111,4 +111,4 @@ python -B figures.py --out ../regenerated-figures
 sh paper/build.sh
 ```
 
-The first command reconstructs all eight CSV files in memory and compares their headers and entries with the [deposited data](data/figures). The optional renderer uses Matplotlib 3.11.2. The LaTeX build uses the four archived vector PDFs and [main.bbl](paper/main.bbl), so it works without Python. It prints the path to a clean three-pass pdfLaTeX build. The source uses the standard single-column `article` class (A4, 11 pt), Latin Modern fonts and `natbib` with `unsrtnat`. After editing citations, run pdfLaTeX, BibTeX on `main` and pdfLaTeX twice more in a working copy to regenerate the bibliography from [references.bib](paper/references.bib).
+The first command reconstructs all eight CSV files in memory and compares their headers and entries with the [deposited data](data/figures). The optional renderer uses Matplotlib 3.11.2. Blue solid curves denote the selected axis or shaped configuration in Figs. 1 to 3. Dashes and marker shapes distinguish the alternatives in grayscale. The LaTeX build uses the four archived vector PDFs and [main.bbl](paper/main.bbl), so it works without Python. It prints the path to a clean three-pass pdfLaTeX build. The source uses the standard single-column `article` class (A4, 11 pt), Latin Modern fonts and `natbib` with `unsrtnat`. After editing citations, run pdfLaTeX, BibTeX on `main` and pdfLaTeX twice more in a working copy to regenerate the bibliography from [references.bib](paper/references.bib).
